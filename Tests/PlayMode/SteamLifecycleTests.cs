@@ -16,7 +16,7 @@ namespace Geurts.GameForge.Steam.Tests
         /// <summary>Exercises the optional published Diagnostics input binding against the actual opt-in Steam component.</summary>
         [Test] public void OptionalDiagnosticsConsoleBindingRetainsItsOwnInputLease()
         {
-            var connectionType = Type.GetType("Geurts.GameForge.Diagnostics.DiagnosticsConsoleConnection, Geurts.GameForge.Diagnostics", false);
+            var connectionType = Type.GetType("Geurts.GameForge.Diagnostics.DiagnosticsConsoleConnection, Geurts.GameForge.Diagnostics.Runtime", false);
             if (connectionType == null) Assert.Ignore("Optional Diagnostics peer is absent; the ordinary Steam lifecycle remains independent.");
             if (!File.Exists(Path.Combine(Path.GetDirectoryName(Application.dataPath), "stage2_fixture.txt"))) Assert.Ignore("Requires the explicit disposable fixture.");
             var registry = BrickHost.Current; Assert.That(registry, Is.Not.Null);
@@ -83,11 +83,16 @@ namespace Geurts.GameForge.Steam.Tests
         /// <summary>Verifies the named lifecycle contract using isolated owned resources.</summary>
         [UnityTest] public IEnumerator CallbackHostPumpsDuringSimulationPauseAndStopsAfterDisposal()
         {
-            var bootstrap = SceneManager.CreateScene("SCN_BigBang"); var root = new GameObject("CTRL_TestBootstrap"); SceneManager.MoveGameObjectToScene(root, bootstrap);
-            var component = root.AddComponent<ForgeBootstrap>(); component.enabled = false;
-            // An inactive startup component is not an owner; validate rejection before enabling it.
-            Assert.Throws<InvalidOperationException>(() => ForgeBootstrap.CreateRuntimeHost("CTRL_Test"));
-            var data = typeof(ForgeBootstrap).GetField("_loadOnStart", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance); data.SetValue(component, false); component.enabled = true;
+            Scene bootstrap; bool created = false;
+            try { bootstrap = ForgeBootstrap.RequireOwnershipScene(); }
+            catch (InvalidOperationException)
+            {
+                bootstrap = SceneManager.CreateScene("SCN_SteamOwnershipProbe_" + Guid.NewGuid().ToString("N")); created = true;
+                var root = new GameObject("CTRL_TestBootstrap"); root.SetActive(false); SceneManager.MoveGameObjectToScene(root, bootstrap);
+                var component = root.AddComponent<ForgeBootstrap>();
+                Assert.Throws<InvalidOperationException>(() => ForgeBootstrap.CreateRuntimeHost("CTRL_Test"));
+                var data = typeof(ForgeBootstrap).GetField("_loadOnStart", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance); data.SetValue(component, false); root.SetActive(true);
+            }
             var directory = Path.Combine(Application.temporaryCachePath, "steam_play_" + Guid.NewGuid().ToString("N"));
             var registry = new BrickRegistry(new BrickSettingsStore(directory)); var owner = new HostOwner(); registry.Register(owner);
             float previous = Time.timeScale;
@@ -100,7 +105,7 @@ namespace Geurts.GameForge.Steam.Tests
                 Assert.That(owner.Pumps, Is.EqualTo(pumps)); Assert.That(owner.Host == null, Is.True); yield return SceneManager.UnloadSceneAsync(content);
             }
             finally { Time.timeScale = previous; registry.Dispose(); }
-            yield return SceneManager.UnloadSceneAsync(bootstrap);
+            if (created) yield return SceneManager.UnloadSceneAsync(bootstrap);
         }
         /// <summary>Verifies the named lifecycle contract using isolated owned resources.</summary>
         [Test] public void OverlayAndAnotherOwnerRestoreGameplayOnlyAfterBothLeasesRelease()
