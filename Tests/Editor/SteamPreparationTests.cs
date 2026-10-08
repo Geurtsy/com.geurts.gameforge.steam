@@ -8,6 +8,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine.TestTools;
 
 namespace Geurts.GameForge.Steam.Editor.Tests
@@ -103,6 +104,45 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             Assert.That(SteamPreparation.Inspect(out string detail), Is.True, detail);
             Assert.That(detail, Does.Contain("native session, account and overlay are not checked"));
             Assert.That(UnityEngine.Object.FindObjectsByType<SteamCallbackHost>(), Is.Empty);
+        }
+    }
+    internal sealed class SteamReloadTests
+    {
+        /// <summary>Verifies default local startup with ordinary domain and scene reloads.</summary>
+        [UnityTest] public IEnumerator LocalModeSurvivesOrdinaryReloads() => VerifyLocal(EnterPlayModeOptions.None);
+        /// <summary>Verifies local capability replacement across repeated Play without domain reload.</summary>
+        [UnityTest] public IEnumerator LocalModeSurvivesDisabledDomainReload() => VerifyLocal(EnterPlayModeOptions.DisableDomainReload);
+        /// <summary>Verifies local startup while the authored scenes survive Play entry.</summary>
+        [UnityTest] public IEnumerator LocalModeSurvivesDisabledSceneReload() => VerifyLocal(EnterPlayModeOptions.DisableSceneReload);
+        /// <summary>Verifies repeated local startup when both Unity reloads are disabled.</summary>
+        [UnityTest] public IEnumerator LocalModeSurvivesBothReloadsDisabled() => VerifyLocal(EnterPlayModeOptions.DisableDomainReload | EnterPlayModeOptions.DisableSceneReload);
+        private IEnumerator VerifyLocal(EnterPlayModeOptions options)
+        {
+            if (!File.Exists(Path.Combine(SteamPreparation.ProjectRoot, "stage2_fixture.txt")) || !File.Exists(BuildForgeSetup.BootScenePath))
+                Assert.Ignore("Requires the explicitly prepared disposable Stage 2 bootstrap fixture.");
+            byte[] saved = File.Exists(SteamPreparation.SettingsPath) ? File.ReadAllBytes(SteamPreparation.SettingsPath) : null;
+            var start = EditorSceneManager.playModeStartScene; bool enabled = EditorSettings.enterPlayModeOptionsEnabled; var previous = EditorSettings.enterPlayModeOptions;
+            try
+            {
+                SteamPreparation.Store.Save(SteamBrick.PackageId, new SteamConfiguration());
+                EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(BuildForgeSetup.BootScenePath);
+                EditorSettings.enterPlayModeOptionsEnabled = true; EditorSettings.enterPlayModeOptions = options;
+                for (int pass = 0; pass < 2; pass++)
+                {
+                    yield return new EnterPlayMode(); yield return null; yield return null;
+                    Assert.That(BrickHost.Current.TryGet<IForgePlatformStatus>(out var status), Is.True);
+                    Assert.That(status.Snapshot.ProviderId, Is.EqualTo("steam")); Assert.That(status.Snapshot.Availability, Is.EqualTo(FORGE_PLATFORM_AVAILABILITY.UNCONFIGURED));
+                    Assert.That(status.Snapshot.NativeSessionReady, Is.False); Assert.That(UnityEngine.Object.FindObjectsByType<SteamCallbackHost>(), Is.Empty);
+                    using (var process = System.Diagnostics.Process.GetCurrentProcess())
+                        Assert.That(process.Modules.Cast<System.Diagnostics.ProcessModule>().Any(module => module.ModuleName.Equals("steam_api64.dll", StringComparison.OrdinalIgnoreCase)), Is.False);
+                    yield return new ExitPlayMode();
+                }
+            }
+            finally
+            {
+                EditorSceneManager.playModeStartScene = start; EditorSettings.enterPlayModeOptions = previous; EditorSettings.enterPlayModeOptionsEnabled = enabled;
+                if (saved != null) File.WriteAllBytes(SteamPreparation.SettingsPath, saved); else if (File.Exists(SteamPreparation.SettingsPath)) File.Delete(SteamPreparation.SettingsPath);
+            }
         }
     }
 }
