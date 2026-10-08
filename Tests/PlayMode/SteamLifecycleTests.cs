@@ -24,8 +24,8 @@ namespace Geurts.GameForge.Steam.Tests
             var provider = new OverlayOwner(); var root = new GameObject("CTRL_OverlayInput_Test");
             using (var asset = new InputActionAssetScope())
             {
-                var gameplay = new InputActionMap("Gameplay"); gameplay.AddAction("Move", binding: "<Keyboard>/w"); asset.Value.AddActionMap(gameplay); gameplay.Enable();
-                var ui = new InputActionMap("UI"); ui.AddAction("Confirm", binding: "<Keyboard>/enter"); asset.Value.AddActionMap(ui); ui.Enable();
+                var gameplay = new InputActionMap("Gameplay"); gameplay.AddAction("Move", binding: "<Keyboard>/w"); asset.Value.AddActionMap(gameplay);
+                var ui = new InputActionMap("UI"); ui.AddAction("Confirm", binding: "<Keyboard>/enter"); asset.Value.AddActionMap(ui); gameplay.Enable(); ui.Enable();
                 ForgeInputSuspensionLease other = null;
                 try
                 {
@@ -35,6 +35,8 @@ namespace Geurts.GameForge.Steam.Tests
                     Assert.That(gameplay.enabled, Is.False); Assert.That(ui.enabled, Is.True);
                     other = ForgeInputSuspension.Acquire(new[] { gameplay }); registry.Unregister(provider.Id); yield return null;
                     Assert.That(gameplay.enabled, Is.False); other.Dispose(); other = null; Assert.That(gameplay.enabled, Is.True);
+                    registry.Register(provider); yield return null; // The component already exists when an active provider returns.
+                    Assert.That(gameplay.enabled, Is.False); root.SetActive(false); Assert.That(gameplay.enabled, Is.True); Assert.That(ui.enabled, Is.True);
                 }
                 finally
                 {
