@@ -30,7 +30,7 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             var review = SteamPreparation.Review(new SteamConfiguration()); Assert.That(review.Finding, Is.Empty);
             var result = SteamPreparation.Save(review); Assert.That(result.Status, Is.EqualTo(FORGE_OPERATION_STATUS.SUCCEEDED), result.Detail);
             Assert.That(SteamPreparation.Load().mode, Is.EqualTo(STEAM_EXECUTION_MODE.LOCAL_DEVELOPMENT));
-            Assert.That(UnityEngine.Object.FindObjectsByType<SteamCallbackHost>(FindObjectsSortMode.None), Is.Empty);
+            Assert.That(UnityEngine.Object.FindObjectsByType<SteamCallbackHost>(), Is.Empty);
         }
         /// <summary>Rejects a save if another author changes saved evidence after review.</summary>
         [Test] public void ChangedSavedStateRejectsStaleReviewWithoutOverwritingNewValues()
@@ -61,14 +61,14 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             var operations = new SteamAutomationProvider().Operations().ToArray(); var steps = new SteamSetupProvider().GetSteps().ToArray();
             Assert.That(operations.Select(value => value.Id), Is.EquivalentTo(new[] { "inspect_sources", "inspect_steam_preparation", "save_steam_configuration" }));
             Assert.That(steps.Single().Dependencies, Is.Empty); Assert.That(File.Exists(SteamPreparation.SettingsPath), Is.False);
-            Assert.That(UnityEngine.Object.FindObjectsByType<SteamCallbackHost>(FindObjectsSortMode.None), Is.Empty);
+            Assert.That(UnityEngine.Object.FindObjectsByType<SteamCallbackHost>(), Is.Empty);
         }
         /// <summary>The real installed wrapper's local metadata can be checked without native activation.</summary>
         [Test] public void InstalledWrapperHasCompatibleCurrentPassiveEvidence()
         {
             Assert.That(SteamPreparation.Inspect(out string detail), Is.True, detail);
             Assert.That(detail, Does.Contain("native session, account and overlay are not checked"));
-            Assert.That(UnityEngine.Object.FindObjectsByType<SteamCallbackHost>(FindObjectsSortMode.None), Is.Empty);
+            Assert.That(UnityEngine.Object.FindObjectsByType<SteamCallbackHost>(), Is.Empty);
         }
     }
 }

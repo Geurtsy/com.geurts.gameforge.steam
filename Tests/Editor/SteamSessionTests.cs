@@ -87,6 +87,15 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             _owner.Session.Start(new SteamConfiguration(), true); _registry.Unregister(_owner.Id);
             Assert.That(_registry.TryGet<IForgePlatformStatus>(out _), Is.False); Assert.That(_registry.TryGet<IForgePlatformIdentity>(out _), Is.False);
         }
+        /// <summary>Failure invalidates active overlay input observations before any later callback can arrive.</summary>
+        [Test] public void PumpFailureClearsActiveOverlayForInputConsumers()
+        {
+            var observed = new List<FORGE_PLATFORM_FACT>(); _registry.Subscribe<ForgePlatformOverlayChanged>(value => observed.Add(value.Active));
+            _owner.Session.Start(Native(), true); _backend.Overlay(true); Assert.That(_owner.Session.Snapshot.OverlayActive, Is.EqualTo(FORGE_PLATFORM_FACT.AVAILABLE));
+            _backend.PumpFailure = new IOException("lost pump"); _owner.Session.Tick();
+            Assert.That(observed, Is.EqualTo(new[] { FORGE_PLATFORM_FACT.AVAILABLE, FORGE_PLATFORM_FACT.UNKNOWN }));
+            Assert.That(_owner.Session.Snapshot.OverlayActive, Is.EqualTo(FORGE_PLATFORM_FACT.UNKNOWN));
+        }
         /// <summary>Verifies the named lifecycle contract using isolated owned resources.</summary>
         [Test] public void DuplicateProviderCannotAcquireAnotherBackendOrReplaceExistingCapabilities()
         {

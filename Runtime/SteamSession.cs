@@ -44,7 +44,7 @@ namespace Geurts.GameForge.Steam
             {
                 _host = _createHost();
                 _guard = _acquireGuard();
-                _backend = _createBackend();
+                _backend = _createBackend() ?? throw new InvalidOperationException("Steam backend factory supplied no adapter. Restore the tested conditional backend; local development remains available.");
                 _acceptObservations = true;
                 _backend.ObservationChanged += Observe; _backend.OverlayChanged += Overlay;
                 var observation = _backend.Start(configuration.developmentAppId);
@@ -118,7 +118,7 @@ namespace Geurts.GameForge.Steam
         {
             if (Application.platform != RuntimePlatform.WindowsEditor && Application.platform != RuntimePlatform.WindowsPlayer || IntPtr.Size != 8)
                 throw new PlatformNotSupportedException("Native tests support Windows x64 only.");
-            if (AppDomain.CurrentDomain.GetAssemblies().Any(assembly => assembly.GetType("SteamManager", false) != null))
+            if (UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies().Any(assembly => assembly.GetType("SteamManager", false) != null))
                 throw new InvalidOperationException("An existing SteamManager integration is loaded. Deliberately reconcile native ownership; Forge will not take it over.");
             // The attempt marker survives managed domain reload. Unproven same-process native retry is refused.
             using (var process = System.Diagnostics.Process.GetCurrentProcess())

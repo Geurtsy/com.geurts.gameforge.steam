@@ -17,7 +17,8 @@ namespace Geurts.GameForge.Steam.Editor
         private UnityEditor.Editor _inspector;
         private ForgeAuthoringValidation _validation;
         private readonly List<ForgeAuthoringSection> _sections = new List<ForgeAuthoringSection>();
-        private Label _message, _overview, _tabSummary;
+        private Label _message, _overview, _tabSummary, _saveReason;
+        private IVisualElementScheduledItem _gateRefresh;
         private VisualElement _body;
         private string _baseline, _tab = "Overview";
         private Button _save;
@@ -40,6 +41,7 @@ namespace Geurts.GameForge.Steam.Editor
             _message = Text(""); _message.style.marginTop = _message.style.marginBottom = 12; rootVisualElement.Add(_message);
             _body = new ScrollView(); _body.style.flexGrow = 1; rootVisualElement.Add(_body);
             if (!_view) Restore(); DrawTab();
+            _gateRefresh?.Pause(); _gateRefresh = rootVisualElement.schedule.Execute(RefreshGate).Every(500);
         }
         private static Label Text(string value) { var label = new Label(value) { enableRichText = false }; label.style.whiteSpace = WhiteSpace.Normal; label.selection.isSelectable = true; label.style.flexShrink = 1; return label; }
         private ForgeAuthoringSection Section(string title, string id)
@@ -63,6 +65,7 @@ namespace Geurts.GameForge.Steam.Editor
                 section.Controls.Add(Text("Edit a draft, then Save configuration. Changes apply next Play or player launch. A development App ID and test launch context are needed only for explicit native testing."));
                 section.Controls.Add(new IMGUIContainer(DrawInspector));
                 _save = new Button(Save) { text = "Review and save configuration", name = "steam_save_configuration" }; section.Controls.Add(_save);
+                _saveReason = Text(""); section.Controls.Add(_saveReason);
                 section.Controls.Add(new Button(Reload) { text = "Reload saved configuration…" }); RefreshGate();
             }
             else if (_tab == "Validation")
@@ -113,7 +116,7 @@ namespace Geurts.GameForge.Steam.Editor
             catch (Exception error) { _message.text = "Reload failed; the current draft is retained. " + error.Message; }
         }
         private void Changed() { Persist(); _validation?.Invalidate(); RefreshGate(); }
-        private void RefreshGate() { _save?.SetEnabled(_view && ForgeEditorOperations.UnavailableReason == null); }
+        private void RefreshGate() { string reason = ForgeEditorOperations.UnavailableReason; _save?.SetEnabled(_view && reason == null); if (_saveReason != null) _saveReason.text = !_view ? "Load a readable configuration before saving." : reason ?? "Save reviews current ownership, guidance and configuration before persisting the draft."; }
         private void Persist()
         {
             if (!_view) return; string json = JsonUtility.ToJson(_view.configuration);
@@ -123,6 +126,6 @@ namespace Geurts.GameForge.Steam.Editor
         private void OnEnable() { Undo.undoRedoPerformed += Changed; EditorApplication.playModeStateChanged += PlayChanged; }
         private void PlayChanged(PlayModeStateChange state) => RefreshGate();
         private void DisposeSections() { foreach (var section in _sections) section.Dispose(); _sections.Clear(); }
-        private void OnDisable() { Persist(); Undo.undoRedoPerformed -= Changed; EditorApplication.playModeStateChanged -= PlayChanged; DisposeSections(); _validation?.Dispose(); _validation = null; if (_inspector) DestroyImmediate(_inspector); if (_view) DestroyImmediate(_view); }
+        private void OnDisable() { Persist(); _gateRefresh?.Pause(); _gateRefresh = null; Undo.undoRedoPerformed -= Changed; EditorApplication.playModeStateChanged -= PlayChanged; DisposeSections(); _validation?.Dispose(); _validation = null; if (_inspector) DestroyImmediate(_inspector); if (_view) DestroyImmediate(_view); }
     }
 }
