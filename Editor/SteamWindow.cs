@@ -1,0 +1,128 @@
+// IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+using System;
+using System.Collections.Generic;
+using Geurts.GameForge.God;
+using Geurts.GameForge.God.Editor;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace Geurts.GameForge.Steam.Editor
+{
+    /// <summary>Passive themed Steam preparation surface with retained Odin drafts and explicit reviewed saves.</summary>
+    public sealed class SteamWindow : EditorWindow
+    {
+        private const string DraftKey = "Geurts.GameForge.Steam.Draft", BaselineKey = DraftKey + ".Baseline";
+        private SteamSettingsView _view;
+        private UnityEditor.Editor _inspector;
+        private ForgeAuthoringValidation _validation;
+        private readonly List<ForgeAuthoringSection> _sections = new List<ForgeAuthoringSection>();
+        private Label _message, _overview, _tabSummary;
+        private VisualElement _body;
+        private string _baseline, _tab = "Overview";
+        private Button _save;
+        /// <summary>Opens the installed owner's standalone or embedded menu surface without starting Steam.</summary>
+        [MenuItem("Tools/Geurts Game Forge/Steam"), BrickEditorMenu(SteamBrick.PackageId)]
+        public static void Open() => ForgeEditorTheme.OpenWindow<SteamWindow>(new Vector2(420, 360), "Steam").Show();
+        /// <summary>Builds native Toolkit controls around an Odin inspector; opening performs no project mutation.</summary>
+        public void CreateGUI()
+        {
+            DisposeSections(); rootVisualElement.Clear(); ForgeEditorTheme.ApplyToolkit(rootVisualElement);
+            rootVisualElement.style.paddingLeft = rootVisualElement.style.paddingRight = 12; rootVisualElement.style.paddingTop = 12;
+            var title = new Label("Steam preparation"); title.style.fontSize = 22; title.style.marginBottom = 8; rootVisualElement.Add(title);
+            rootVisualElement.Add(Text("Windows x64 • Native activation is off by default • Customer distribution is deferred"));
+            _validation ??= new ForgeAuthoringValidation(() => new[] { SteamPreparation.Findings() });
+            var tabs = new VisualElement(); tabs.style.flexDirection = FlexDirection.Row; tabs.style.flexWrap = Wrap.Wrap; tabs.style.marginTop = 16;
+            foreach (string label in new[] { "Overview", "Configuration", "Validation", "Help" })
+            { string selected = label; tabs.Add(new Button(() => { _tab = selected; DrawTab(); }) { text = label, name = "steam_tab_" + label.ToLowerInvariant() }); }
+            rootVisualElement.Add(tabs);
+            _tabSummary = Text(""); _tabSummary.style.marginTop = 8; rootVisualElement.Add(_tabSummary);
+            _message = Text(""); _message.style.marginTop = _message.style.marginBottom = 12; rootVisualElement.Add(_message);
+            _body = new ScrollView(); _body.style.flexGrow = 1; rootVisualElement.Add(_body);
+            if (!_view) Restore(); DrawTab();
+        }
+        private static Label Text(string value) { var label = new Label(value) { enableRichText = false }; label.style.whiteSpace = WhiteSpace.Normal; label.selection.isSelectable = true; label.style.flexShrink = 1; return label; }
+        private ForgeAuthoringSection Section(string title, string id)
+        {
+            var section = new ForgeAuthoringSection(title, id, _validation, true, "steam_" + id); _sections.Add(section); _body.Add(section.Root); return section;
+        }
+        private void DrawTab()
+        {
+            if (_body == null) return; DisposeSections(); _body.Clear();
+            _tabSummary.text = "Preparation: " + _validation.Summary("Preparation").Text + " | Configuration: " + _validation.Summary("Configuration").Text;
+            if (_tab == "Overview")
+            {
+                var section = Section("Current observations", "Overview");
+                _overview = Text(BrickHost.Current?.TryGet<IForgePlatformStatus>(out var status) == true ? status.Snapshot.Availability + ": " + status.Snapshot.Reason : "No active platform provider. Local gameplay does not require a Steam session.");
+                section.Controls.Add(_overview);
+                section.Controls.Add(ForgeAuthoringPresentation.Callout("Evidence scope", "Local prerequisite readiness, native session, identity, client connection and overlay rendering are separate observations. A previous test cannot certify today's session.", FORGE_AUTHORING_SEVERITY.INFORMATION));
+            }
+            else if (_tab == "Configuration")
+            {
+                var section = Section("Launch defaults", "Configuration");
+                section.Controls.Add(Text("Edit a draft, then Save configuration. Changes apply next Play or player launch. A development App ID and test launch context are needed only for explicit native testing."));
+                section.Controls.Add(new IMGUIContainer(DrawInspector));
+                _save = new Button(Save) { text = "Review and save configuration", name = "steam_save_configuration" }; section.Controls.Add(_save);
+                section.Controls.Add(new Button(Reload) { text = "Reload saved configuration…" }); RefreshGate();
+            }
+            else if (_tab == "Validation")
+            {
+                var section = Section("Local prerequisite", "Preparation");
+                section.Controls.Add(new Button(() => { _validation.Invalidate(); SteamPreparation.Inspect(out string detail); _message.text = detail; DrawTab(); }) { text = "Inspect local preparation", name = "steam_inspect_preparation" });
+                var source = new TextField("Tested project Git source") { value = SteamCompatibility.Source, isReadOnly = true, multiline = true }; section.Controls.Add(source);
+                section.Controls.Add(new Button(() => { var findings = SteamBuildValidation.CheckConfiguration(); _message.text = findings.Count == 0 ? "Selected Windows x64 Mono preparation checks passed. Native launch and overlay remain unverified." : string.Join("\n", findings); }) { text = "Inspect Windows preparation" });
+            }
+            else
+            {
+                var section = Section("Getting started and recovery", "Help");
+                section.Controls.Add(Text("1. Install the tested Steamworks.NET Git source in the project through Package Manager. Its import hook may create steam_appid.txt (480) and STEAMWORKS_NET; neither activates Steam.\n\n2. Keep Local development for ordinary authoring and Play. No Steam client or App ID is needed. Inspect local preparation separately.\n\n3. Save deliberate native-test defaults only when a suitable Steam client, matching App ID and account context are available. Start a fresh Editor/player process after a native attempt. The adapter owns callbacks and shutdown only after successful initialization.\n\n4. Use God's bootstrap setup for retained SCN_BigBang and SCN_DevPlayground. This window never changes scenes, profiles, vendor files or another integration.\n\nDuplicate SDKs, legacy SteamManager, malformed defaults or incompatible profiles require explicit reconciliation. Preserve existing files and read the actionable findings. Closing this window retains its draft for this Editor session; save before exiting Unity.\n\nOptional overlay input suspension requires an authored SteamOverlayInput component and selected gameplay maps. UI input, pause and audio behavior remain game choices.\n\nNative session/overlay acceptance and game distribution are separate future milestones. Package Documentation~/GettingStarted.md and Compatibility.md record the tested scope."));
+            }
+        }
+        private void Restore()
+        {
+            try
+            {
+                string retained = SessionState.GetString(DraftKey, ""); SetView(retained.Length == 0 ? SteamPreparation.Load() : JsonUtility.FromJson<SteamConfiguration>(retained));
+                _baseline = retained.Length == 0 ? JsonUtility.ToJson(_view.configuration) : SessionState.GetString(BaselineKey, "");
+                if (retained.Length > 0) _message.text = "Restored this Editor session's unsaved draft. Review before saving.";
+            }
+            catch (Exception error) { _message.text = "Configuration could not be loaded; saved data and retained draft are preserved. " + error.Message; }
+        }
+        private void SetView(SteamConfiguration configuration)
+        {
+            if (configuration == null) throw new InvalidOperationException("The retained draft is malformed. Explicitly reload saved data to discard it.");
+            var next = CreateInstance<SteamSettingsView>(); next.hideFlags = HideFlags.HideAndDontSave; next.configuration = configuration;
+            var editor = UnityEditor.Editor.CreateEditor(next);
+            if (_inspector) DestroyImmediate(_inspector); if (_view) DestroyImmediate(_view); _view = next; _inspector = editor;
+        }
+        private void DrawInspector()
+        {
+            if (!_inspector) return; using (var changed = new EditorGUI.ChangeCheckScope()) { _inspector.OnInspectorGUI(); if (changed.changed) Changed(); }
+        }
+        private void Save()
+        {
+            if (!_view) return;
+            var result = SteamPreparation.Save(SteamPreparation.Review(_view.configuration)); _message.text = result.Detail;
+            if (result.Status == FORGE_OPERATION_STATUS.SUCCEEDED) _baseline = JsonUtility.ToJson(_view.configuration);
+            Changed();
+        }
+        private void Reload()
+        {
+            if (_view && JsonUtility.ToJson(_view.configuration) != _baseline && !EditorUtility.DisplayDialog("Reload Steam defaults?", "Discard this unsaved draft and read the saved defaults?", "Discard and reload", "Keep editing")) return;
+            try { SetView(SteamPreparation.Load()); _baseline = JsonUtility.ToJson(_view.configuration); SessionState.EraseString(DraftKey); SessionState.EraseString(BaselineKey); Changed(); DrawTab(); }
+            catch (Exception error) { _message.text = "Reload failed; the current draft is retained. " + error.Message; }
+        }
+        private void Changed() { Persist(); _validation?.Invalidate(); RefreshGate(); }
+        private void RefreshGate() { _save?.SetEnabled(_view && ForgeEditorOperations.UnavailableReason == null); }
+        private void Persist()
+        {
+            if (!_view) return; string json = JsonUtility.ToJson(_view.configuration);
+            if (json == _baseline) { SessionState.EraseString(DraftKey); SessionState.EraseString(BaselineKey); }
+            else { SessionState.SetString(DraftKey, json); SessionState.SetString(BaselineKey, _baseline ?? ""); }
+        }
+        private void OnEnable() { Undo.undoRedoPerformed += Changed; EditorApplication.playModeStateChanged += PlayChanged; }
+        private void PlayChanged(PlayModeStateChange state) => RefreshGate();
+        private void DisposeSections() { foreach (var section in _sections) section.Dispose(); _sections.Clear(); }
+        private void OnDisable() { Persist(); Undo.undoRedoPerformed -= Changed; EditorApplication.playModeStateChanged -= PlayChanged; DisposeSections(); _validation?.Dispose(); _validation = null; if (_inspector) DestroyImmediate(_inspector); if (_view) DestroyImmediate(_view); }
+    }
+}

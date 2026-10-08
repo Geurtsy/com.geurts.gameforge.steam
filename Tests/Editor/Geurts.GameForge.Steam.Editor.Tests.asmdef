@@ -1,0 +1,9 @@
+{
+  "name": "Geurts.GameForge.Steam.Editor.Tests",
+  "references": ["Geurts.GameForge.God", "Geurts.GameForge.God.Editor", "Geurts.GameForge.Steam", "Geurts.GameForge.Steam.Editor", "Unity.InputSystem"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false,
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll", "Sirenix.OdinInspector.Attributes.dll"]
+}

@@ -1,0 +1,37 @@
+// IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+using System;
+using Geurts.GameForge.God;
+using UnityEngine;
+using UnityEngine.Scripting;
+
+namespace Geurts.GameForge.Steam
+{
+    /// <summary>Optional platform owner discovered and stopped only by God's ordinary lifecycle.</summary>
+    [Brick, Preserve]
+    public sealed class SteamBrick : IBrick
+    {
+        public const string PackageId = "com.geurts.gameforge.steam";
+        public string Id => PackageId;
+        public string DisplayName => "Geurts Game Forge Steam";
+        public string Version => "0.1.0";
+        public string[] Dependencies => new[] { BrickHost.GodId };
+        private SteamSession _session;
+        /// <summary>Registers passive status or starts one explicitly configured native development test.</summary>
+        /// <param name="context">God-owned capability, settings and cleanup context.</param>
+        public void Start(BrickContext context)
+        {
+            ForgeLog.RegisterTopics("Steam"); _session = new SteamSession(context);
+            SteamConfiguration settings = null; string error = null;
+            try { settings = context.Settings.Load<SteamConfiguration>(PackageId); } catch (Exception failure) { error = "Steam settings could not be read: " + failure.Message; }
+            _session.Start(settings, Application.isPlaying, error);
+            var observedSession = _session;
+            context.Own(ForgeDiagnostics.Register(new ForgeInspection { Owner = PackageId, Id = "steam_status", Label = "Steam status", Audience = FORGE_AUDIENCE.DEVELOPER,
+                Read = () => observedSession.Snapshot.Availability + ": " + observedSession.Snapshot.Reason }));
+            context.Own(ForgeDiagnostics.Register(new ForgeHealthCheck { Owner = PackageId, Id = "steam_session", Description = "Cached Steam session observations; no native test is started.",
+                Run = () => new ForgeCheckResult("steam_session", observedSession.Snapshot.Availability == FORGE_PLATFORM_AVAILABILITY.FAILED ? FORGE_CHECK_STATUS.FAIL : FORGE_CHECK_STATUS.SKIPPED,
+                    observedSession.Snapshot.Reason, "Use the Steam window for local preparation. Native acceptance is a separate explicit test.") }));
+        }
+        /// <summary>Stops callback pumping and releases only this brick's native session and retained host.</summary>
+        public void Stop() { var session = _session; _session = null; session?.Stop(); }
+    }
+}

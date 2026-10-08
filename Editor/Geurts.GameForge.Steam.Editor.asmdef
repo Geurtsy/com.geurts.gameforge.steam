@@ -1,0 +1,23 @@
+{
+  "name": "Geurts.GameForge.Steam.Editor",
+  "rootNamespace": "Geurts.GameForge.Steam.Editor",
+  "references": [
+    "Geurts.GameForge.God",
+    "Geurts.GameForge.God.Editor",
+    "Geurts.GameForge.Steam",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": true,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Sirenix.OdinInspector.Attributes.dll",
+    "Sirenix.OdinInspector.Editor.dll",
+    "Sirenix.Utilities.dll",
+    "Sirenix.Utilities.Editor.dll",
+    "Sirenix.Serialization.dll"
+  ],
+  "versionDefines": []
+}

@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.steam",
+  "packageVersion": "0.1.0",
+  "maturity": "pre_release",
+  "prerequisites": [
+    {
+      "required": true,
+      "kind": "package",
+      "detail": "Exact minimum declared by package.json.",
+      "id": "com.geurts.gameforge.god",
+      "minimumVersion": "0.37.0"
+    },
+    {
+      "required": true,
+      "kind": "package",
+      "detail": "Exact minimum declared by package.json.",
+      "id": "com.unity.inputsystem",
+      "minimumVersion": "1.20.0"
+    },
+    {
+      "required": true,
+      "kind": "package",
+      "detail": "Exact minimum declared by package.json.",
+      "id": "com.unity.modules.jsonserialize",
+      "minimumVersion": "1.0.0"
+    },
+    {
+      "required": false,
+      "kind": "external_integration",
+      "detail": "Exact official project Git pin required for prerequisite readiness/native tests; passive local facade compiles without it.",
+      "id": "steamworks_net",
+      "minimumVersion": "2025.164.1"
+    },
+    {
+      "required": true,
+      "kind": "licensed_integration",
+      "detail": "Supported licensed Odin installation through God prerequisites.",
+      "id": "odin_inspector",
+      "minimumVersion": ""
+    },
+    {
+      "required": true,
+      "kind": "licensed_integration",
+      "detail": "Supported licensed Quantum Console installation through God prerequisites.",
+      "id": "quantum_console",
+      "minimumVersion": ""
+    }
+  ],
+  "features": [
+    {
+      "validation": [
+        "local_editor_and_player_required",
+        "stale_review_and_preservation_required"
+      ],
+      "implemented": true,
+      "maturity": "pre_release",
+      "operations": [
+        "inspect_sources",
+        "inspect_steam_preparation",
+        "save_steam_configuration"
+      ],
+      "description": "Passive source/API/import checks and reviewed per-brick defaults.",
+      "provider": "editor",
+      "id": "local_preparation"
+    },
+    {
+      "validation": [
+        "injected_lifecycle_only",
+        "real_native_acceptance_outstanding"
+      ],
+      "implemented": true,
+      "maturity": "experimental_unverified_native",
+      "operations": [],
+      "description": "Conditional native adapter, cached neutral observations and owned callback lifecycle; native acceptance incomplete.",
+      "provider": "runtime",
+      "id": "platform_session"
+    },
+    {
+      "validation": [
+        "shared_input_lease_tests",
+        "physical_overlay_acceptance_outstanding"
+      ],
+      "implemented": true,
+      "maturity": "pre_release",
+      "operations": [],
+      "description": "Opt-in selected gameplay maps use shared overlapping input leases.",
+      "provider": "runtime",
+      "id": "overlay_input"
+    }
+  ],
+  "operations": [
+    {
+      "description": "Read-only owner preparation/source rules; no native activation.",
+      "confirmationRequired": false,
+      "source": "Editor/SteamPreparation.cs",
+      "id": "inspect_sources",
+      "symbol": "SteamAutomationProvider"
+    },
+    {
+      "description": "Read-only owner preparation/source rules; no native activation.",
+      "confirmationRequired": false,
+      "source": "Editor/SteamPreparation.cs",
+      "id": "inspect_steam_preparation",
+      "symbol": "SteamAutomationProvider"
+    },
+    {
+      "description": "Explicit frozen SteamConfigurationReview; validates stale state and saves only Steam defaults.",
+      "confirmationRequired": false,
+      "source": "Editor/SteamPreparation.cs",
+      "id": "save_steam_configuration",
+      "symbol": "SteamAutomationProvider"
+    }
+  ],
+  "validation": {
+    "scope": "Local Windows x64 Mono preparation and injected lifecycle checks. See matching release evidence.",
+    "unverified": [
+      "Real Steam client, App ID/account, identity, callbacks, shutdown and overlay rendering.",
+      "Customer distribution and IL2CPP.",
+      "Interactive Editor appearance and physical input acceptance until separately recorded."
+    ],
+    "unityVersion": "6000.6.3f1"
+  }
+}

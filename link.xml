@@ -1,0 +1,9 @@
+<linker>
+  <assembly fullname="Geurts.GameForge.Steam">
+    <type fullname="Geurts.GameForge.Steam.SteamBrick" preserve="all" />
+    <type fullname="Geurts.GameForge.Steam.SteamCallbackHost" preserve="all" />
+  </assembly>
+  <assembly fullname="Geurts.GameForge.Steam.Backend" ignoreIfMissing="1">
+    <type fullname="Geurts.GameForge.Steam.Backend.SteamworksBackendFactory" preserve="all" />
+  </assembly>
+</linker>

@@ -1,0 +1,34 @@
+{
+  "name": "com.geurts.gameforge.steam",
+  "version": "0.1.0",
+  "displayName": "Geurts Game Forge Steam",
+  "description": "Optional Windows x64 Steam preparation, explicit native-test lifecycle and neutral platform observations. Native activation is off by default; game distribution is deferred.",
+  "unity": "6000.6",
+  "unityRelease": "3f1",
+  "dependencies": {
+    "com.geurts.gameforge.god": "0.37.0",
+    "com.unity.inputsystem": "1.20.0",
+    "com.unity.modules.jsonserialize": "1.0.0"
+  },
+  "author": {
+    "name": "Geurts Game Forge",
+    "url": "https://github.com/Geurtsy"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Geurtsy/com.geurts.gameforge.steam.git"
+  },
+  "documentationUrl": "https://github.com/Geurtsy/com.geurts.gameforge.steam/blob/main/Documentation~/GettingStarted.md",
+  "samples": [
+    {
+      "displayName": "Local Preparation",
+      "path": "Samples~/LocalPreparation",
+      "description": "Explicitly imported cached neutral status example; native activation remains off."
+    },
+    {
+      "displayName": "Native Development Test",
+      "path": "Samples~/NativeDevelopmentTest",
+      "description": "Human acceptance checklist; no test result or automatic native activation."
+    }
+  ]
+}

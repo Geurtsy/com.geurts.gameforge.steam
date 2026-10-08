@@ -1,0 +1,27 @@
+# Steam lifecycle and recovery
+
+God discovers SteamBrick through its ordinary attributed-brick lifecycle. Editor authoring registers passive cached status. Local development creates no adapter, callback host or native-attempt guard. Explicit native mode first verifies unambiguous retained SCN_BigBang ownership, acquires one process attempt, creates the conditional adapter and attempts initialization once. Actual initialized App ID must match saved developer intent.
+
+After successful initialization, an owned CTRL_Steam_Runtime remains in SCN_BigBang. Update pumps callbacks independently of simulation time scale, with bounded connectivity/persona refresh. Identity is provider-qualified and lossless text. Native initialized, client connected, identity available, overlay supported and overlay active are independent observations. SDK overlay support is not rendering acceptance. Status/identity inspection and health checks read cached state and never retry native startup.
+
+Partial failures detach every acquired callback, dispose the adapter, destroy the owned host and release guard handles. Shutdown is called only after this adapter acquired a successful session. Stop is idempotent, clears cached identity and invalidates overlay state. Cleanup errors are retained even when Diagnostics is absent; cleanup continues across owned resources. God removes capabilities/subscriptions when the owner stops. A callback pump failure prevents further pumping and requires a fresh process.
+
+An attempt marker in the OS temporary directory survives managed reload so an unproven same-process native retry is refused. Scene/domain reload combinations never authorize automatic reacquisition. Start a fresh Editor/player process before another deliberate native test. Existing SteamManager or conflicting imports must be reconciled manually; Forge never shuts down foreign integrations. Do not delete an active process marker to force retry.
+
+Optional input cooperation requires adding SteamOverlayInput and assigning an Input Action Asset plus exact gameplay map names. It consumes neutral overlay events and acquires God's shared suspension lease. Overlapping console, loading or other leases keep gameplay suspended until the last owner releases; originally disabled maps remain disabled. UI maps are untouched unless deliberately selected. Missing/removed provider, inactive/unknown overlay and component disable release this component's lease. No automatic simulation pause, mute or settings UI is imposed.
+
+If configuration cannot load, preserve the file and correct it explicitly. If the wrapper differs, restore the tested source through project Package Manager and compile. Missing DLL/invalid architecture/init errors retain actual details without inventing an account cause. Check the configured App ID, launch context, Windows user and entitlement only in a permitted native test. Disable native mode and start a fresh process for ordinary local development.
+
+<!-- GEURTS-RELEASE-CONTEXT:BEGIN -->
+```json
+{
+  "packageId": "com.geurts.gameforge.steam",
+  "dependencies": {
+    "com.geurts.gameforge.god": "0.37.0",
+    "com.unity.inputsystem": "1.20.0",
+    "com.unity.modules.jsonserialize": "1.0.0"
+  },
+  "packageVersion": "0.1.0"
+}
+```
+<!-- GEURTS-RELEASE-CONTEXT:END -->

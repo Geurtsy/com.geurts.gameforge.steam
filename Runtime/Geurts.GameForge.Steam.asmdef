@@ -1,0 +1,8 @@
+{
+  "name": "Geurts.GameForge.Steam",
+  "rootNamespace": "Geurts.GameForge.Steam",
+  "references": ["Geurts.GameForge.God", "Unity.InputSystem", "QFSW.QC"],
+  "overrideReferences": true,
+  "precompiledReferences": ["Sirenix.OdinInspector.Attributes.dll"],
+  "autoReferenced": true
+}

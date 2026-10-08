@@ -1,0 +1,8 @@
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uilds/
+.vs/
+*.csproj
+*.sln
+*.user

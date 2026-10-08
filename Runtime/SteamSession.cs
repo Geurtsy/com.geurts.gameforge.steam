@@ -1,0 +1,134 @@
+// IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Geurts.GameForge.God;
+using UnityEngine;
+
+namespace Geurts.GameForge.Steam
+{
+    /// <summary>Owns one Steam lifecycle and cached neutral observations. Local mode acquires no native resources.</summary>
+    internal sealed class SteamSession : IForgePlatformStatus, IForgePlatformIdentity
+    {
+        private readonly BrickContext _context;
+        private readonly Func<ISteamBackend> _createBackend;
+        private readonly Func<GameObject> _createHost;
+        private readonly Func<IDisposable> _acquireGuard;
+        private ISteamBackend _backend;
+        private IDisposable _guard;
+        private GameObject _host;
+        private ForgePlatformIdentity _identity;
+        private bool _started, _stopped, _pumping, _acceptObservations;
+        private FORGE_PLATFORM_FACT _overlay = FORGE_PLATFORM_FACT.UNKNOWN;
+        public ForgePlatformSnapshot Snapshot { get; private set; } = new ForgePlatformSnapshot("steam", FORGE_PLATFORM_AVAILABILITY.UNCONFIGURED, "Native activation is off. Configure explicitly for a development test.");
+        internal string CleanupFailure { get; private set; }
+        internal SteamSession(BrickContext context, Func<ISteamBackend> createBackend = null, Func<GameObject> createHost = null, Func<IDisposable> acquireGuard = null)
+        {
+            _context = context; _createBackend = createBackend ?? SteamBackendResolver.Create;
+            _createHost = createHost ?? (() => { if (ForgeBootstrap.RequireOwnershipScene().name != "SCN_BigBang") throw new InvalidOperationException("Steam native tests require the retained SCN_BigBang ownership scene."); return ForgeBootstrap.CreateRuntimeHost("CTRL_Steam_Runtime"); });
+            _acquireGuard = acquireGuard ?? SteamProcessGuard.Acquire;
+        }
+        internal void Start(SteamConfiguration configuration, bool runtime, string configurationError = null)
+        {
+            if (_started) throw new InvalidOperationException("The session has already started."); _started = true;
+            if (_context.TryGet<IForgePlatformStatus>(out _) || _context.TryGet<IForgePlatformIdentity>(out _))
+                throw new InvalidOperationException("A platform provider already owns the neutral contracts. Stop the conflicting owner explicitly.");
+            _context.Provide<IForgePlatformStatus>(this); _context.Provide<IForgePlatformIdentity>(this);
+            string finding = configurationError ?? configuration?.Validate() ?? "Steam configuration is unavailable.";
+            if (!string.IsNullOrEmpty(finding)) { State(FORGE_PLATFORM_AVAILABILITY.FAILED, finding); return; }
+            if (!runtime || configuration.mode == STEAM_EXECUTION_MODE.LOCAL_DEVELOPMENT)
+            { State(FORGE_PLATFORM_AVAILABILITY.UNCONFIGURED, runtime ? "Local development: native Steam is off. No client or App ID is required." : "Editor authoring is passive. Saved native-test configuration applies on the next Play or player launch."); return; }
+            State(FORGE_PLATFORM_AVAILABILITY.STARTING, "Attempting the explicitly configured development test once.");
+            try
+            {
+                _host = _createHost();
+                _guard = _acquireGuard();
+                _backend = _createBackend();
+                _acceptObservations = true;
+                _backend.ObservationChanged += Observe; _backend.OverlayChanged += Overlay;
+                var observation = _backend.Start(configuration.developmentAppId);
+                _pumping = true; Observe(observation);
+                if (_host) _host.AddComponent<SteamCallbackHost>().Bind(this);
+            }
+            catch (Exception error)
+            {
+                Cleanup(); State(FORGE_PLATFORM_AVAILABILITY.FAILED, error.Message + (CleanupFailure == null ? "" : " Cleanup: " + CleanupFailure));
+                if (ForgeLog.CaptureAvailable) ForgeLog.Exception(error, null, "Steam");
+            }
+        }
+        internal void Tick()
+        {
+            if (!_pumping || _stopped) return;
+            try { _backend.Pump(); }
+            catch (Exception error) { Cleanup(); State(FORGE_PLATFORM_AVAILABILITY.FAILED, "Steam callback pump failed: " + error.Message + ". A fresh process is required for another test." + (CleanupFailure == null ? "" : " Cleanup: " + CleanupFailure)); if (ForgeLog.CaptureAvailable) ForgeLog.Exception(error, null, "Steam"); }
+        }
+        private void Observe(SteamObservation value)
+        {
+            if (_stopped || !_acceptObservations || value == null) return;
+            bool changed = !Equals(_identity, value.Identity) || Snapshot.Availability != FORGE_PLATFORM_AVAILABILITY.READY ||
+                Snapshot.ClientConnection != Fact(value.Connected) || Snapshot.OverlayAvailability != Fact(value.OverlayAvailable);
+            _identity = value.Identity;
+            Snapshot = new ForgePlatformSnapshot("steam", FORGE_PLATFORM_AVAILABILITY.READY, value.Connected ? "Native session initialized. Overlay rendering and game release readiness require separate evidence." : "Native session initialized with disconnected client. Local gameplay remains usable.", true,
+                Fact(value.Connected), Fact(_identity != null), Fact(value.OverlayAvailable));
+            if (changed) _context.Publish(new ForgePlatformStatusChanged(Snapshot));
+        }
+        private static FORGE_PLATFORM_FACT Fact(bool value) => value ? FORGE_PLATFORM_FACT.AVAILABLE : FORGE_PLATFORM_FACT.UNAVAILABLE;
+        private void Overlay(bool active)
+        {
+            if (!_pumping || _stopped || _overlay == Fact(active)) return;
+            _overlay = Fact(active); _context.Publish(new ForgePlatformOverlayChanged("steam", _overlay));
+        }
+        private void State(FORGE_PLATFORM_AVAILABILITY availability, string reason)
+        { _identity = null; Snapshot = new ForgePlatformSnapshot("steam", availability, reason); _context.Publish(new ForgePlatformStatusChanged(Snapshot)); }
+        /// <summary>Reads cached identity without calling any native API.</summary>
+        /// <param name="identity">Current observation, or null.</param>
+        /// <returns>Whether the owning native session currently has an identity.</returns>
+        public bool TryGetIdentity(out ForgePlatformIdentity identity) { identity = _identity; return identity != null && Snapshot.NativeSessionReady && !_stopped; }
+        internal void Stop()
+        {
+            if (_stopped) return; _stopped = true; Cleanup();
+            _context.Publish(new ForgePlatformOverlayChanged("steam", FORGE_PLATFORM_FACT.UNKNOWN));
+            State(FORGE_PLATFORM_AVAILABILITY.STOPPED, CleanupFailure ?? "Owned Steam session stopped; cached identity cleared.");
+            if (CleanupFailure != null) throw new InvalidOperationException(CleanupFailure);
+        }
+        private void Cleanup()
+        {
+            _pumping = false; _acceptObservations = false; _identity = null; _overlay = FORGE_PLATFORM_FACT.UNKNOWN;
+            var failures = new List<Exception>();
+            if (_backend != null)
+            {
+                var backend = _backend; _backend = null;
+                try { backend.ObservationChanged -= Observe; backend.OverlayChanged -= Overlay; } catch (Exception error) { failures.Add(error); }
+                try { backend.Dispose(); } catch (Exception error) { failures.Add(error); }
+            }
+            if (_host) { var host = _host; _host = null; try { UnityEngine.Object.Destroy(host); } catch (Exception error) { failures.Add(error); } }
+            if (_guard != null) { var guard = _guard; _guard = null; try { guard.Dispose(); } catch (Exception error) { failures.Add(error); } }
+            if (failures.Count > 0) CleanupFailure = "Steam cleanup failed: " + string.Join("; ", failures.Select(error => error.Message));
+        }
+    }
+    internal sealed class SteamProcessGuard : IDisposable
+    {
+        private FileStream _handle;
+        private SteamProcessGuard(FileStream handle) { _handle = handle; }
+        internal static IDisposable Acquire()
+        {
+            if (Application.platform != RuntimePlatform.WindowsEditor && Application.platform != RuntimePlatform.WindowsPlayer || IntPtr.Size != 8)
+                throw new PlatformNotSupportedException("Native tests support Windows x64 only.");
+            if (AppDomain.CurrentDomain.GetAssemblies().Any(assembly => assembly.GetType("SteamManager", false) != null))
+                throw new InvalidOperationException("An existing SteamManager integration is loaded. Deliberately reconcile native ownership; Forge will not take it over.");
+            // The attempt marker survives managed domain reload. Unproven same-process native retry is refused.
+            using (var process = System.Diagnostics.Process.GetCurrentProcess())
+            {
+                string directory = Path.Combine(Path.GetTempPath(), "geurts_steam_attempts");
+                if (Directory.Exists(directory) && (File.GetAttributes(directory) & FileAttributes.ReparsePoint) != 0) throw new IOException("Steam guard storage must be a regular directory.");
+                Directory.CreateDirectory(directory);
+                string path = Path.Combine(directory, process.Id + "_" + process.StartTime.ToUniversalTime().Ticks + ".attempt");
+                try { return new SteamProcessGuard(new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.Read)); }
+                catch (IOException error) { throw new InvalidOperationException("A Steam native attempt already belongs to this process, or its guard is unavailable. Start a fresh Editor/player process for another explicit native test.", error); }
+            }
+        }
+        /// <summary>Releases only this owned handle. The attempt marker intentionally prevents same-process retry.</summary>
+        public void Dispose() { _handle?.Dispose(); _handle = null; }
+    }
+}
