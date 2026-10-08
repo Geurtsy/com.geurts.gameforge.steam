@@ -5,6 +5,7 @@ using System.Linq;
 using Geurts.GameForge.God.Editor;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace Geurts.GameForge.Steam.Editor.Tests
 {
@@ -62,6 +63,28 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             Assert.That(operations.Select(value => value.Id), Is.EquivalentTo(new[] { "inspect_sources", "inspect_steam_preparation", "save_steam_configuration" }));
             Assert.That(steps.Single().Dependencies, Is.Empty); Assert.That(File.Exists(SteamPreparation.SettingsPath), Is.False);
             Assert.That(UnityEngine.Object.FindObjectsByType<SteamCallbackHost>(), Is.Empty);
+        }
+        /// <summary>The detached authoring surface exposes all workflows without opening a native window or saving data.</summary>
+        [Test] public void PassiveWindowProvidesHelpAndConfigurationWithNoSaveSideEffect()
+        {
+            var window = ScriptableObject.CreateInstance<SteamWindow>();
+            try
+            {
+                window.CreateGUI();
+                foreach (string tab in new[] { "overview", "configuration", "validation", "help" }) Assert.That(window.rootVisualElement.Q<Button>("steam_tab_" + tab), Is.Not.Null);
+                typeof(SteamWindow).GetField("_tab", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(window, "Configuration"); window.CreateGUI();
+                Assert.That(window.rootVisualElement.Q<Button>("steam_save_configuration"), Is.Not.Null); Assert.That(window.rootVisualElement.Query<IMGUIContainer>().ToList().Count, Is.EqualTo(1));
+                Assert.That(File.Exists(SteamPreparation.SettingsPath), Is.False);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(window); }
+        }
+        /// <summary>A malformed settings file keeps the Help route reachable without destructive replacement.</summary>
+        [Test] public void PassiveWindowPreservesMalformedSavedSettings()
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(SteamPreparation.SettingsPath)); File.WriteAllText(SteamPreparation.SettingsPath, "malformed settings");
+            var window = ScriptableObject.CreateInstance<SteamWindow>();
+            try { window.CreateGUI(); Assert.That(window.rootVisualElement.Q<Button>("steam_tab_help"), Is.Not.Null); Assert.That(File.ReadAllText(SteamPreparation.SettingsPath), Is.EqualTo("malformed settings")); }
+            finally { UnityEngine.Object.DestroyImmediate(window); }
         }
         /// <summary>The real installed wrapper's local metadata can be checked without native activation.</summary>
         [Test] public void InstalledWrapperHasCompatibleCurrentPassiveEvidence()
