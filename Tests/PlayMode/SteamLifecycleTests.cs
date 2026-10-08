@@ -13,6 +13,41 @@ namespace Geurts.GameForge.Steam.Tests
 {
     internal sealed class SteamLifecycleTests
     {
+        /// <summary>Exercises the optional published Diagnostics input binding against the actual opt-in Steam component.</summary>
+        [Test] public void OptionalDiagnosticsConsoleBindingRetainsItsOwnInputLease()
+        {
+            var connectionType = Type.GetType("Geurts.GameForge.Diagnostics.DiagnosticsConsoleConnection, Geurts.GameForge.Diagnostics", false);
+            if (connectionType == null) Assert.Ignore("Optional Diagnostics peer is absent; the ordinary Steam lifecycle remains independent.");
+            if (!File.Exists(Path.Combine(Path.GetDirectoryName(Application.dataPath), "stage2_fixture.txt"))) Assert.Ignore("Requires the explicit disposable fixture.");
+            var registry = BrickHost.Current; Assert.That(registry, Is.Not.Null);
+            string settings = Path.Combine(registry.Settings.Root, SteamBrick.PackageId + ".json"); byte[] saved = File.Exists(settings) ? File.ReadAllBytes(settings) : null;
+            bool enabled = registry.Settings.Read(SteamBrick.PackageId).enabled;
+            var provider = new OverlayOwner(); var root = new GameObject("CTRL_OverlayDiagnostics_Test"); root.SetActive(false);
+            var consoleRoot = new GameObject("CTRL_ConsoleInput_Test"); consoleRoot.SetActive(false);
+            IDisposable connection = null;
+            using (var asset = new InputActionAssetScope())
+            {
+                var gameplay = new InputActionMap("Gameplay"); gameplay.AddAction("Move", binding: "<Keyboard>/w"); asset.Value.AddActionMap(gameplay); gameplay.Enable();
+                try
+                {
+                    registry.SetEnabled(SteamBrick.PackageId, false); registry.Register(provider);
+                    var policy = root.AddComponent<SteamOverlayInput>(); policy.actions = asset.Value; policy.gameplayMaps = new[] { "Gameplay" }; root.SetActive(true);
+                    var consoleType = Type.GetType("QFSW.QC.QuantumConsole, QFSW.QC", true); var console = consoleRoot.AddComponent(consoleType);
+                    connection = (IDisposable)Activator.CreateInstance(connectionType, console, new[] { asset.Value });
+                    provider.Active(true); connectionType.GetMethod("PauseInput").Invoke(connection, null);
+                    provider.Active(false); Assert.That(gameplay.enabled, Is.False, "Closing the overlay cannot release the console's lease.");
+                    connectionType.GetMethod("ResumeInput").Invoke(connection, null); Assert.That(gameplay.enabled, Is.True);
+                    provider.Active(true); connection.Dispose(); connection = null; Assert.That(gameplay.enabled, Is.False);
+                    root.SetActive(false); Assert.That(gameplay.enabled, Is.True);
+                }
+                finally
+                {
+                    connection?.Dispose(); UnityEngine.Object.DestroyImmediate(root); UnityEngine.Object.DestroyImmediate(consoleRoot);
+                    registry.Unregister(provider.Id); registry.SetEnabled(SteamBrick.PackageId, enabled);
+                    if (saved != null) File.WriteAllBytes(settings, saved); else if (File.Exists(settings)) File.Delete(settings);
+                }
+            }
+        }
         /// <summary>Exercises the actual opt-in component and provider removal alongside an overlapping input owner.</summary>
         [UnityTest] public IEnumerator AuthoredOverlayInputCooperatesWithAnotherOwnerAndProviderRemoval()
         {
