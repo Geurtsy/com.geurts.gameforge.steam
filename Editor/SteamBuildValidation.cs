@@ -8,6 +8,9 @@ using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Profile;
 using UnityEditor.Build.Reporting;
+using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
+using Geurts.GameForge.God;
 
 namespace Geurts.GameForge.Steam.Editor
 {
@@ -29,11 +32,27 @@ namespace Geurts.GameForge.Steam.Editor
                 var scenes = (profile != null && profile.overrideGlobalScenes ? profile.scenes : EditorBuildSettings.globalScenes).Where(scene => scene.enabled).ToArray();
                 if (scenes.Length < 2 || Path.GetFileNameWithoutExtension(scenes[0].path) != "SCN_BigBang" || Path.GetFileNameWithoutExtension(scenes[1].path) != "SCN_DevPlayground")
                     findings.Add("The selected profile must enable SCN_BigBang first and SCN_DevPlayground second. Use God's bootstrap setup explicitly.");
-                var bootstrap = BuildForgeSetup.InspectBootstrap(); if (bootstrap.Status != FORGE_SETUP_STATUS.READY) findings.Add(bootstrap.Detail);
+                InspectSavedBootstrap(findings);
                 if (configuration.mode == STEAM_EXECUTION_MODE.STEAM_DEVELOPMENT_TEST && !SteamPreparation.Inspect(out string detail)) findings.Add(detail);
             }
             catch (Exception error) { findings.Add("Steam build evidence is unavailable: " + error.Message); }
             return findings;
+        }
+        private static void InspectSavedBootstrap(List<string> findings)
+        {
+            Scene preview = default;
+            try
+            {
+                string path = BuildForgeSetup.BootScenePath;
+                if (!File.Exists(path)) { findings.Add("Missing retained bootstrap scene. Use God's bootstrap setup."); return; }
+                var loaded = SceneManager.GetSceneByPath(path);
+                if (loaded.isLoaded && loaded.isDirty) { findings.Add("Save the authored bootstrap scene before building."); return; }
+                preview = EditorSceneManager.OpenPreviewScene(path);
+                var owners = preview.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<ForgeBootstrap>(true)).ToArray();
+                if (owners.Length != 1 || !owners[0].isActiveAndEnabled) findings.Add("SCN_BigBang requires exactly one enabled authored ForgeBootstrap.");
+            }
+            catch (Exception error) { findings.Add("Saved bootstrap could not be inspected: " + error.Message); }
+            finally { if (preview.IsValid()) EditorSceneManager.ClosePreviewScene(preview); }
         }
         /// <summary>Rejects an unsupported actual build without editing its settings.</summary>
         /// <param name="report">Unity's actual build request.</param>
@@ -53,7 +72,7 @@ namespace Geurts.GameForge.Steam.Editor
             string data = Path.Combine(root, Path.GetFileNameWithoutExtension(report.summary.outputPath) + "_Data");
             var copies = Directory.Exists(data) ? Directory.GetFiles(data, "steam_api64.dll", SearchOption.AllDirectories) : Array.Empty<string>();
             bool wrapper = UnityEditor.PackageManager.PackageInfo.GetAllRegisteredPackages().Any(package => package.name == SteamCompatibility.PackageId);
-            if (wrapper && (copies.Length != 1 || !SteamPrerequisiteInspector.NativeMatches(copies[0])) || !wrapper && copies.Length != 0 || File.Exists(Path.Combine(root, "steam_api64.dll")))
+            if (wrapper && (copies.Length != 1 || !SteamPrerequisiteInspector.NativeMatches(copies[0])) || !wrapper && copies.Length != 0 || File.Exists(Path.Combine(root, "steam_api64.dll")) || File.Exists(Path.Combine(root, "steam_api.dll")) || Directory.Exists(data) && Directory.GetFiles(data, "steam_api.dll", SearchOption.AllDirectories).Length > 0)
                 throw new BuildFailedException("Actual Steam native output differs from the tested plugin profile. Inspect the staged output and vendor importer settings; Forge did not repair it.");
             if (File.Exists(Path.Combine(root, "steam_appid.txt"))) throw new BuildFailedException("A development steam_appid.txt is staged beside the player. Reconcile the output explicitly; Forge never treats it as a customer identity or distributes it automatically.");
         }

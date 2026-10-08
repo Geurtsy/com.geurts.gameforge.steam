@@ -1,4 +1,11 @@
 {
+  "examples": [
+    {
+      "source": "Tools~/Examples/AutomationExample.cs",
+      "symbol": "SteamAutomationExample"
+    }
+  ],
+  "historicalDocuments": [],
   "currentDocuments": [
     "README.md",
     "Documentation~/GettingStarted.md",
@@ -6,15 +13,8 @@
     "Documentation~/Lifecycle.md",
     "Documentation~/AIUsability.md"
   ],
-  "examples": [
-    {
-      "source": "Tools~/Examples/AutomationExample.cs",
-      "symbol": "SteamAutomationExample"
-    }
-  ],
   "packageVersion": "0.1.0",
   "schemaVersion": "1.0.0",
-  "historicalDocuments": [],
-  "packageId": "com.geurts.gameforge.steam",
-  "previousVersion": "0.0.0"
+  "previousVersion": "0.0.0",
+  "packageId": "com.geurts.gameforge.steam"
 }

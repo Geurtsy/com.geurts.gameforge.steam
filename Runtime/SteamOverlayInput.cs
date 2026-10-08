@@ -26,6 +26,8 @@ namespace Geurts.GameForge.Steam
             _registry = BrickHost.Current; if (_registry == null) return;
             _unsubscribe = _registry.Subscribe<ForgePlatformOverlayChanged>(Changed);
             _capabilityUnsubscribe = _registry.Subscribe<CapabilityChanged>(change => { if (change.Contract == typeof(IForgePlatformStatus) && !change.Available) Release(); });
+            if (_registry.TryGet<IForgePlatformStatus>(out var status) && status.Snapshot.ProviderId == "steam")
+                Changed(new ForgePlatformOverlayChanged("steam", status.Snapshot.OverlayActive));
         }
         private void Changed(ForgePlatformOverlayChanged value)
         {

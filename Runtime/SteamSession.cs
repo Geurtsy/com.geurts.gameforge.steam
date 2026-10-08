@@ -70,14 +70,16 @@ namespace Geurts.GameForge.Steam
                 Snapshot.ClientConnection != Fact(value.Connected) || Snapshot.OverlayAvailability != Fact(value.OverlayAvailable);
             _identity = value.Identity;
             Snapshot = new ForgePlatformSnapshot("steam", FORGE_PLATFORM_AVAILABILITY.READY, value.Connected ? "Native session initialized. Overlay rendering and game release readiness require separate evidence." : "Native session initialized with disconnected client. Local gameplay remains usable.", true,
-                Fact(value.Connected), Fact(_identity != null), Fact(value.OverlayAvailable));
+                Fact(value.Connected), Fact(_identity != null), Fact(value.OverlayAvailable), _overlay);
             if (changed) _context.Publish(new ForgePlatformStatusChanged(Snapshot));
         }
         private static FORGE_PLATFORM_FACT Fact(bool value) => value ? FORGE_PLATFORM_FACT.AVAILABLE : FORGE_PLATFORM_FACT.UNAVAILABLE;
         private void Overlay(bool active)
         {
             if (!_pumping || _stopped || _overlay == Fact(active)) return;
-            _overlay = Fact(active); _context.Publish(new ForgePlatformOverlayChanged("steam", _overlay));
+            _overlay = Fact(active);
+            Snapshot = new ForgePlatformSnapshot("steam", Snapshot.Availability, Snapshot.Reason, Snapshot.NativeSessionReady, Snapshot.ClientConnection, Snapshot.IdentityAvailability, Snapshot.OverlayAvailability, _overlay);
+            _context.Publish(new ForgePlatformOverlayChanged("steam", _overlay));
         }
         private void State(FORGE_PLATFORM_AVAILABILITY availability, string reason)
         { _identity = null; Snapshot = new ForgePlatformSnapshot("steam", availability, reason); _context.Publish(new ForgePlatformStatusChanged(Snapshot)); }
@@ -88,13 +90,14 @@ namespace Geurts.GameForge.Steam
         internal void Stop()
         {
             if (_stopped) return; _stopped = true; Cleanup();
-            _context.Publish(new ForgePlatformOverlayChanged("steam", FORGE_PLATFORM_FACT.UNKNOWN));
             State(FORGE_PLATFORM_AVAILABILITY.STOPPED, CleanupFailure ?? "Owned Steam session stopped; cached identity cleared.");
             if (CleanupFailure != null) throw new InvalidOperationException(CleanupFailure);
         }
         private void Cleanup()
         {
-            _pumping = false; _acceptObservations = false; _identity = null; _overlay = FORGE_PLATFORM_FACT.UNKNOWN;
+            _pumping = false; _acceptObservations = false; _identity = null;
+            if (_overlay != FORGE_PLATFORM_FACT.UNKNOWN) _context.Publish(new ForgePlatformOverlayChanged("steam", FORGE_PLATFORM_FACT.UNKNOWN));
+            _overlay = FORGE_PLATFORM_FACT.UNKNOWN;
             var failures = new List<Exception>();
             if (_backend != null)
             {

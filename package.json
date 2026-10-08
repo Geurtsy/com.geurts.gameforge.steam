@@ -21,14 +21,14 @@
   "documentationUrl": "https://github.com/Geurtsy/com.geurts.gameforge.steam/blob/main/Documentation~/GettingStarted.md",
   "samples": [
     {
-      "displayName": "Local Preparation",
+      "description": "Explicitly imported cached neutral status example; native activation remains off.",
       "path": "Samples~/LocalPreparation",
-      "description": "Explicitly imported cached neutral status example; native activation remains off."
+      "displayName": "Local Preparation"
     },
     {
-      "displayName": "Native Development Test",
+      "description": "Human acceptance checklist; no test result or automatic native activation.",
       "path": "Samples~/NativeDevelopmentTest",
-      "description": "Human acceptance checklist; no test result or automatic native activation."
+      "displayName": "Native Development Test"
     }
   ]
 }
