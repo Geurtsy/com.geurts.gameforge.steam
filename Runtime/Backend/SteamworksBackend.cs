@@ -29,6 +29,12 @@ namespace Geurts.GameForge.Steam.Backend
         public SteamObservation Start(uint expectedAppId)
         {
             if (_owned || _disposed) throw new InvalidOperationException("This adapter cannot be started twice.");
+#if UNITY_EDITOR
+            var source = UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(SteamAPI).Assembly);
+            if (UnityEditor.EditorApplication.isCompiling || UnityEditor.EditorApplication.isUpdating || UnityEditor.EditorUtility.scriptCompilationFailed ||
+                source?.source != UnityEditor.PackageManager.PackageSource.Git || source.git?.hash != SteamCompatibility.Commit || source.version != SteamCompatibility.Version)
+                throw new InvalidOperationException("The current Editor wrapper source/compilation differs from the tested pin. Reconcile and inspect local preparation before a fresh native test.");
+#endif
             if (!Packsize.Test()) throw new InvalidOperationException("Steamworks.NET managed packing is incompatible with this process.");
             var result = SteamAPI.InitEx(out string error);
             if (result != ESteamAPIInitResult.k_ESteamAPIInitResult_OK) throw new InvalidOperationException("Steam initialization failed (" + result + "): " + error + ". Verify client, App ID launch context, OS user and entitlement; no specific account cause is inferred.");
