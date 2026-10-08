@@ -109,6 +109,7 @@ namespace Geurts.GameForge.Steam.Editor.Tests
     }
     internal sealed class SteamReloadTests
     {
+        private static string ReloadKey => "Geurts.Steam.ReloadValidation." + TestContext.CurrentContext.Test.Name + ".";
         /// <summary>Verifies default local startup with ordinary domain and scene reloads.</summary>
         [UnityTest] public IEnumerator LocalModeSurvivesOrdinaryReloads() => VerifyLocal(EnterPlayModeOptions.None);
         /// <summary>Verifies local capability replacement across repeated Play without domain reload.</summary>
@@ -121,14 +122,18 @@ namespace Geurts.GameForge.Steam.Editor.Tests
         {
             if (!File.Exists(Path.Combine(SteamPreparation.ProjectRoot, "stage2_fixture.txt")) || !File.Exists(BuildForgeSetup.BootScenePath))
                 Assert.Ignore("Requires the explicitly prepared disposable Stage 2 bootstrap fixture.");
-            byte[] saved = File.Exists(SteamPreparation.SettingsPath) ? File.ReadAllBytes(SteamPreparation.SettingsPath) : null;
-            var start = EditorSceneManager.playModeStartScene; bool enabled = EditorSettings.enterPlayModeOptionsEnabled; var previous = EditorSettings.enterPlayModeOptions;
+            // Unity's test runner restores the iterator program counter after a domain reload, not its local variables.
+            // Persist the loop and restoration evidence outside the managed domain before yielding.
+            SessionState.SetBool(ReloadKey + "saved", File.Exists(SteamPreparation.SettingsPath));
+            SessionState.SetString(ReloadKey + "settings", File.Exists(SteamPreparation.SettingsPath) ? Convert.ToBase64String(File.ReadAllBytes(SteamPreparation.SettingsPath)) : "");
+            SessionState.SetString(ReloadKey + "start", EditorSceneManager.playModeStartScene ? AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene) : "");
+            SessionState.SetBool(ReloadKey + "enabled", EditorSettings.enterPlayModeOptionsEnabled); SessionState.SetInt(ReloadKey + "options", (int)EditorSettings.enterPlayModeOptions); SessionState.SetInt(ReloadKey + "pass", 0);
             try
             {
                 SteamPreparation.Store.Save(SteamBrick.PackageId, new SteamConfiguration());
                 EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(BuildForgeSetup.BootScenePath);
                 EditorSettings.enterPlayModeOptionsEnabled = true; EditorSettings.enterPlayModeOptions = options;
-                for (int pass = 0; pass < 2; pass++)
+                while (SessionState.GetInt(ReloadKey + "pass", 0) < 2)
                 {
                     yield return new EnterPlayMode(); yield return null; yield return null;
                     Assert.That(BrickHost.Current.TryGet<IForgePlatformStatus>(out var status), Is.True);
@@ -137,12 +142,16 @@ namespace Geurts.GameForge.Steam.Editor.Tests
                     using (var process = System.Diagnostics.Process.GetCurrentProcess())
                         Assert.That(process.Modules.Cast<System.Diagnostics.ProcessModule>().Any(module => module.ModuleName.Equals("steam_api64.dll", StringComparison.OrdinalIgnoreCase)), Is.False);
                     yield return new ExitPlayMode();
+                    SessionState.SetInt(ReloadKey + "pass", SessionState.GetInt(ReloadKey + "pass", 0) + 1);
                 }
             }
             finally
             {
-                EditorSceneManager.playModeStartScene = start; EditorSettings.enterPlayModeOptions = previous; EditorSettings.enterPlayModeOptionsEnabled = enabled;
-                if (saved != null) File.WriteAllBytes(SteamPreparation.SettingsPath, saved); else if (File.Exists(SteamPreparation.SettingsPath)) File.Delete(SteamPreparation.SettingsPath);
+                string start = SessionState.GetString(ReloadKey + "start", ""); EditorSceneManager.playModeStartScene = start.Length > 0 ? AssetDatabase.LoadAssetAtPath<SceneAsset>(start) : null;
+                EditorSettings.enterPlayModeOptions = (EnterPlayModeOptions)SessionState.GetInt(ReloadKey + "options", 0); EditorSettings.enterPlayModeOptionsEnabled = SessionState.GetBool(ReloadKey + "enabled", false);
+                if (SessionState.GetBool(ReloadKey + "saved", false)) File.WriteAllBytes(SteamPreparation.SettingsPath, Convert.FromBase64String(SessionState.GetString(ReloadKey + "settings", "")));
+                else if (File.Exists(SteamPreparation.SettingsPath)) File.Delete(SteamPreparation.SettingsPath);
+                SessionState.EraseBool(ReloadKey + "saved"); SessionState.EraseString(ReloadKey + "settings"); SessionState.EraseString(ReloadKey + "start"); SessionState.EraseBool(ReloadKey + "enabled"); SessionState.EraseInt(ReloadKey + "options"); SessionState.EraseInt(ReloadKey + "pass");
             }
         }
     }
