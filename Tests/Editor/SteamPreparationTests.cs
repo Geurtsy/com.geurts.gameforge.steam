@@ -1,17 +1,28 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using System;
+using System.Collections;
 using System.IO;
 using System.Linq;
 using Geurts.GameForge.God.Editor;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UIElements;
+using UnityEditor;
+using UnityEngine.TestTools;
 
 namespace Geurts.GameForge.Steam.Editor.Tests
 {
     internal sealed class SteamPreparationTests
     {
         private byte[] _saved;
+        /// <summary>Waits for the real Editor's idle transition before testing explicit authoring admission.</summary>
+        [UnitySetUp] public IEnumerator AwaitIdle()
+        {
+            yield return null;
+            double deadline = EditorApplication.timeSinceStartup + 20;
+            while ((EditorApplication.isCompiling || EditorApplication.isUpdating) && EditorApplication.timeSinceStartup < deadline) yield return null;
+            Assert.That(EditorApplication.isCompiling || EditorApplication.isUpdating, Is.False, "The disposable Editor did not reach idle authoring state.");
+        }
         /// <summary>Preserves the isolated fixture's saved defaults before each explicit mutation test.</summary>
         [SetUp] public void SetUp()
         {
