@@ -32,7 +32,7 @@ namespace Geurts.GameForge.Steam.Editor
             rootVisualElement.style.paddingLeft = rootVisualElement.style.paddingRight = 12; rootVisualElement.style.paddingTop = 12;
             var title = new Label("Steam preparation"); title.style.fontSize = 22; title.style.marginBottom = 8; rootVisualElement.Add(title);
             rootVisualElement.Add(Text("Windows x64 • Native activation is off by default • Customer distribution is deferred"));
-            _validation ??= new ForgeAuthoringValidation(() => new[] { SteamPreparation.Findings() });
+            _validation ??= new ForgeAuthoringValidation(EvaluateAuthoring);
             var tabs = new VisualElement(); tabs.style.flexDirection = FlexDirection.Row; tabs.style.flexWrap = Wrap.Wrap; tabs.style.marginTop = 16;
             foreach (string label in new[] { "Overview", "Configuration", "Validation", "Help" })
             { string selected = label; tabs.Add(new Button(() => { _tab = selected; DrawTab(); }) { text = label, name = "steam_tab_" + label.ToLowerInvariant() }); }
@@ -44,6 +44,12 @@ namespace Geurts.GameForge.Steam.Editor
             _gateRefresh?.Pause(); _gateRefresh = rootVisualElement.schedule.Execute(RefreshGate).Every(500);
         }
         private static Label Text(string value) { var label = new Label(value) { enableRichText = false }; label.style.whiteSpace = WhiteSpace.Normal; label.selection.isSelectable = true; label.style.flexShrink = 1; return label; }
+        private IEnumerable<ForgeAuthoringObjectResult> EvaluateAuthoring()
+        {
+            yield return SteamPreparation.Findings();
+            if (_view) yield return SteamAuthoringRules.Configuration(_view.configuration, _view, "Configuration");
+        }
+        private void UpdateSummary() { if (_tabSummary != null && _validation != null) _tabSummary.text = "Preparation: " + _validation.Summary("Preparation").Text + " | Configuration: " + _validation.Summary("Configuration").Text; }
         private ForgeAuthoringSection Section(string title, string id)
         {
             var section = new ForgeAuthoringSection(title, id, _validation, true, "steam_" + id); _sections.Add(section); _body.Add(section.Root); return section;
@@ -116,7 +122,7 @@ namespace Geurts.GameForge.Steam.Editor
             catch (Exception error) { _message.text = "Reload failed; the current draft is retained. " + error.Message; }
         }
         private void Changed() { Persist(); _validation?.Invalidate(); RefreshGate(); }
-        private void RefreshGate() { string reason = ForgeEditorOperations.UnavailableReason; _save?.SetEnabled(_view && reason == null); if (_saveReason != null) _saveReason.text = !_view ? "Load a readable configuration before saving." : reason ?? "Save reviews current ownership, guidance and configuration before persisting the draft."; }
+        private void RefreshGate() { UpdateSummary(); string reason = ForgeEditorOperations.UnavailableReason; _save?.SetEnabled(_view && reason == null); if (_saveReason != null) _saveReason.text = !_view ? "Load a readable configuration before saving." : reason ?? "Save reviews current ownership, guidance and configuration before persisting the draft."; }
         private void Persist()
         {
             if (!_view) return; string json = JsonUtility.ToJson(_view.configuration);

@@ -16,6 +16,8 @@ namespace Geurts.GameForge.Steam
         public InputActionAsset actions;
         [ForgeSection("Overlay input"), BoxGroup("Overlay input/Maps", false), ValidateInput(nameof(HasValidGameplayMaps), "Select existing gameplay map names from the authored Input Action Asset."), Tooltip("Exact map names to suspend only while the Steam overlay is active. Leave UI maps out.")]
         public string[] gameplayMaps = Array.Empty<string>();
+        [ForgeSection("Help", false, 100), ShowInInspector, DisplayAsString(false), HideLabel, Tooltip("Setup and recovery for this optional authored input connection.")]
+        private string Help => "Assign an Input Action Asset, then list the exact gameplay map names to suspend while the Steam overlay is active. Leave UI maps out unless you deliberately want them suspended. This component imposes no pause or audio policy. Shared leases preserve other owners' suspensions and release this owner's suspension when the overlay closes, its provider disappears or this component disables. Invalid references suspend nothing; correct the inline findings. A native Steam overlay requires separate standalone acceptance. Local development works without native Steam.";
         private BrickRegistry _registry;
         private Action _unsubscribe, _capabilityUnsubscribe;
         private ForgeInputSuspensionLease _lease;
@@ -37,7 +39,16 @@ namespace Geurts.GameForge.Steam
             if (_registry.TryGet<IForgePlatformStatus>(out var status) && status.Snapshot.ProviderId == "steam")
                 Changed(new ForgePlatformOverlayChanged("steam", status.Snapshot.OverlayActive));
         }
-        private bool HasValidGameplayMaps() => actions && gameplayMaps != null && gameplayMaps.All(name => !string.IsNullOrWhiteSpace(name) && actions.FindActionMap(name, false) != null);
+        /// <summary>Returns the same passive authoring issue used by runtime admission and the Inspector.</summary>
+        public string ConfigurationIssue()
+        {
+            if (!actions) return "Assign the Input Action Asset containing the gameplay maps to suspend.";
+            if (gameplayMaps == null || gameplayMaps.Length == 0) return "Select at least one gameplay map; leave UI maps out unless deliberately selected.";
+            foreach (string name in gameplayMaps)
+                if (string.IsNullOrWhiteSpace(name) || actions.FindActionMap(name, false) == null) return "Select existing gameplay map names from the authored Input Action Asset: " + (name ?? "<empty>") + ".";
+            return "";
+        }
+        private bool HasValidGameplayMaps() => ConfigurationIssue().Length == 0;
         private void Changed(ForgePlatformOverlayChanged value)
         {
             if (value.ProviderId != "steam") return;

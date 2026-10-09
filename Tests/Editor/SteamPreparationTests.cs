@@ -99,6 +99,24 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             try { window.CreateGUI(); Assert.That(window.rootVisualElement.Q<Button>("steam_tab_help"), Is.Not.Null); Assert.That(File.ReadAllText(SteamPreparation.SettingsPath), Is.EqualTo("malformed settings")); }
             finally { UnityEngine.Object.DestroyImmediate(window); }
         }
+        /// <summary>Invalid drafts remain discoverable before Configuration is opened and clear when corrected.</summary>
+        [Test] public void InactiveConfigurationTabReportsCurrentDraftAndClearsAfterCorrection()
+        {
+            var window = ScriptableObject.CreateInstance<SteamWindow>();
+            try
+            {
+                window.CreateGUI(); var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+                var view = (SteamSettingsView)typeof(SteamWindow).GetField("_view", flags).GetValue(window);
+                view.configuration.mode = STEAM_EXECUTION_MODE.STEAM_DEVELOPMENT_TEST;
+                typeof(SteamWindow).GetMethod("Changed", flags).Invoke(window, null);
+                Assert.That(window.rootVisualElement.Query<Label>().ToList().Any(label => label.text.Contains("Configuration: Error")), Is.True);
+                view.configuration.mode = STEAM_EXECUTION_MODE.LOCAL_DEVELOPMENT;
+                typeof(SteamWindow).GetMethod("Changed", flags).Invoke(window, null);
+                Assert.That(window.rootVisualElement.Query<Label>().ToList().Any(label => label.text.Contains("Configuration: Error")), Is.False);
+                Assert.That(File.Exists(SteamPreparation.SettingsPath), Is.False);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(window); }
+        }
         /// <summary>The real installed wrapper's local metadata can be checked without native activation.</summary>
         [Test] public void InstalledWrapperHasCompatibleCurrentPassiveEvidence()
         {

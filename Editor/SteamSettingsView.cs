@@ -1,4 +1,6 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+using System.Collections.Generic;
+using Geurts.GameForge.God;
 using Geurts.GameForge.God.Editor;
 using Sirenix.OdinInspector;
 using UnityEditor;
@@ -13,7 +15,30 @@ namespace Geurts.GameForge.Steam.Editor
         public SteamConfiguration configuration = new SteamConfiguration();
     }
     [CustomEditor(typeof(SteamSettingsView))]
-    internal sealed class SteamSettingsEditor : ForgeThemedEditor { }
-    [CustomEditor(typeof(SteamOverlayInput))]
-    internal sealed class SteamOverlayInputEditor : ForgeThemedEditor { }
+    internal sealed class SteamSettingsEditor : ForgeThemedEditor
+    {
+        protected override IEnumerable<ForgeAuthoringObjectResult> EvaluateAuthoring() { foreach (var item in targets) yield return SteamAuthoringRules.Configuration(((SteamSettingsView)item).configuration, item, "Launch configuration"); }
+    }
+    [CustomEditor(typeof(SteamOverlayInput)), CanEditMultipleObjects]
+    internal sealed class SteamOverlayInputEditor : ForgeThemedEditor
+    {
+        protected override IEnumerable<ForgeAuthoringObjectResult> EvaluateAuthoring()
+        {
+            foreach (var item in targets)
+            {
+                var component = (SteamOverlayInput)item; string issue = component.ConfigurationIssue();
+                var findings = issue.Length == 0 ? new ForgeAuthoringFinding[0] : new[] { ForgeAuthoringFinding.Detailed("Overlay input", component.actions ? "Gameplay maps" : "Actions", issue, ruleId: "steam_overlay_input", ownerPackageId: SteamBrick.PackageId, remedy: "Correct the selected input references; inspection changes nothing.").ForObject(component, component.actions ? "gameplayMaps" : "actions") };
+                yield return ForgeAuthoringObjectResult.Checked(component, findings);
+            }
+        }
+    }
+    internal static class SteamAuthoringRules
+    {
+        internal static ForgeAuthoringObjectResult Configuration(SteamConfiguration value, Object owner, string section)
+        {
+            string issue = value?.Validate() ?? "Load a readable configuration before saving.";
+            var findings = issue.Length == 0 ? new ForgeAuthoringFinding[0] : new[] { ForgeAuthoringFinding.Detailed(section, "Launch defaults", issue, ruleId: "steam_configuration_draft", ownerPackageId: SteamBrick.PackageId, remedy: "Correct the draft before saving. Native activation occurs only on a later launch.").ForObject(owner, "configuration") };
+            return ForgeAuthoringObjectResult.Checked(owner, findings);
+        }
+    }
 }
