@@ -1,8 +1,9 @@
 # Changelog
 
-## 0.1.0 - 2026-10-08
+## 0.1.0 - 2026-10-09
 
 - Add passive local preparation, explicit reviewed defaults, setup recommendations and supported inspection/save operations.
 - Add a version-constrained Windows x64 Steamworks.NET adapter, retained callback host, cached neutral identity/status and overlay notifications.
 - Add opt-in gameplay-map input suspension using God's shared leases.
+- Validate actual unsaved drafts and selected overlay-input components through shared authoring findings; retain collapsed and inactive summaries, Undo correction and component Help.
 - Keep native activation disabled by default. Native session/overlay acceptance and customer distribution remain incomplete; see Compatibility.md.
