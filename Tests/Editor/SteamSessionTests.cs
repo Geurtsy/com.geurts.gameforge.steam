@@ -110,7 +110,7 @@ namespace Geurts.GameForge.Steam.Editor.Tests
         {
             private readonly Func<BrickContext, SteamSession> _create;
             public string Id { get; }
-            public string DisplayName => "Test owner"; public string Version => "0.1.0"; public string[] Dependencies => Array.Empty<string>();
+            public string DisplayName => "Test owner"; public string Version => "0.1.1"; public string[] Dependencies => Array.Empty<string>();
             internal SteamSession Session;
             internal Harness(Func<BrickContext, SteamSession> create, string id = "com.geurts.gameforge.teststeam") { _create = create; Id = id; }
             public void Start(BrickContext context) => Session = _create(context);

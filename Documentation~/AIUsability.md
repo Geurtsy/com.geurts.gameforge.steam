@@ -27,11 +27,19 @@ Native activation, account tests, overlay acceptance and customer distribution h
 {
   "packageId": "com.geurts.gameforge.steam",
   "dependencies": {
-    "com.geurts.gameforge.god": "0.37.0",
+    "com.geurts.gameforge.god": "0.38.2",
     "com.unity.inputsystem": "1.20.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   },
-  "packageVersion": "0.1.0"
+  "packageVersion": "0.1.1"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->
+
+## Supported module settings
+
+This release supports God's legacy `{id, enabled, json}` envelope and optional integer `formatVersion: 1` markers in the envelope or object payload. Malformed JSON, wrong identities, unsupported versions and incompatible known field types/values block configuration-dependent use or writes with the exact file and reason. No automatic migration/reset occurs. Supported unknown members are retained; edits to collections containing unknown element fields are blocked when safe identity retention cannot be established. Older packages may discard newer fields, so use the owning newer package for those files.
+
+Supported payload: SteamConfiguration schemaVersion 1: supported execution mode, developmentAppId and Windows backend Mono. Local development permits AppID zero and never activates native Steam. Native and customer-distribution acceptance remain separate and unverified.
+
+The Editor file is `ProjectSettings/GeurtsGameForge/com.geurts.gameforge.steam.json`; distributed-player overrides stay in their separate persistent-data directory. For manual repair, stop the affected module and close Unity, inspect only this owner's file and the fields above, optionally preserve your own copy outside the managed directory, then repair supported values or deliberately remove that exact file to request defaults. Removing it loses only this module's configuration. Reopen Unity and verify the module before enabling/saving. Other module files and gameplay saves are unaffected.

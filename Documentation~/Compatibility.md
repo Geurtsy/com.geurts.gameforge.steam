@@ -8,7 +8,7 @@
 | Source | c21a8f0e31c56ae8707130967faf491f7dd7c0d8, official rlabrecque/Steamworks.NET UPM subdirectory |
 | Native asset | Plugins/steam_api64.dll, PE AMD64, 317080 bytes |
 | Native SHA-256 | eb17909a76668cf9ae0b92a618a34a50f6c73d3a6787cb4dd8ce36a8b10bfb75 |
-| Required Forge dependency | God 0.37.0; no mandatory optional peers |
+| Required Forge dependency | God 0.38.2; no mandatory optional peers |
 | Local guidance | Validated Commandments 0.51.0 or newer before authoring saves |
 
 The facade, Editor UI and neutral God contracts have no Steamworks compile reference. A separate backend assembly references the wrapper only when Unity's package versionDefine selects exactly [2025.164.1], with DISABLESTEAMWORKS absent, on Editor/WindowsStandalone64. Missing or incompatible wrapper installations disable the backend while preserving passive local use. Inspector reflection checks API signatures without invoking vendor methods or native loading. Current source, assembly participation, plugin settings, binary architecture/hash and compilation remain separate evidence.
@@ -26,11 +26,11 @@ Primary references: [selected wrapper release](https://github.com/rlabrecque/Ste
 {
   "packageId": "com.geurts.gameforge.steam",
   "dependencies": {
-    "com.geurts.gameforge.god": "0.37.0",
+    "com.geurts.gameforge.god": "0.38.2",
     "com.unity.inputsystem": "1.20.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   },
-  "packageVersion": "0.1.0"
+  "packageVersion": "0.1.1"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

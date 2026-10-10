@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 — 2026-10-11
+
+- Validate saved Steam configuration before use or writes without activating native Steam.
+- Complete missing public API contracts, serialized field guidance and safe internal naming conventions.
+
+
 ## 0.1.0 - 2026-10-09
 
 - Add passive local preparation, explicit reviewed defaults, setup recommendations and supported inspection/save operations.

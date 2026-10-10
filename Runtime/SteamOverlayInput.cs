@@ -40,6 +40,7 @@ namespace Geurts.GameForge.Steam
                 Changed(new ForgePlatformOverlayChanged("steam", status.Snapshot.OverlayActive));
         }
         /// <summary>Returns the same passive authoring issue used by runtime admission and the Inspector.</summary>
+        /// <returns>The string result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public string ConfigurationIssue()
         {
             if (!actions) return "Assign the Input Action Asset containing the gameplay maps to suspend.";

@@ -10,7 +10,7 @@ namespace Geurts.GameForge.Steam
     public enum STEAM_EXECUTION_MODE { LOCAL_DEVELOPMENT, STEAM_DEVELOPMENT_TEST, CUSTOMER_LAUNCH_DEFERRED }
     /// <summary>Per-brick developer configuration consumed at the next Play or player launch.</summary>
     [Serializable]
-    public sealed class SteamConfiguration
+    public sealed class SteamConfiguration : Geurts.GameForge.God.IValidatedBrickSettings
     {
         [HideInInspector, Tooltip("Version of the saved Steam configuration contract.")]
         public int schemaVersion = 1;
@@ -21,6 +21,9 @@ namespace Geurts.GameForge.Steam
         [ForgeSection("Launch configuration"), BoxGroup("Launch configuration/Values", false), Tooltip("The initial tested Windows x64 scripting backend. Other backends require separate validation.")]
         public string windowsBackend = "Mono";
         private bool ValidAppId(uint value) => mode != STEAM_EXECUTION_MODE.STEAM_DEVELOPMENT_TEST || value != 0;
+        /// <summary>Checks the saved schema and local configuration without loading or initializing native Steam.</summary>
+        /// <returns>The owner's unsupported configuration reason, or an empty string for supported local values.</returns>
+        public string ValidateSettings() => Validate();
         /// <summary>Returns an actionable configuration finding without saving or activating Steam.</summary>
         /// <returns>An empty string for valid supported configuration.</returns>
         public string Validate()
