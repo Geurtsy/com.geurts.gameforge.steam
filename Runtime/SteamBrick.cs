@@ -8,8 +8,12 @@ namespace Geurts.GameForge.Steam
 {
     /// <summary>Optional platform owner discovered and stopped only by God's ordinary lifecycle.</summary>
     [Brick, Preserve]
-    public sealed class SteamBrick : IBrick
+    public sealed class SteamBrick : IBrick, IBrickSettingsValidation
     {
+        /// <summary>Checks supported saved configuration while disabled or running, without starting services or repairing stored values.</summary>
+        /// <param name="json">The complete object payload from this owner's settings envelope.</param>
+        public void ValidateSettingsJson(string json) => BrickSettingsStore.ValidateJson<SteamConfiguration>(json);
+
         public const string PackageId = "com.geurts.gameforge.steam";
         public string Id => PackageId;
         public string DisplayName => "Geurts Game Forge Steam";
