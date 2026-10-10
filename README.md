@@ -19,3 +19,5 @@ Optional Geurts Game Forge Windows Steam preparation and platform integration.
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->
+
+Use [practical game integration](Documentation~/GameIntegration.md) for setup, use, failure handling and cleanup.
