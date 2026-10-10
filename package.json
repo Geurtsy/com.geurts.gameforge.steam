@@ -1,6 +1,6 @@
 {
   "name": "com.geurts.gameforge.steam",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "displayName": "Geurts Game Forge Steam",
   "description": "Optional Windows x64 Steam preparation, explicit native-test lifecycle and neutral platform observations. Native activation is off by default; game distribution is deferred.",
   "unity": "6000.6",

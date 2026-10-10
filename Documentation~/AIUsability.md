@@ -31,7 +31,9 @@ Native activation, account tests, overlay acceptance and customer distribution h
     "com.unity.inputsystem": "1.20.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   },
-  "packageVersion": "0.1.0"
+  "packageVersion": "0.1.1"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->
+
+Continue to the [checked practical integration](GameIntegration.md) when implementing game behavior; source inspection alone is not a successful integration.

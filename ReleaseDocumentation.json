@@ -3,6 +3,10 @@
     {
       "source": "Tools~/Examples/AutomationExample.cs",
       "symbol": "SteamAutomationExample"
+    },
+    {
+      "source": "Tools~/Examples/GameIntegrationRecipe.cs",
+      "symbol": "GameSteamPreparation"
     }
   ],
   "historicalDocuments": [],
@@ -11,10 +15,20 @@
     "Documentation~/GettingStarted.md",
     "Documentation~/Compatibility.md",
     "Documentation~/Lifecycle.md",
-    "Documentation~/AIUsability.md"
+    "Documentation~/AIUsability.md",
+    "Documentation~/GameIntegration.md"
   ],
-  "packageVersion": "0.1.0",
+  "packageVersion": "0.1.1",
   "schemaVersion": "1.0.0",
-  "previousVersion": "0.0.0",
-  "packageId": "com.geurts.gameforge.steam"
+  "previousVersion": "0.1.0",
+  "packageId": "com.geurts.gameforge.steam",
+  "integrationRecipes": [
+    {
+      "source": "Tools~/Examples/GameIntegrationRecipe.cs",
+      "testSource": "Tools~/Examples/GameIntegrationRecipeTests.cs",
+      "tests": [
+        "Geurts.GameForge.Examples.Tests.SteamIntegrationRecipeTests.LocalConfigurationRequiresUnchangedReviewedEvidence"
+      ]
+    }
+  ]
 }
