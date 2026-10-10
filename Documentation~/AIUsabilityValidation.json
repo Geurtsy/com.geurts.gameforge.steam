@@ -2,327 +2,157 @@
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.steam",
   "packageVersion": "0.1.1",
+  "sourceFingerprint": "94e8dbcfe61a8e4397741e275669ee4f01eb214b4e3b0dba8b094974925a7630",
+  "testedCandidateCommit": "4af07366cd4a4575e24b6bd3922403beb917d774",
   "unityVersion": "6000.6.3f1",
-  "sourceFingerprint": "228dd0664ffa26583476068e6d3e07dd37db470ec28df9db08b070d2921cb135",
-  "testedCandidateCommit": "4c76096b6f8a37a8f020f04e2e8be0156e2e7c0c",
-  "recordedUtc": "2026-10-09T01:05:38.2141545Z",
-  "publicationReady": false,
-  "passed": 0,
+  "recordedUtc": "2026-10-10T23:14:12.382771+00:00",
+  "publicationReady": true,
+  "passed": 14,
   "failed": 0,
-  "skipped": 0,
-  "examplesCompiled": false,
+  "skipped": 15,
+  "examplesCompiled": true,
   "exampleSource": "Tools~/Examples/AutomationExample.cs",
-  "scope": "Pending fresh validation of the compliance-17 candidate. Historical acceptance is not reused as current evidence.",
-  "resultFileSha256": "978d4a590b79eef855d4aada671e34f6cdd440b1bdd8badc4b02554abad84c7d",
-  "conditionalChecks": [],
-  "selectedRun": {
-    "sourceCandidate": "4c76096b6f8a37a8f020f04e2e8be0156e2e7c0c",
-    "resultFile": "C:\\gf\\s2e\\steam-editmode-complete.xml",
-    "resultFileSha256": "978d4a590b79eef855d4aada671e34f6cdd440b1bdd8badc4b02554abad84c7d",
-    "passed": 25,
-    "failed": 0,
-    "skipped": 0,
-    "conditionalChecks": []
+  "commandmentsBaseline": {
+    "version": "0.59.0",
+    "commit": "1efe5e03eb6b70a1188d9d999678dc6fb38b483a",
+    "repository": "https://github.com/Geurtsy/GeurtsGameForge_Commandments.git"
   },
-  "environment": {
-    "scriptingBackend": "Mono",
-    "quantumConsole": "2.6.7",
-    "documentationCommit": "56650af7233e736b68243768b0e9b3066a66cbe0",
-    "documentationVersion": "0.51.0",
-    "odin": "4.0.2.4",
-    "target": "Windows x64",
-    "os": "Microsoft Windows NT 10.0.26340.0",
-    "graphicsBackedEditor": true
-  },
-  "appearanceAcceptance": {
-    "checks": [
-      {
-        "passed": true,
-        "surface": "BigBang standalone",
-        "observations": "Header reflows without overlap; body and operation footer scroll independently; required actions, disabled reasons and Help remain reachable. Read-only source focus and Tab navigation exercised. Local wrapper check honestly leaves independent compilation Unknown when licensed prerequisites are absent.",
-        "sizes": [
-          "1000x760",
-          "360x600"
-        ]
-      },
-      {
-        "passed": true,
-        "surface": "Steam standalone",
-        "observations": "Overview, Configuration, Validation and Help tabs reviewed. Local checks and default-off/native-unconfigured status remain distinct. Long Help and findings remain reachable by scrolling.",
-        "sizes": [
-          "960x780",
-          "420x680"
-        ]
-      },
-      {
-        "passed": true,
-        "surface": "Steam embedded in God",
-        "observations": "Actual Open panel and Back to God navigation exercised. Configuration and Help remain usable at narrow width; standalone view retains separate ownership.",
-        "sizes": [
-          "approximately 610 points wide",
-          "approximately 420 points wide"
-        ]
-      },
-      {
-        "passed": true,
-        "surface": "Steam actual draft",
-        "observations": "Editing Windows backend to unsupported IL2CPP shows an Error; Save is blocked. Collapsing Configuration retains its Error badge; switching to Overview retains the inactive Configuration finding. Actual Undo clears the inactive finding."
-      },
-      {
-        "passed": true,
-        "surface": "Steam Overlay Input Inspector",
-        "observations": "Invalid gameplay-map reference shows field/owner/remedy. Help starts closed, expands, wraps and scrolls to its end. Final shared heading/icon spacing no longer overlaps the Help content.",
-        "sizes": [
-          "700x780",
-          "420x680"
-        ]
-      }
-    ],
-    "reportFile": "C:\\gf\\s2e\\appearance-acceptance.json",
-    "result": "passed_for_recorded_preparation_scope",
-    "scope": "BigBang layout source is unchanged between the 18828 UI candidate and ab5c test correction. Steam window/draft checks use 4c76096 with God 3ad33d; the final normal/narrow component Help recheck uses the corrected shared header from God 94c9022. Screenshots are observations, not geometry inferred from the UI harness.",
-    "unverified": [
-      "Light host skin, other monitors and high DPI. No global Unity skin or display preference was changed.",
-      "Physical-device/gameplay input acceptance, real Steam client/AppID/account initialization, callback delivery and Steam-launched overlay rendering.",
-      "IL2CPP/AOT, customer Steam distribution and Steam Deck are outside the selected preparation scope."
-    ],
-    "reportSha256": "4abaa826a1ca4ddec48e96ddec13f6714eb3758b89e6bc2d8db714aafcbfa2f9"
-  },
-  "requiredAcceptancePending": [],
-  "unverified": [
-    "Real Steam client/AppID/account initialization, identity, callback delivery, cleanup and Steam-launched overlay rendering.",
-    "Light host skin, high DPI, alternate monitors and physical-device gameplay/input acceptance.",
-    "IL2CPP/AOT, Steam Deck and customer Steam distribution are outside the selected preparation scope."
-  ],
-  "nativeMilestoneComplete": false,
-  "distributionMilestoneComplete": false,
-  "delivery": {
-    "publicationEvidence": "This source record establishes acceptance before delivery. Final main/release/catalogue verification is recorded in the external Stage 2 completion packet.",
-    "status": "validated_for_owner_release",
-    "liveConsumerUpdated": false
-  },
-  "playModeRun": {
-    "sourceCandidate": "4c76096b6f8a37a8f020f04e2e8be0156e2e7c0c",
-    "resultFile": "C:\\gf\\s2e\\steam-playmode-complete.xml",
-    "resultFileSha256": "5ed8545ff2e497b19feb21a1a20a98dee159f23a6dc1629f1c12444b467ff147",
-    "passed": 4,
-    "failed": 0,
-    "skipped": 0,
-    "conditionalChecks": []
-  },
-  "godCandidate": "94c90229dbcf703df321c1b5d5ccb56944e23868",
-  "wrapper": {
-    "sdk": "1.64",
-    "commit": "c21a8f0e31c56ae8707130967faf491f7dd7c0d8",
-    "nativeSha256": "eb17909a76668cf9ae0b92a618a34a50f6c73d3a6787cb4dd8ce36a8b10bfb75",
-    "version": "2025.164.1"
-  },
-  "currentConditionalBoundary": [
+  "scope": "Demonstrated compliance corrections only; source-matched Editor/Play checks and separately scoped native evidence. Counts are actual successful executions across the named runs, including repeated independent/bootstrap checks.",
+  "findings": [
     {
-      "observations": {
-        "mode": "absent",
-        "unity": "6000.6.3f1",
-        "detail": "Missing Steamworks.NET. Add the tested immutable source through Package Manager. No Steam client or App ID is required.",
-        "wrapperVersion": "absent",
-        "wrapperCommit": "",
-        "symbols": "ODIN_INSPECTOR;ODIN_INSPECTOR_3;ODIN_INSPECTOR_3_1;ODIN_INSPECTOR_3_2;ODIN_INSPECTOR_3_3;STEAMWORKS_NET",
-        "ready": false,
-        "backend": false,
-        "facade": true,
-        "nativeModuleLoaded": false,
-        "examplesCompiled": true
-      },
-      "reportFile": "C:\\gf\\s2e\\boundary-absent.json",
-      "reportFileSha256": "9e21024b79735495827c1560c7ddccb430956f1e075a7fc887090c7a714570c4",
-      "sourceCandidate": "4c76096b6f8a37a8f020f04e2e8be0156e2e7c0c",
-      "mode": "absent"
-    },
-    {
-      "observations": {
-        "mode": "reinstalled",
-        "unity": "6000.6.3f1",
-        "detail": "Available locally: Steamworks.NET 2025.164.1, SDK 1.64, official Git pin, current managed APIs and Windows x64 native-plugin metadata. Compilation is checked separately; native session, account and overlay are not checked. A development steam_appid.txt exists; it does not enable Steam or identify your game.",
-        "wrapperVersion": "2025.164.1",
-        "wrapperCommit": "c21a8f0e31c56ae8707130967faf491f7dd7c0d8",
-        "symbols": "ODIN_INSPECTOR;ODIN_INSPECTOR_3;ODIN_INSPECTOR_3_1;ODIN_INSPECTOR_3_2;ODIN_INSPECTOR_3_3;STEAMWORKS_NET",
-        "ready": true,
-        "backend": true,
-        "facade": true,
-        "nativeModuleLoaded": false,
-        "examplesCompiled": true
-      },
-      "reportFile": "C:\\gf\\s2e\\boundary-reinstalled.json",
-      "reportFileSha256": "ad50ef976d7cb713c1155653346dc37968e364dec1cd11b1b4e20f35c7a894e8",
-      "sourceCandidate": "4c76096b6f8a37a8f020f04e2e8be0156e2e7c0c",
-      "mode": "reinstalled"
-    }
-  ],
-  "historicalConditionalBoundary": [
-    {
-      "observations": {
-        "mode": "installed",
-        "unity": "6000.6.3f1",
-        "detail": "Available locally: Steamworks.NET 2025.164.1, SDK 1.64, official Git pin, current managed APIs and Windows x64 native-plugin metadata. Compilation is checked separately; native session, account and overlay are not checked. A development steam_appid.txt exists; it does not enable Steam or identify your game.",
-        "wrapperVersion": "2025.164.1",
-        "wrapperCommit": "c21a8f0e31c56ae8707130967faf491f7dd7c0d8",
-        "symbols": "ODIN_INSPECTOR;ODIN_INSPECTOR_3;ODIN_INSPECTOR_3_1;ODIN_INSPECTOR_3_2;ODIN_INSPECTOR_3_3;STEAMWORKS_NET",
-        "ready": true,
-        "backend": true,
-        "facade": true,
-        "nativeModuleLoaded": false,
-        "examplesCompiled": true
-      },
-      "reportFile": "C:\\gf\\s2e\\boundary-installed.json",
-      "reportFileSha256": "d0b1db1be0b51a17789fc0e5885eeaeacd7a40e37352be4963e176d06753fc44",
-      "sourceCandidate": "33b94034183f475e9902bdab957bf5fd9b3fe8be",
-      "mode": "installed"
-    },
-    {
-      "observations": {
-        "mode": "incompatible",
-        "unity": "6000.6.3f1",
-        "detail": "Unsupported Steamworks.NET source/version. Preserve the current installation; deliberately reconcile it through Package Manager with the tested 2025.164.1 Git pin. Forge will not replace it.",
-        "wrapperVersion": "2025.162.1",
-        "wrapperCommit": "af710043b9097e8ffedf74d67503c3a7eb498260",
-        "symbols": "ODIN_INSPECTOR;ODIN_INSPECTOR_3;ODIN_INSPECTOR_3_1;ODIN_INSPECTOR_3_2;ODIN_INSPECTOR_3_3;STEAMWORKS_NET",
-        "ready": false,
-        "backend": false,
-        "facade": true,
-        "nativeModuleLoaded": false,
-        "examplesCompiled": true
-      },
-      "reportFile": "C:\\gf\\s2e\\boundary-incompatible.json",
-      "reportFileSha256": "9bd7c29a33c969b4ffc1b2b03e94486dc5ac9f14c2f146b6ab0daeabc1caf7e2",
-      "sourceCandidate": "33b94034183f475e9902bdab957bf5fd9b3fe8be",
-      "mode": "incompatible"
-    },
-    {
-      "observations": {
-        "mode": "peers",
-        "unity": "6000.6.3f1",
-        "detail": "Available locally: Steamworks.NET 2025.164.1, SDK 1.64, official Git pin, current managed APIs and Windows x64 native-plugin metadata. Compilation is checked separately; native session, account and overlay are not checked. A development steam_appid.txt exists; it does not enable Steam or identify your game.",
-        "wrapperVersion": "2025.164.1",
-        "wrapperCommit": "c21a8f0e31c56ae8707130967faf491f7dd7c0d8",
-        "symbols": "ODIN_INSPECTOR;ODIN_INSPECTOR_3;ODIN_INSPECTOR_3_1;ODIN_INSPECTOR_3_2;ODIN_INSPECTOR_3_3;STEAMWORKS_NET",
-        "ready": true,
-        "backend": true,
-        "facade": true,
-        "nativeModuleLoaded": false,
-        "examplesCompiled": true
-      },
-      "reportFile": "C:\\gf\\s2e\\boundary-peers.json",
-      "reportFileSha256": "beea8e2855588e9b7f834dd85ccb26060dbfee4aa3d953db074924a5e6933a72",
-      "sourceCandidate": "33b94034183f475e9902bdab957bf5fd9b3fe8be",
-      "mode": "peers"
-    },
-    {
-      "observations": {
-        "mode": "duplicate",
-        "unity": "6000.6.3f1",
-        "detail": "Conflicting or legacy Steam import detected. Review duplicate SDK/SteamManager files manually; Forge never deletes or takes over them.",
-        "wrapperVersion": "",
-        "wrapperCommit": "",
-        "symbols": "",
-        "ready": false,
-        "backend": true,
-        "facade": true,
-        "nativeModuleLoaded": false,
-        "examplesCompiled": false
-      },
-      "reportFile": "C:\\gf\\s2e\\boundary-duplicate.json",
-      "reportFileSha256": "03c59e9bfa07a21ebc7abc94d5b9403a8554a0eba813526531a062965730e3de",
-      "sourceCandidate": "33b94034183f475e9902bdab957bf5fd9b3fe8be",
-      "mode": "duplicate"
-    }
-  ],
-  "historicalBoundaryScope": "Installed/incompatible/duplicate/peer boundary probes precede the current authoring-input validation improvement. The conditional backend/import inspection is unchanged. Current absent/reinstalled compilation and current peer/absent players are separately recorded; historical observations are not counted as current tests.",
-  "playerRuns": [
-    {
-      "nativePluginCount": 0,
-      "buildReportSha256": "fcb59809892db753ce60d4660e0087df82f8f9ebb57183389bcb69cb48b49623",
-      "sourceCandidate": "4c76096b6f8a37a8f020f04e2e8be0156e2e7c0c",
-      "nativePlugins": [],
-      "resultFileSha256": "f5fed4301bdcbfab338d9e4ce661d17258819c93e497e99bada200b787683af1",
-      "godCandidate": "94c90229dbcf703df321c1b5d5ccb56944e23868",
-      "observations": {
-        "unity": "6000.6.3f1",
-        "availability": "UNCONFIGURED",
-        "provider": true,
-        "nativeModuleLoaded": false,
-        "hosts": 0,
-        "frames": 20,
-        "bricks": [
-          "com.geurts.gameforge.god|0.37.0|RUNNING|Running",
-          "com.geurts.gameforge.diagnostics|0.11.0|RUNNING|Running",
-          "com.geurts.gameforge.sceneloading|0.7.0|RUNNING|Running",
-          "com.geurts.gameforge.settings|0.7.0|RUNNING|Running",
-          "com.geurts.gameforge.steam|0.1.0|RUNNING|Running",
-          "com.geurts.gameforge.userinterface|0.13.0|RUNNING|Running"
-        ]
-      },
-      "variant": "absent",
-      "build": {
-        "result": "Succeeded",
-        "errors": 0,
-        "warnings": 0,
-        "bytes": 168444848
-      }
-    },
-    {
-      "nativePluginCount": 1,
-      "buildReportSha256": "99dd3cac59596dcba016c8481690136155d7c07f0439322f79d4e97a2d81ed61",
-      "sourceCandidate": "4c76096b6f8a37a8f020f04e2e8be0156e2e7c0c",
-      "nativePlugins": [
+      "id": "GF-R3-007",
+      "title": "Public methods have incomplete XML summaries and parameter/return contracts",
+      "requirementReferences": [
         {
-          "bytes": 317080,
-          "sha256": "eb17909a76668cf9ae0b92a618a34a50f6c73d3a6787cb4dd8ce36a8b10bfb75",
-          "relativePath": "SteamLocal_Data\\Plugins\\x86_64\\steam_api64.dll"
+          "file": "GeurtsTechniques/GeurtsCodeTechnique.md",
+          "section": "Public Methods",
+          "version": "0.1.1",
+          "baselineCommit": "1efe5e03eb6b70a1188d9d999678dc6fb38b483a",
+          "url": "https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/1efe5e03eb6b70a1188d9d999678dc6fb38b483a/GeurtsTechniques/GeurtsCodeTechnique.md"
         }
-      ],
-      "resultFileSha256": "f5fed4301bdcbfab338d9e4ce661d17258819c93e497e99bada200b787683af1",
-      "godCandidate": "94c90229dbcf703df321c1b5d5ccb56944e23868",
-      "observations": {
-        "unity": "6000.6.3f1",
-        "availability": "UNCONFIGURED",
-        "provider": true,
-        "nativeModuleLoaded": false,
-        "hosts": 0,
-        "frames": 20,
-        "bricks": [
-          "com.geurts.gameforge.god|0.37.0|RUNNING|Running",
-          "com.geurts.gameforge.diagnostics|0.11.0|RUNNING|Running",
-          "com.geurts.gameforge.sceneloading|0.7.0|RUNNING|Running",
-          "com.geurts.gameforge.settings|0.7.0|RUNNING|Running",
-          "com.geurts.gameforge.steam|0.1.0|RUNNING|Running",
-          "com.geurts.gameforge.userinterface|0.13.0|RUNNING|Running"
-        ]
-      },
-      "variant": "peers",
-      "build": {
-        "result": "Succeeded",
-        "errors": 0,
-        "warnings": 12,
-        "bytes": 169318422
-      }
+      ]
     }
   ],
-  "playerScopeNote": "Current source players exercise LOCAL_UNCONFIGURED only. The peer fixture uses Scene Loading owner SaveSettings for the explicit steam_validation destination. Build warnings are retained vendor deprecations; no vendor source was patched. Successful Mono players do not certify native Steam or IL2CPP.",
-  "peerPins": [
+  "validationDependencies": {
+    "unmodifiedLicensedAssets": {
+      "Sirenix": {
+        "files": 99,
+        "treeSha256": "8e644e4845688597ad3f2eb19f6707afad960fa7196b4059d0afd64f84ec4a40",
+        "unmodifiedVendorSourceVerified": true
+      },
+      "QFSW": {
+        "files": 587,
+        "treeSha256": "80b5eb444a2ab188f25e7fa5f72ecc6a4b864f9613a284140d432795244d18b2",
+        "unmodifiedVendorSourceVerified": true
+      }
+    },
+    "allOwnerGitSourcesAndExamplesVerified": true
+  },
+  "runs": [
     {
-      "id": "com.geurts.gameforge.diagnostics",
-      "source": "https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#bcf0aaa1f18be9539380f44322fd54432904f608"
+      "kind": "full",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 13,
+      "wholeRunResultSha256": "1bcc013974f88ebbe44fb29ed39a1a4baa06965e0ff39a02acef115ef4ebecbd",
+      "resultFile": "Documentation~/Validation/Compliance17/fullResults.json"
     },
     {
-      "id": "com.geurts.gameforge.settings",
-      "source": "https://github.com/Geurtsy/com.geurts.gameforge.settings.git#91c0a72fe8187e1ef790013af1d6b7501c12b9bd"
-    },
-    {
-      "id": "com.geurts.gameforge.sceneloading",
-      "source": "https://github.com/Geurtsy/com.geurts.gameforge.sceneloading.git#f725b506badbc6b5cbe627a707171444466870b6"
-    },
-    {
-      "id": "com.geurts.gameforge.userinterface",
-      "source": "https://github.com/Geurtsy/com.geurts.gameforge.userinterface.git#2cd07180c2b383f509c66891d563d0e761a6746a"
+      "kind": "play",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "wholeRunResultSha256": "51c75958fb584c3d7f641e9a7f283a4da2041578b270d74c29180b98f75c365a",
+      "resultFile": "Documentation~/Validation/Compliance17/playResults.json"
     }
-  ]
+  ],
+  "conditionalChecks": [
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.ChangedSavedStateRejectsStaleReviewWithoutOverwritingNewValues",
+      "result": "Skipped",
+      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.ExplicitLocalReviewAndSavePreservesDefaultNativeOff",
+      "result": "Skipped",
+      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.InactiveConfigurationTabReportsCurrentDraftAndClearsAfterCorrection",
+      "result": "Skipped",
+      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.InstalledWrapperHasCompatibleCurrentPassiveEvidence",
+      "result": "Skipped",
+      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.MalformedSavedSettingsCannotBeOverwrittenByAFreshDraft",
+      "result": "Skipped",
+      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.PassiveWindowPreservesMalformedSavedSettings",
+      "result": "Skipped",
+      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.PassiveWindowProvidesHelpAndConfigurationWithNoSaveSideEffect",
+      "result": "Skipped",
+      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.ReviewFreezesCallerDraftAndRejectsUnsupportedModes",
+      "result": "Skipped",
+      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.SupportedDescriptorsDoNotExecuteProjectWork",
+      "result": "Skipped",
+      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamReloadTests.LocalModeSurvivesBothReloadsDisabled",
+      "result": "Skipped",
+      "reason": "Requires the explicitly prepared disposable Stage 2 bootstrap fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamReloadTests.LocalModeSurvivesDisabledDomainReload",
+      "result": "Skipped",
+      "reason": "Requires the explicitly prepared disposable Stage 2 bootstrap fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamReloadTests.LocalModeSurvivesDisabledSceneReload",
+      "result": "Skipped",
+      "reason": "Requires the explicitly prepared disposable Stage 2 bootstrap fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamReloadTests.LocalModeSurvivesOrdinaryReloads",
+      "result": "Skipped",
+      "reason": "Requires the explicitly prepared disposable Stage 2 bootstrap fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Tests.SteamLifecycleTests.AuthoredOverlayInputCooperatesWithAnotherOwnerAndProviderRemoval",
+      "result": "Skipped",
+      "reason": "Requires the explicit disposable fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Tests.SteamLifecycleTests.OptionalDiagnosticsConsoleBindingRetainsItsOwnInputLease",
+      "result": "Skipped",
+      "reason": "Requires the explicit disposable fixture."
+    }
+  ],
+  "unverified": [
+    "Physical keyboard/mouse, alternate skin, high-DPI and device acceptance were not performed. Native dark-skin Inspector captures are scoped to the recorded panels and widths.",
+    "Windows batch players validate APIs, persistence and ordinary bootstrap ownership. They do not certify visual console layout, physical input, audible output, native Steam sessions or every product capability.",
+    "FMOD has separately recorded real licensed compilation and native NOSOUND_NRT checks. Audible/device acceptance and unchanged vendor RuntimeManager behavior remain outside this correction.",
+    "Real paid model naming accuracy was not tested. Synthetic audio/filtering and controlled late/cancelled request tests do not certify semantic naming accuracy.",
+    "BigBang remains exempt from dependency compliance and dependency-driven changes. Consumer installation is manual; unfinished SaveLoad and Steam features were not implemented."
+  ],
+  "historicalEvidence": "Earlier evidence remains under Documentation~/History and is not used as validation for this release.",
+  "bigBangDependencyExempt": false,
+  "windowsPlayerValidation": "Documentation~/Validation/Compliance17/WindowsPlayers.json",
+  "ordinalSourceTreeSha256": "94e8dbcfe61a8e4397741e275669ee4f01eb214b4e3b0dba8b094974925a7630",
+  "sourceFingerprintAlgorithm": "The owning Validate-Release.ps1 algorithm; independent ordinal source hashes additionally match the Git-resolved fixture byte for byte after newline normalization."
 }

@@ -1,0 +1,138 @@
+{
+  "kind": "full",
+  "unityVersion": "6000.6.3f1",
+  "testedCandidateCommit": "4af07366cd4a4575e24b6bd3922403beb917d774",
+  "startUtc": "2026-10-10 23:10:15Z",
+  "endUtc": "2026-10-10 23:10:54Z",
+  "wholeRunResultSha256": "1bcc013974f88ebbe44fb29ed39a1a4baa06965e0ff39a02acef115ef4ebecbd",
+  "passed": 12,
+  "failed": 0,
+  "skipped": 13,
+  "cases": [
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.ChangedSavedStateRejectsStaleReviewWithoutOverwritingNewValues",
+      "result": "Skipped",
+      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.ExplicitLocalReviewAndSavePreservesDefaultNativeOff",
+      "result": "Skipped",
+      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.InactiveConfigurationTabReportsCurrentDraftAndClearsAfterCorrection",
+      "result": "Skipped",
+      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.InstalledWrapperHasCompatibleCurrentPassiveEvidence",
+      "result": "Skipped",
+      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.MalformedSavedSettingsCannotBeOverwrittenByAFreshDraft",
+      "result": "Skipped",
+      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.PassiveWindowPreservesMalformedSavedSettings",
+      "result": "Skipped",
+      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.PassiveWindowProvidesHelpAndConfigurationWithNoSaveSideEffect",
+      "result": "Skipped",
+      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.ReviewFreezesCallerDraftAndRejectsUnsupportedModes",
+      "result": "Skipped",
+      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.SupportedDescriptorsDoNotExecuteProjectWork",
+      "result": "Skipped",
+      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamReloadTests.LocalModeSurvivesBothReloadsDisabled",
+      "result": "Skipped",
+      "reason": "Requires the explicitly prepared disposable Stage 2 bootstrap fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamReloadTests.LocalModeSurvivesDisabledDomainReload",
+      "result": "Skipped",
+      "reason": "Requires the explicitly prepared disposable Stage 2 bootstrap fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamReloadTests.LocalModeSurvivesDisabledSceneReload",
+      "result": "Skipped",
+      "reason": "Requires the explicitly prepared disposable Stage 2 bootstrap fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamReloadTests.LocalModeSurvivesOrdinaryReloads",
+      "result": "Skipped",
+      "reason": "Requires the explicitly prepared disposable Stage 2 bootstrap fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.CleanupFailureIsRetainedWhileOtherOwnedResourcesAreReleased",
+      "result": "Passed",
+      "reason": null
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.DisconnectAndPersonaChangesRemainSeparateFromInitializedSession",
+      "result": "Passed",
+      "reason": null
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.DuplicateProviderCannotAcquireAnotherBackendOrReplaceExistingCapabilities",
+      "result": "Passed",
+      "reason": null
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.EditorAuthoringStaysPassiveEvenWithSavedNativeTestDefaults",
+      "result": "Passed",
+      "reason": null
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.FailedInitializationDisposesPartialAdapterAndNeverPumps",
+      "result": "Passed",
+      "reason": null
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.LateCallbacksAfterFailureCannotResurrectCachedReadiness",
+      "result": "Passed",
+      "reason": null
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.LocalModeNeverCreatesBackendHostOrNativeGuard",
+      "result": "Passed",
+      "reason": null
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.OverlayNotificationsAreDeduplicatedAndResetOnStop",
+      "result": "Passed",
+      "reason": null
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.PumpFailureClearsActiveOverlayForInputConsumers",
+      "result": "Passed",
+      "reason": null
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.PumpFailureStopsAndDisposesOnceAndClearsIdentity",
+      "result": "Passed",
+      "reason": null
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.RemovingOwnerRemovesNeutralCapabilitiesForOptionalConsumers",
+      "result": "Passed",
+      "reason": null
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.UnsupportedConfigurationFailsWithoutNativeAcquisition",
+      "result": "Passed",
+      "reason": null
+    }
+  ]
+}

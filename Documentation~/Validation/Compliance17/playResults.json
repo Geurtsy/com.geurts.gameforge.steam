@@ -1,0 +1,33 @@
+{
+  "kind": "play",
+  "unityVersion": "6000.6.3f1",
+  "testedCandidateCommit": "4af07366cd4a4575e24b6bd3922403beb917d774",
+  "startUtc": "2026-10-10 23:11:31Z",
+  "endUtc": "2026-10-10 23:12:04Z",
+  "wholeRunResultSha256": "51c75958fb584c3d7f641e9a7f283a4da2041578b270d74c29180b98f75c365a",
+  "passed": 2,
+  "failed": 0,
+  "skipped": 2,
+  "cases": [
+    {
+      "name": "Geurts.GameForge.Steam.Tests.SteamLifecycleTests.AuthoredOverlayInputCooperatesWithAnotherOwnerAndProviderRemoval",
+      "result": "Skipped",
+      "reason": "Requires the explicit disposable fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Tests.SteamLifecycleTests.CallbackHostPumpsDuringSimulationPauseAndStopsAfterDisposal",
+      "result": "Passed",
+      "reason": null
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Tests.SteamLifecycleTests.OptionalDiagnosticsConsoleBindingRetainsItsOwnInputLease",
+      "result": "Skipped",
+      "reason": "Requires the explicit disposable fixture."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Tests.SteamLifecycleTests.OverlayAndAnotherOwnerRestoreGameplayOnlyAfterBothLeasesRelease",
+      "result": "Passed",
+      "reason": null
+    }
+  ]
+}
