@@ -17,7 +17,7 @@ namespace Geurts.GameForge.Steam
         public const string PackageId = "com.geurts.gameforge.steam";
         public string Id => PackageId;
         public string DisplayName => "Geurts Game Forge Steam";
-        public string Version => "0.1.1";
+        public string Version => "0.1.2";
         public string[] Dependencies => new[] { BrickHost.GodId };
         private SteamSession _session;
         /// <summary>Registers passive status or starts one explicitly configured native development test.</summary>

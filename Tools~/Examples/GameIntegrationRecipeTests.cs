@@ -14,6 +14,7 @@ namespace Geurts.GameForge.Examples.Tests
     public sealed class SteamIntegrationRecipeTests
     {
         /// <summary>Waits for Unity's actual idle authoring transition.</summary>
+        /// <returns>The yielded validation routine; enumerate it to perform and observe the isolated workflow.</returns>
         [UnitySetUp] public IEnumerator AwaitIdle() { yield return null; while (EditorApplication.isCompiling || EditorApplication.isUpdating) yield return null; }
         /// <summary>Verifies frozen drafts, stale-state refusal and successful local defaults with real readback.</summary>
         [Test] public void LocalConfigurationRequiresUnchangedReviewedEvidence()

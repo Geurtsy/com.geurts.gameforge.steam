@@ -44,9 +44,9 @@ The paired [recipe test](../Tools~/Examples/GameIntegrationRecipeTests.cs) is im
 ```json
 {
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.1.1",
+  "packageVersion": "0.1.2",
   "dependencies": {
-    "com.geurts.gameforge.god": "0.37.0",
+    "com.geurts.gameforge.god": "0.38.3",
     "com.unity.inputsystem": "1.20.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   }

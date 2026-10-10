@@ -121,7 +121,7 @@ namespace Geurts.GameForge.Steam.Tests
         private sealed class InputActionAssetScope : IDisposable { internal readonly InputActionAsset Value = ScriptableObject.CreateInstance<InputActionAsset>(); public void Dispose() => UnityEngine.Object.DestroyImmediate(Value); }
         private sealed class OverlayOwner : IBrick, IForgePlatformStatus
         {
-            public string Id => "com.geurts.gameforge.overlaytest"; public string DisplayName => "Test"; public string Version => "0.1.1"; public string[] Dependencies => Array.Empty<string>();
+            public string Id => "com.geurts.gameforge.overlaytest"; public string DisplayName => "Test"; public string Version => "0.1.2"; public string[] Dependencies => Array.Empty<string>();
             private BrickContext _context;
             public ForgePlatformSnapshot Snapshot { get; private set; } = new ForgePlatformSnapshot("steam", FORGE_PLATFORM_AVAILABILITY.READY, "Injected test observations");
             public void Start(BrickContext context) { _context = context; context.Provide<IForgePlatformStatus>(this); }
@@ -130,7 +130,7 @@ namespace Geurts.GameForge.Steam.Tests
         }
         private sealed class HostOwner : IBrick, ISteamBackend
         {
-            public string Id => "com.geurts.gameforge.hosttest"; public string DisplayName => "Test"; public string Version => "0.1.1"; public string[] Dependencies => Array.Empty<string>();
+            public string Id => "com.geurts.gameforge.hosttest"; public string DisplayName => "Test"; public string Version => "0.1.2"; public string[] Dependencies => Array.Empty<string>();
             internal int Pumps; internal GameObject Host; private SteamSession _session;
             public event Action<SteamObservation> ObservationChanged { add { } remove { } }
             public event Action<bool> OverlayChanged { add { } remove { } }
