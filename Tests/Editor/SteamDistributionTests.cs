@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using Geurts.GameForge.God.Editor;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 
 namespace Geurts.GameForge.Steam.Editor.Tests
@@ -47,6 +48,22 @@ namespace Geurts.GameForge.Steam.Editor.Tests
         {
             _profile.appId = 480; Assert.That(SteamDistribution.Review(_profile).Finding, Does.Contain("Sample"));
             _profile.appId = 0; _profile.draftId = "../escape"; Assert.That(SteamDistribution.Review(_profile).Finding, Does.Contain("draft ID")); Assert.That(Directory.Exists(_draft), Is.False);
+        }
+        /// <summary>Authored profiles must retain a resolvable script across Unity asset serialization and reload.</summary>
+        [Test] public void AuthoredProfileRetainsItsScriptAndValuesAfterReimport()
+        {
+            string path = "Assets/DATA_SteamProfile_" + Guid.NewGuid().ToString("N") + ".asset";
+            try
+            {
+                Assert.That(MonoScript.FromScriptableObject(_profile)?.GetClass(), Is.EqualTo(typeof(SteamDistributionProfile)), "The profile class must have its own matching source filename.");
+                AssetDatabase.CreateAsset(_profile, path); AssetDatabase.SaveAssets();
+                string originalDraft = _profile.draftId;
+                Assert.That(File.ReadAllText(Path.Combine(SteamPreparation.ProjectRoot, path)), Does.Not.Contain("m_Script: {fileID: 0}"));
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
+                var loaded = AssetDatabase.LoadAssetAtPath<SteamDistributionProfile>(path);
+                Assert.That(loaded, Is.Not.Null); Assert.That(loaded.draftId, Is.EqualTo(originalDraft)); Assert.That(loaded.appId, Is.Zero);
+            }
+            finally { if (AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(path)) AssetDatabase.DeleteAsset(path); }
         }
         /// <summary>Verifies the named preparation policy with isolated local resources.</summary>
         [Test] public void PlayerReceiptBindsAppProfileAndCompleteActualInventory()
