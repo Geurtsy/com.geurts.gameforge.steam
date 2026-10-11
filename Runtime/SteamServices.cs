@@ -16,12 +16,14 @@ namespace Geurts.GameForge.Steam
         public bool Success { get; }
         public string Detail { get; }
         public byte[] Bytes { get; }
+        public bool Uncertain { get; }
         /// <summary>Captures the actual SDK callback outcome without exposing SDK types.</summary>
         /// <param name="success">Whether the native callback succeeded.</param>
         /// <param name="detail">Native result explanation.</param>
         /// <param name="bytes">Complete read buffer, or null for writes.</param>
-        public SteamNativeCompletion(bool success, string detail, byte[] bytes = null)
-        { Success = success; Detail = detail ?? ""; Bytes = bytes; }
+        /// <param name="uncertain">The native call result could not establish the dispatched write's effect.</param>
+        public SteamNativeCompletion(bool success, string detail, byte[] bytes = null, bool uncertain = false)
+        { Success = success; Detail = detail ?? ""; Bytes = bytes; Uncertain = uncertain; }
     }
     /// <summary>Exact current Remote Storage cache metadata; missing files have length -1.</summary>
     public readonly struct SteamCloudFile
@@ -74,7 +76,7 @@ namespace Geurts.GameForge.Steam
         private readonly List<Pending> _pending = new List<Pending>();
         private bool _disposed, _statsBusy, _cloudBusy, _statsUncertain, _cloudUncertain;
         internal SteamServices(SteamConfiguration configuration, Func<ISteamServicesBackend> backend, Func<double> clock = null)
-        { _configuration = configuration ?? new SteamConfiguration(); _backend = backend; _clock = clock ?? (() => Time.realtimeSinceStartupAsDouble); }
+        { _configuration = configuration == null ? new SteamConfiguration() : JsonUtility.FromJson<SteamConfiguration>(JsonUtility.ToJson(configuration)); _backend = backend; _clock = clock ?? (() => Time.realtimeSinceStartupAsDouble); }
         private static ForgePlatformResult Result(FORGE_PLATFORM_OPERATION status, string message, bool uncertain = false) => new ForgePlatformResult(status, message, uncertain);
         private void MainThread() { if (Thread.CurrentThread.ManagedThreadId != _thread) throw new InvalidOperationException("Steam services require their owning Unity main thread."); }
         internal static bool ValidApiName(string name) => name != null && Regex.IsMatch(name, "\\A[A-Za-z0-9_]{1,128}\\z");
@@ -208,6 +210,7 @@ namespace Geurts.GameForge.Steam
                 dispatched = true;
                 var completion = await Await(callback => backend.BeginWrite(name, ownedBytes, callback), true, true);
                 if (completion == null) return Result(FORGE_PLATFORM_OPERATION.UNKNOWN, "Cloud write was dispatched without a reliable result. Preserve local saves and reconcile the Steam cache in a fresh session.", true);
+                if (completion.Uncertain) { _cloudUncertain = true; return Result(FORGE_PLATFORM_OPERATION.UNKNOWN, completion.Detail + " Final cache effect is uncertain; reconcile in a fresh session.", true); }
                 if (backend.CurrentUserId != account) { _cloudUncertain = true; return Result(FORGE_PLATFORM_OPERATION.ACCOUNT_CHANGED, "Account changed after cloud dispatch; final write ownership is uncertain.", true); }
                 return Result(completion.Success ? FORGE_PLATFORM_OPERATION.LOCAL_CHANGE : FORGE_PLATFORM_OPERATION.FAILED, completion.Success ? "Steam acknowledged the local Remote Storage cache write. Server upload is not verified." : completion.Detail);
             }
@@ -237,7 +240,12 @@ namespace Geurts.GameForge.Steam
         }
         internal void Tick() { MainThread(); foreach (var pending in _pending.ToArray()) if (_clock() >= pending.Deadline) Finish(pending, null); }
         /// <summary>Withdraws owned callbacks and completes pending tasks without claiming native I/O was undone.</summary>
-        public void Dispose() { MainThread(); if (_disposed) return; _disposed = true; foreach (var pending in _pending.ToArray()) Finish(pending, null); }
+        public void Dispose()
+        {
+            MainThread(); if (_disposed) return; _disposed = true; var failures = new List<Exception>();
+            foreach (var pending in _pending.ToArray()) try { Finish(pending, null); } catch (Exception error) { failures.Add(error); }
+            if (failures.Count > 0) throw new AggregateException("Steam service registration cleanup failed.", failures);
+        }
         private sealed class Pending { internal TaskCompletionSource<SteamNativeCompletion> Source; internal IDisposable Registration; internal double Deadline; internal bool Write, Cloud, Done; }
     }
 }

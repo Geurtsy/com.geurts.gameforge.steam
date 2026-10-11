@@ -109,7 +109,7 @@ namespace Geurts.GameForge.Steam.Backend
         public IDisposable BeginWrite(string name, byte[] bytes, Action<SteamNativeCompletion> complete)
         {
             RequireSession();
-            var result = CallResult<RemoteStorageFileWriteAsyncComplete_t>.Create((value, failed) => complete(new SteamNativeCompletion(!failed && value.m_eResult == EResult.k_EResultOK, "Steam async cache write: " + value.m_eResult + ", I/O failure=" + failed)));
+            var result = CallResult<RemoteStorageFileWriteAsyncComplete_t>.Create((value, failed) => complete(new SteamNativeCompletion(!failed && value.m_eResult == EResult.k_EResultOK, "Steam async cache write: " + value.m_eResult + ", I/O failure=" + failed, uncertain: failed)));
             var owned = Own(result);
             try
             {
