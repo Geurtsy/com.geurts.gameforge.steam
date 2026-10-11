@@ -1,11 +1,11 @@
 {
   "kind": "full",
   "unityVersion": "6000.6.3f1",
-  "testedCandidateCommit": "4af07366cd4a4575e24b6bd3922403beb917d774",
-  "startUtc": "2026-10-10 23:10:15Z",
-  "endUtc": "2026-10-10 23:10:54Z",
-  "wholeRunResultSha256": "1bcc013974f88ebbe44fb29ed39a1a4baa06965e0ff39a02acef115ef4ebecbd",
-  "passed": 12,
+  "testedCandidateCommit": "10fc8ff2aa2937593a2c16efeb94a01ad18d8072",
+  "startUtc": "2026-10-11 00:22:46Z",
+  "endUtc": "2026-10-11 00:23:23Z",
+  "wholeRunResultSha256": "b93de884c9d244b97b39ff0dfea134ef7cb3b1b168ca7910d8f7ff8bcebeba69",
+  "passed": 13,
   "failed": 0,
   "skipped": 13,
   "cases": [
@@ -131,6 +131,11 @@
     },
     {
       "name": "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.UnsupportedConfigurationFailsWithoutNativeAcquisition",
+      "result": "Passed",
+      "reason": null
+    },
+    {
+      "name": "Geurts.GameForge.Examples.Tests.SteamIntegrationRecipeTests.LocalConfigurationRequiresUnchangedReviewedEvidence",
       "result": "Passed",
       "reason": null
     }
