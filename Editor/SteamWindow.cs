@@ -19,7 +19,7 @@ namespace Geurts.GameForge.Steam.Editor
         private readonly List<ForgeAuthoringSection> _sections = new List<ForgeAuthoringSection>();
         private Label _message, _overview, _tabSummary, _saveReason;
         private IVisualElementScheduledItem _gateRefresh;
-        private VisualElement _body;
+        private ScrollView _body;
         private string _baseline, _tab = "Overview";
         private Button _save;
         private SteamDistributionProfile _distribution;
@@ -59,7 +59,7 @@ namespace Geurts.GameForge.Steam.Editor
         }
         private void DrawTab()
         {
-            if (_body == null) return; DisposeSections(); _body.Clear();
+            if (_body == null) return; DisposeSections(); _body.Clear(); _body.scrollOffset = Vector2.zero;
             UpdateSummary();
             if (_tab == "Overview")
             {
