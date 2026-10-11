@@ -55,7 +55,7 @@ namespace Geurts.GameForge.Steam.Editor
     /// <summary>Passive artifact inventory and reviewed SteamPipe drafts. Never authenticates, invokes steamcmd or sets a branch live.</summary>
     public static class SteamDistribution
     {
-        internal static bool ValidId(string id) => SteamServices.ValidFileId(id);
+        internal static bool ValidId(string id) => id != null && id.Length <= 48 && System.Text.RegularExpressions.Regex.IsMatch(id, "\\A[a-z][a-z0-9]*(?:_[a-z0-9]+)*\\z");
         /// <summary>Freezes the authored profile and exact current content without creating any files.</summary>
         /// <param name="profile">An explicit owned distribution asset or transient draft.</param>
         /// <returns>Review with placeholders when partner IDs or player content are not yet available.</returns>
