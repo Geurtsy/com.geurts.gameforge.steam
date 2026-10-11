@@ -1,0 +1,8 @@
+{
+    "success": true,
+    "errors": 0,
+    "warnings": 12,
+    "unity": "6000.6.3f1",
+    "backend": "Windows x64 Mono",
+    "scope": "Local mode; no Steam account/native launch acceptance."
+}

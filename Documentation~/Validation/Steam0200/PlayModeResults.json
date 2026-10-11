@@ -1,0 +1,29 @@
+{
+  "unityVersion": "6000.6.3f1",
+  "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+  "sourceFingerprint": "da5d9294752df0e46f9848be40f559dd8884877ce055817e3de18c88cb2bb6b5",
+  "passed": 3,
+  "failed": 0,
+  "skipped": 1,
+  "rawXmlSha256": "c79c8d4544e66f83a760b28e5d25595acdbcb8a585a999036a58ce2a810309d4",
+  "tests": [
+    {
+      "name": "Geurts.GameForge.Steam.Tests.SteamLifecycleTests.AuthoredOverlayInputCooperatesWithAnotherOwnerAndProviderRemoval",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Tests.SteamLifecycleTests.CallbackHostPumpsDuringSimulationPauseAndStopsAfterDisposal",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Tests.SteamLifecycleTests.OptionalDiagnosticsConsoleBindingRetainsItsOwnInputLease",
+      "result": "Skipped",
+      "reason": "Optional Diagnostics peer is absent; the ordinary Steam lifecycle remains independent."
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Tests.SteamLifecycleTests.OverlayAndAnotherOwnerRestoreGameplayOnlyAfterBothLeasesRelease",
+      "result": "Passed"
+    }
+  ],
+  "scope": "Editor Play lifecycle and selected input leases with the real vendor/SDK source dependencies; no native Steam activation."
+}

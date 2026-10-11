@@ -1,0 +1,255 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.steam",
+  "packageVersion": "0.2.0",
+  "unityVersion": "6000.6.3f1",
+  "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+  "resolvedGitCandidates": {
+    "god": "cdb00bc24761c3796ca532fcb93aab2c0413663b",
+    "steam": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+    "steamworks": "c21a8f0e31c56ae8707130967faf491f7dd7c0d8",
+    "commandments": "33b7f8e3455878db1eff363549040f84b262af48",
+    "unity": "6000.6.3f1"
+  },
+  "sourceFingerprint": "da5d9294752df0e46f9848be40f559dd8884877ce055817e3de18c88cb2bb6b5",
+  "wholeRunXmlSha256": "385c712c1cba6f2ae5205b710470ca1ea8f376504ca7b5b9fce263627944c7ec",
+  "wholeRun": {
+    "total": 538,
+    "passed": 531,
+    "failed": 0,
+    "skipped": 7
+  },
+  "passed": 57,
+  "failed": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "name": "Geurts.GameForge.Examples.Tests.SteamIntegrationRecipeTests.LocalConfigurationRequiresUnchangedReviewedEvidence",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests.CustomerEditorPlayNeverRestartsOrInitializes",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests.CustomerRestartIsAnExplicitOptIn",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests.RealIdentityIsRequiredAndLegacyDeferredSettingsStayInvalid",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests.RestartFalsePrecedesInitAndUsesTheCustomerIdentity",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests.RestartTrueQuitsWithoutInitializationOrOwnedNativeShutdown",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamDistributionTests.AccountFreeDraftRetainsPlaceholdersPreviewAndNoCredentials",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamDistributionTests.AuthoredProfileRetainsItsScriptAndValuesAfterReimport",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamDistributionTests.CustomerInventoryRejectsDevelopmentAndAccountArtifacts(\"steam_appid.txt\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamDistributionTests.CustomerInventoryRejectsDevelopmentAndAccountArtifacts(\"Game.Tests.dll\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamDistributionTests.CustomerInventoryRejectsDevelopmentAndAccountArtifacts(\"nunit.framework.dll\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamDistributionTests.CustomerInventoryRejectsDevelopmentAndAccountArtifacts(\".env\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamDistributionTests.CustomerInventoryRejectsDevelopmentAndAccountArtifacts(\"loginusers.vdf\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamDistributionTests.InvalidAndSampleIdentitiesCannotCreateDrafts",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamDistributionTests.PlayerReceiptBindsAppProfileAndCompleteActualInventory",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.ChangedSavedStateRejectsStaleReviewWithoutOverwritingNewValues",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.ExplicitLocalReviewAndSavePreservesDefaultNativeOff",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.InactiveConfigurationTabReportsCurrentDraftAndClearsAfterCorrection",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.InstalledWrapperHasCompatibleCurrentPassiveEvidence",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.MalformedSavedSettingsCannotBeOverwrittenByAFreshDraft",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.PassiveWindowPreservesMalformedSavedSettings",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.PassiveWindowProvidesHelpAndConfigurationWithNoSaveSideEffect",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.ReviewFreezesCallerDraftAndRejectsUnsupportedModes",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.SupportedDescriptorsDoNotExecuteProjectWork",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamReloadTests.LocalModeSurvivesBothReloadsDisabled",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamReloadTests.LocalModeSurvivesDisabledDomainReload",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamReloadTests.LocalModeSurvivesDisabledSceneReload",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamReloadTests.LocalModeSurvivesOrdinaryReloads",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.BindingValidationAndUtf8InputsArePassive",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.CachedAchievementAndTypedStatsNeedExplicitAcknowledgement",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.CancellationBeforeDispatchAndAfterDispatchHaveDifferentEvidence",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.CloudBusyTimeoutAndLateCallbackDoNotClaimUndoOrSuccess",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.CloudScopeOptInLimitsQuotaAndOfflineStateRefuseDispatch",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.FailedStoreDoesNotCertifyAchievements",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.InvalidApiAndNonfiniteValuesPreserveTheCache",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.LocalModeAndDisabledServicesNeverResolveAnAdapter",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.NativeIoFailureRetainsUncertaintyAndBlocksCloudRetry",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.NewCloudFileIsScopedCopiedAndAcknowledgesOnlyTheCache",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.NewOnlyPreservesExistingDataAndReplacementRequiresContentReview",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.OversizedRemoteFilesArePreservedWithoutReading",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.ReadAccountAndMetadataChangesDiscardReturnedData",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.ReviewedReplacementChecksAccountAndExactFile",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.ShutdownCompletesOwnedReadsAndWritesWithoutNativeUndoClaims",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.StatsAccountChangeDoesNotAcknowledgeAnotherAccount",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.StatsTimeoutBlocksRetryAndIgnoresLateAcknowledgement",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.CleanupFailureIsRetainedWhileOtherOwnedResourcesAreReleased",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.DisconnectAndPersonaChangesRemainSeparateFromInitializedSession",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.DuplicateProviderCannotAcquireAnotherBackendOrReplaceExistingCapabilities",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.EditorAuthoringStaysPassiveEvenWithSavedNativeTestDefaults",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.FailedInitializationDisposesPartialAdapterAndNeverPumps",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.LateCallbacksAfterFailureCannotResurrectCachedReadiness",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.LocalModeNeverCreatesBackendHostOrNativeGuard",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.OverlayNotificationsAreDeduplicatedAndResetOnStop",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.PumpFailureClearsActiveOverlayForInputConsumers",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.PumpFailureStopsAndDisposesOnceAndClearsIdentity",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.RemovingOwnerRemovesNeutralCapabilitiesForOptionalConsumers",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.UnsupportedConfigurationFailsWithoutNativeAcquisition",
+      "result": "Passed"
+    }
+  ]
+}

@@ -1,4 +1,14 @@
 # Changelog
+## 0.2.0 — 2026-10-12
+
+- Add guarded customer-player launch and optional pre-init Steam restart, rejecting customer-mode Editor Play and sample AppID 480.
+- Add explicit achievement/stat bindings with server-storage acknowledgement, and bounded account-qualified Remote Storage reads/writes with create-only or reviewed replacement, quota checks and truthful uncertain outcomes.
+- Add authored distribution profiles with persistent script references, preview-only SteamPipe templates with unresolved IDs, and complete customer-artifact inventory/receipt gates.
+- Keep validation findings visible across tabs and start each tab at the beginning of its scrollable guidance; verify compact layouts and alternate editor theme/scaling.
+- Add Services, Distribution and onboarding guidance for work before a Steamworks account exists. Services remain off by default; local development never loads the native backend.
+- Validate 56 Steam Editor tests plus one literal integration recipe, three PlayMode passes with one optional Diagnostics skip, and 11 Windows local player checks. Native desktop evidence is separately scoped in AIUsabilityValidation.json.
+- Real Steam account/AppID, launch/overlay, achievement-server/cloud synchronization, customer artifacts and depot installation acceptance remain unverified. Cloud transfers use explicit game payloads; automatic Save and Load slot synchronization is outside this release.
+
 ## 0.1.2 — 2026-10-11
 
 - Validate saved Steam configuration before use or writes without activating native Steam.

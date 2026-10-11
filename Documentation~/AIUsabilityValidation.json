@@ -1,160 +1,17 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.1.2",
-  "sourceFingerprint": "d7f9f155ba49f938c574898c4d1cd93fdb0c08c1306dc84dbf50fc1585e16fa3",
-  "testedCandidateCommit": "10fc8ff2aa2937593a2c16efeb94a01ad18d8072",
+  "packageVersion": "0.2.0",
+  "sourceFingerprint": "da5d9294752df0e46f9848be40f559dd8884877ce055817e3de18c88cb2bb6b5",
+  "sourceFingerprintAlgorithm": "Owning Tools~/Validate-Release.ps1: normalized C# content hashes with sorted repository-relative paths. Evidence and documentation-only commits do not alter this source fingerprint.",
+  "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
   "unityVersion": "6000.6.3f1",
-  "recordedUtc": "2026-10-11T00:24:28.605804+00:00",
+  "recordedUtc": "2026-10-11T22:39:45.4870506+00:00",
   "publicationReady": true,
-  "passed": 15,
+  "passed": 57,
   "failed": 0,
-  "skipped": 15,
+  "skipped": 0,
   "examplesCompiled": true,
-  "exampleSource": "Tools~/Examples/AutomationExample.cs",
-  "commandmentsBaseline": {
-    "version": "0.59.1",
-    "commit": "1501f4644f1d750c7dd8ce7422163de648ee4d7d",
-    "repository": "https://github.com/Geurtsy/GeurtsGameForge_Commandments.git",
-    "originalAuditVersion": "0.59.0",
-    "originalAuditCommit": "1efe5e03eb6b70a1188d9d999678dc6fb38b483a",
-    "changeReview": "Reviewed the complete upstream delta. Brick Contract 1.22.1 adds catalogue-only installation routing and release-matched practical recipes. Published upstream recipes and executable tests were preserved, declared, compiled and re-exercised in this combined delivery; the original seventeen findings and corrections remain applicable. Other selected subject rules are unchanged."
-  },
-  "scope": "Demonstrated compliance corrections only; source-matched Editor/Play checks and separately scoped native evidence. Counts are actual successful executions across the named runs, including repeated independent/bootstrap checks.",
-  "findings": [
-    {
-      "id": "GF-R3-007",
-      "title": "Public methods have incomplete XML summaries and parameter/return contracts",
-      "requirementReferences": [
-        {
-          "file": "GeurtsTechniques/GeurtsCodeTechnique.md",
-          "section": "Public Methods",
-          "version": "0.1.1",
-          "baselineCommit": "1efe5e03eb6b70a1188d9d999678dc6fb38b483a",
-          "url": "https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/1efe5e03eb6b70a1188d9d999678dc6fb38b483a/GeurtsTechniques/GeurtsCodeTechnique.md"
-        }
-      ]
-    }
-  ],
-  "validationDependencies": {
-    "unmodifiedLicensedAssets": {
-      "Sirenix": {
-        "files": 99,
-        "treeSha256": "8e644e4845688597ad3f2eb19f6707afad960fa7196b4059d0afd64f84ec4a40",
-        "unmodifiedVendorSourceVerified": true
-      },
-      "QFSW": {
-        "files": 587,
-        "treeSha256": "80b5eb444a2ab188f25e7fa5f72ecc6a4b864f9613a284140d432795244d18b2",
-        "unmodifiedVendorSourceVerified": true
-      }
-    },
-    "allOwnerGitSourcesAndExamplesVerified": true
-  },
-  "runs": [
-    {
-      "kind": "full",
-      "passed": 13,
-      "failed": 0,
-      "skipped": 13,
-      "wholeRunResultSha256": "b93de884c9d244b97b39ff0dfea134ef7cb3b1b168ca7910d8f7ff8bcebeba69",
-      "resultFile": "Documentation~/Validation/Compliance17/fullResults.json"
-    },
-    {
-      "kind": "play",
-      "passed": 2,
-      "failed": 0,
-      "skipped": 2,
-      "wholeRunResultSha256": "b77755ed19e3954b164d4812048ab520be30e1ef288a9e0e6e58c6126aa5fab9",
-      "resultFile": "Documentation~/Validation/Compliance17/playResults.json"
-    }
-  ],
-  "conditionalChecks": [
-    {
-      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.ChangedSavedStateRejectsStaleReviewWithoutOverwritingNewValues",
-      "result": "Skipped",
-      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
-    },
-    {
-      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.ExplicitLocalReviewAndSavePreservesDefaultNativeOff",
-      "result": "Skipped",
-      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
-    },
-    {
-      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.InactiveConfigurationTabReportsCurrentDraftAndClearsAfterCorrection",
-      "result": "Skipped",
-      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
-    },
-    {
-      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.InstalledWrapperHasCompatibleCurrentPassiveEvidence",
-      "result": "Skipped",
-      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
-    },
-    {
-      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.MalformedSavedSettingsCannotBeOverwrittenByAFreshDraft",
-      "result": "Skipped",
-      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
-    },
-    {
-      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.PassiveWindowPreservesMalformedSavedSettings",
-      "result": "Skipped",
-      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
-    },
-    {
-      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.PassiveWindowProvidesHelpAndConfigurationWithNoSaveSideEffect",
-      "result": "Skipped",
-      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
-    },
-    {
-      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.ReviewFreezesCallerDraftAndRejectsUnsupportedModes",
-      "result": "Skipped",
-      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
-    },
-    {
-      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.SupportedDescriptorsDoNotExecuteProjectWork",
-      "result": "Skipped",
-      "reason": "SetUp : Requires an explicitly disposable Stage 2 fixture."
-    },
-    {
-      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamReloadTests.LocalModeSurvivesBothReloadsDisabled",
-      "result": "Skipped",
-      "reason": "Requires the explicitly prepared disposable Stage 2 bootstrap fixture."
-    },
-    {
-      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamReloadTests.LocalModeSurvivesDisabledDomainReload",
-      "result": "Skipped",
-      "reason": "Requires the explicitly prepared disposable Stage 2 bootstrap fixture."
-    },
-    {
-      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamReloadTests.LocalModeSurvivesDisabledSceneReload",
-      "result": "Skipped",
-      "reason": "Requires the explicitly prepared disposable Stage 2 bootstrap fixture."
-    },
-    {
-      "name": "Geurts.GameForge.Steam.Editor.Tests.SteamReloadTests.LocalModeSurvivesOrdinaryReloads",
-      "result": "Skipped",
-      "reason": "Requires the explicitly prepared disposable Stage 2 bootstrap fixture."
-    },
-    {
-      "name": "Geurts.GameForge.Steam.Tests.SteamLifecycleTests.AuthoredOverlayInputCooperatesWithAnotherOwnerAndProviderRemoval",
-      "result": "Skipped",
-      "reason": "Requires the explicit disposable fixture."
-    },
-    {
-      "name": "Geurts.GameForge.Steam.Tests.SteamLifecycleTests.OptionalDiagnosticsConsoleBindingRetainsItsOwnInputLease",
-      "result": "Skipped",
-      "reason": "Requires the explicit disposable fixture."
-    }
-  ],
-  "unverified": [
-    "Physical keyboard/mouse, alternate skin, high-DPI and device acceptance were not performed. Native dark-skin Inspector captures are scoped to the recorded panels and widths.",
-    "Windows batch players validate APIs, persistence and ordinary bootstrap ownership. They do not certify visual console layout, physical input, audible output, native Steam sessions or every product capability.",
-    "FMOD has separately recorded real licensed compilation and native NOSOUND_NRT checks. Audible/device acceptance and unchanged vendor RuntimeManager behavior remain outside this correction.",
-    "Real paid model naming accuracy was not tested. Synthetic audio/filtering and controlled late/cancelled request tests do not certify semantic naming accuracy.",
-    "BigBang remains exempt from dependency compliance and dependency-driven changes. Consumer installation is manual; unfinished SaveLoad and Steam features were not implemented."
-  ],
-  "historicalEvidence": "Earlier evidence remains under Documentation~/History and is not used as validation for this release.",
-  "bigBangDependencyExempt": false,
   "exampleSources": [
     "Tools~/Examples/AutomationExample.cs",
     "Tools~/Examples/GameIntegrationRecipe.cs"
@@ -169,11 +26,248 @@
       "passedTests": [
         "Geurts.GameForge.Examples.Tests.SteamIntegrationRecipeTests.LocalConfigurationRequiresUnchangedReviewedEvidence"
       ],
-      "testedCandidateCommit": "10fc8ff2aa2937593a2c16efeb94a01ad18d8072",
-      "scope": "Copied declared source and tests exactly into the isolated real-dependency Editor fixture; complete declared workflows passed. Native, interactive and device limits remain separate."
+      "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+      "scope": "Literal owner source and tests compiled in the real-dependency fixture; its one test is counted once in owner Editor passes."
     }
   ],
-  "windowsPlayerValidation": "Documentation~/Validation/Compliance17/WindowsPlayers.json",
-  "ordinalSourceTreeSha256": "d7f9f155ba49f938c574898c4d1cd93fdb0c08c1306dc84dbf50fc1585e16fa3",
-  "sourceFingerprintAlgorithm": "The owning Validate-Release.ps1 algorithm; independent ordinal source hashes additionally match the Git-resolved fixture byte for byte after newline normalization."
+  "commandmentsBaseline": {
+    "version": "0.59.3",
+    "commit": "33b7f8e3455878db1eff363549040f84b262af48",
+    "repository": "https://github.com/Geurtsy/GeurtsGameForge_Commandments.git",
+    "scope": "Complete manifest-selected applicable technical, code, authoring, appearance, naming, lifecycle, bootstrap, automation, folder, catalogue and Steam requirements read before implementation. User explicitly requested option C without a partner account."
+  },
+  "scope": "Final owner-scoped Editor execution, source comparison and separately scoped PlayMode, native player and desktop evidence. Optional absent integrations are skips. Real Steam acceptance remains pending.",
+  "runs": [
+    {
+      "kind": "final_editor",
+      "passed": 57,
+      "failed": 0,
+      "skipped": 0,
+      "resultFile": "Documentation~/Validation/Steam0200/EditorResults.json",
+      "sha256": "e28fd3f4f13987358815399e3879b7f5e7b33c36b7c640ba6c48ab64cebd89c6"
+    },
+    {
+      "kind": "final_playmode",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 1,
+      "resultFile": "Documentation~/Validation/Steam0200/PlayModeResults.json",
+      "sha256": "9d98944e599af628ea558b76e5b0a682d27e1682d4d09e656c28f74031af3132"
+    }
+  ],
+  "conditionalChecks": [],
+  "validationDependencies": {
+    "licensedVendorPayloads": "Documentation~/Validation/Steam0200/VendorInputs.json",
+    "scope": "Genuine installed Odin Inspector 4.0.2.4 and Quantum Console 2.6.7 payloads preserved from the verified prior fixture; no vendor code/DLL edits, optional Odin Unity.Mathematics module omitted, import metadata outside payload hash.",
+    "sourceComparison": "Documentation~/Validation/Steam0200/SourceVerification.json",
+    "allOwnerGitSourcesAndExamplesVerified": true,
+    "resolvedCandidates": {
+      "god": "cdb00bc24761c3796ca532fcb93aab2c0413663b",
+      "steam": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+      "steamworks": "c21a8f0e31c56ae8707130967faf491f7dd7c0d8",
+      "commandments": "33b7f8e3455878db1eff363549040f84b262af48",
+      "unity": "6000.6.3f1"
+    }
+  },
+  "historicalEvidence": "Prior release AIUsabilityValidation is preserved under Documentation~/History. Earlier correction/theme/SaveLoad evidence is historical and not counted as new Steam acceptance.",
+  "unverified": [
+    "Real game AppID/account entitlement, Steam launch/init/identity/callback/shutdown and rendered overlay input.",
+    "Published achievement/stat definitions and actual server acknowledgement.",
+    "Actual Remote Storage quotas, offline/cloud conflicts, account switching, another device and game-owned restoration.",
+    "Real customer player artifact, SteamPipe upload, depot installation, private branch and clean-machine acceptance.",
+    "Automatic Save and Load slot synchronization, matchmaking, IL2CPP and non-Windows platforms.",
+    "Physical input hardware and docking; normal desktop inputs were injected, and 150% evidence covers rendering only."
+  ],
+  "windowsPlayerValidation": {
+    "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+    "sourceFingerprint": "da5d9294752df0e46f9848be40f559dd8884877ce055817e3de18c88cb2bb6b5",
+    "backend": "Windows x64 Mono",
+    "build": "Documentation~/Validation/Steam0200/WindowsBuild.json",
+    "localChecks": "Documentation~/Validation/Steam0200/WindowsLocal.json",
+    "passed": 11,
+    "failed": 0,
+    "warnings": 12,
+    "executableSha256": "96b492cb271111251fe42b8646e65370a1b7b566773a1e35b34c3f2d1ae70873",
+    "scope": "Native Windows standalone executed in batch mode to keep the hidden local test player advancing frames. Retained bootstrap and unavailable optional services in Local mode; no Steam DLL loaded. Final build reported twelve deprecation warnings in unchanged Quantum Console vendor code. Interactive Editor panels are checked separately in DesktopChecks.json."
+  },
+  "desktopValidation": {
+    "schemaVersion": "1.0.0",
+    "success": true,
+    "unityVersion": "6000.6.3f1",
+    "machine": "Current Windows VM, isolated C:/Dev/STTest; live Unity project not controlled",
+    "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+    "sourceFingerprint": "da5d9294752df0e46f9848be40f559dd8884877ce055817e3de18c88cb2bb6b5",
+    "inputScope": "Normal 100% desktop keyboard/mouse inputs were injected with the computer-use skill; 150% covers rendering and tab navigation, not complete scaled input or physical hardware acceptance.",
+    "checks": [
+      "Normal Services and Distribution/Configuration panels readable",
+      "Valid authored distribution profile retains its MonoScript after reload",
+      "Keyboard-edited unresolved profile creates a preview-only draft",
+      "Second native creation refuses an existing draft",
+      "Invalid distribution field remains visible in the root summary on another tab",
+      "Minimum 420x360 logical content wraps tabs/summaries and scrolls controls",
+      "Changing tabs resets the scroll position",
+      "Light editor skin keeps shared Forge text and Odin fields legible",
+      "150% native pixelsPerPoint=1.5 rendering keeps tabs/summaries/guidance legible",
+      "Original Dark/default desktop scaling/ShowAllWindowsInTaskbar=false selections restored",
+      "Only the isolated private editor closed; original live project left running",
+      "Genuine vendor payloads compared after desktop checks with zero differences"
+    ],
+    "preferencesRestored": true,
+    "preferenceScope": "Original choices restored through native Preferences UI; display/taskbar changes apply on subsequent launches. The test process was closed before final batch validation.",
+    "nativeSteamActivation": false,
+    "nativeAccountAcceptance": false,
+    "automaticSaveLoadSlotSync": false,
+    "captures": [
+      {
+        "file": "DarkDistribution.png",
+        "testedCandidateCommit": "042745575699d920eaec3e2931d836877c51693a",
+        "review": "100% dark, normal window: persistent authored profile, unresolved IDs and onboarding guidance."
+      },
+      {
+        "file": "DarkCreateSucceeded.png",
+        "testedCandidateCommit": "042745575699d920eaec3e2931d836877c51693a",
+        "review": "Injected keyboard/mouse workflow created the unresolved desktop_acceptance preview draft."
+      },
+      {
+        "file": "DarkExistingPreserved.png",
+        "testedCandidateCommit": "042745575699d920eaec3e2931d836877c51693a",
+        "review": "A second native UI creation was refused with an existing-draft preservation message; retained files were inspected afterward."
+      },
+      {
+        "file": "DarkConfiguration.png",
+        "testedCandidateCommit": "de72e690242ee1ee1ceff39d55bace7dd2eef498",
+        "review": "100% dark, normal window: Local mode and optional native services off by default."
+      },
+      {
+        "file": "DarkServices.png",
+        "testedCandidateCommit": "de72e690242ee1ee1ceff39d55bace7dd2eef498",
+        "review": "100% dark, normal window: readable game-action, acknowledgement and cloud-acceptance guidance."
+      },
+      {
+        "file": "DarkInactiveDistributionError.png",
+        "testedCandidateCommit": "de72e690242ee1ee1ceff39d55bace7dd2eef498",
+        "review": "Empty draft ID reports a distribution error even on the Services tab; the field was then restored to a valid value."
+      },
+      {
+        "file": "DarkCompactServices.png",
+        "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+        "review": "100% dark at 420x360 logical content: wrapped tabs/summaries, scrollable guidance and fresh tab opening at the top."
+      },
+      {
+        "file": "LightCompactServices.png",
+        "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+        "review": "100% light editor at 420x360 logical content: shared Forge surface remains readable."
+      },
+      {
+        "file": "LightCompactDistribution.png",
+        "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+        "review": "100% light editor: scrolled authored Odin AppID/depot/player/draft fields remain legible at minimum size."
+      },
+      {
+        "file": "Light150Overview.png",
+        "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+        "review": "150% light editor rendering at 420x360 logical content; native display receipt observes pixelsPerPoint=1.5."
+      },
+      {
+        "file": "Light150Services.png",
+        "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+        "review": "150% light rendering: readable wrapped tabs, summary and scrollable services guidance; full scaled input acceptance is unverified."
+      },
+      {
+        "file": "PreferencesTaskbarRestored.png",
+        "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+        "review": "Original Show All Windows in Taskbar=false selected; restart required and the isolated editor was then closed."
+      },
+      {
+        "file": "PreferencesScalingRestored.png",
+        "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+        "review": "Original default desktop scaling mode restored after selecting 100%; current 150% process requires restart and was then closed."
+      }
+    ],
+    "earlierCandidates": "0427455 supplies distribution keyboard/create/refusal evidence; de72e69 supplies root-summary/configuration evidence. Final 6000eac changes only editor scrolling; the final Editor, PlayMode and local player policy checks passed at that source.",
+    "remaining": [
+      "Real Steam account/AppID, native launch/overlay/server/cloud/depot acceptance",
+      "Physical input devices, docking and complete 150% interaction testing"
+    ]
+  },
+  "visualEvidence": [
+    {
+      "file": "Documentation~/Validation/Steam0200/DarkDistribution.png",
+      "sha256": "3182249b2a0ec53e517a64cbdd038e41cb57424244ecf5e290d598835ccaa8c3",
+      "testedCandidateCommit": "042745575699d920eaec3e2931d836877c51693a",
+      "review": "100% dark, normal window: persistent authored profile, unresolved IDs and onboarding guidance."
+    },
+    {
+      "file": "Documentation~/Validation/Steam0200/DarkCreateSucceeded.png",
+      "sha256": "d412f98d88c6fbce64247a910e3012741282977d307b83c2b91891dcd88d58ae",
+      "testedCandidateCommit": "042745575699d920eaec3e2931d836877c51693a",
+      "review": "Injected keyboard/mouse workflow created the unresolved desktop_acceptance preview draft."
+    },
+    {
+      "file": "Documentation~/Validation/Steam0200/DarkExistingPreserved.png",
+      "sha256": "5cdedbabb56610d18666dc5dc6d3d3573d62a73a8ce35bf2ec7ecc9d2de5b9c7",
+      "testedCandidateCommit": "042745575699d920eaec3e2931d836877c51693a",
+      "review": "A second native UI creation was refused with an existing-draft preservation message; retained files were inspected afterward."
+    },
+    {
+      "file": "Documentation~/Validation/Steam0200/DarkConfiguration.png",
+      "sha256": "7a9cab8642e7e58c94d45523d035182042fff563e825940048d1c47e68989d1d",
+      "testedCandidateCommit": "de72e690242ee1ee1ceff39d55bace7dd2eef498",
+      "review": "100% dark, normal window: Local mode and optional native services off by default."
+    },
+    {
+      "file": "Documentation~/Validation/Steam0200/DarkServices.png",
+      "sha256": "562c1dd9eb00a936d41b1a936e224f85221b3bf4a19c8e2db705d4f247604dbe",
+      "testedCandidateCommit": "de72e690242ee1ee1ceff39d55bace7dd2eef498",
+      "review": "100% dark, normal window: readable game-action, acknowledgement and cloud-acceptance guidance."
+    },
+    {
+      "file": "Documentation~/Validation/Steam0200/DarkInactiveDistributionError.png",
+      "sha256": "890902c46d4f9abeda1e185c6065b32f8499e6f797e41e9accdfdb33c1b40494",
+      "testedCandidateCommit": "de72e690242ee1ee1ceff39d55bace7dd2eef498",
+      "review": "Empty draft ID reports a distribution error even on the Services tab; the field was then restored to a valid value."
+    },
+    {
+      "file": "Documentation~/Validation/Steam0200/DarkCompactServices.png",
+      "sha256": "03d2bcc7a53dd2b3041d9d4d59abfd4ae1b4ab75831cc6271407a74e3469af38",
+      "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+      "review": "100% dark at 420x360 logical content: wrapped tabs/summaries, scrollable guidance and fresh tab opening at the top."
+    },
+    {
+      "file": "Documentation~/Validation/Steam0200/LightCompactServices.png",
+      "sha256": "5f20f229f2e168d1bc0ef56cfb3ea7d38dc4675ac05d380ac962fccfdac2ff69",
+      "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+      "review": "100% light editor at 420x360 logical content: shared Forge surface remains readable."
+    },
+    {
+      "file": "Documentation~/Validation/Steam0200/LightCompactDistribution.png",
+      "sha256": "fa11f03bc2f5779b6bb21d13a81b752d5d3e12348c3f8b0bbdd9fe8b90250c27",
+      "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+      "review": "100% light editor: scrolled authored Odin AppID/depot/player/draft fields remain legible at minimum size."
+    },
+    {
+      "file": "Documentation~/Validation/Steam0200/Light150Overview.png",
+      "sha256": "aaddf67d16f9c2b97732feb787675b74ca2d3315ac9cc4091b1607e64669d719",
+      "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+      "review": "150% light editor rendering at 420x360 logical content; native display receipt observes pixelsPerPoint=1.5."
+    },
+    {
+      "file": "Documentation~/Validation/Steam0200/Light150Services.png",
+      "sha256": "0f7d6d6b724c20a943fb8a8c40da16fdbcac24aa23b7b785505771f8fa2b794d",
+      "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+      "review": "150% light rendering: readable wrapped tabs, summary and scrollable services guidance; full scaled input acceptance is unverified."
+    },
+    {
+      "file": "Documentation~/Validation/Steam0200/PreferencesTaskbarRestored.png",
+      "sha256": "815dfd9951f50eb1b248088aac13ac2cf43b31efa1d290aab1d4924eab414edd",
+      "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+      "review": "Original Show All Windows in Taskbar=false selected; restart required and the isolated editor was then closed."
+    },
+    {
+      "file": "Documentation~/Validation/Steam0200/PreferencesScalingRestored.png",
+      "sha256": "1be715136b71c1b54d9101e3901f803ccb3129cbb3248ce7ad26a256153062c2",
+      "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+      "review": "Original default desktop scaling mode restored after selecting 100%; current 150% process requires restart and was then closed."
+    }
+  ]
 }

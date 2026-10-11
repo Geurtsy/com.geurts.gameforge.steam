@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0.0",
+  "success": true,
+  "unityVersion": "6000.6.3f1",
+  "machine": "Current Windows VM, isolated C:/Dev/STTest; live Unity project not controlled",
+  "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+  "sourceFingerprint": "da5d9294752df0e46f9848be40f559dd8884877ce055817e3de18c88cb2bb6b5",
+  "inputScope": "Normal 100% desktop keyboard/mouse inputs were injected with the computer-use skill; 150% covers rendering and tab navigation, not complete scaled input or physical hardware acceptance.",
+  "checks": [
+    "Normal Services and Distribution/Configuration panels readable",
+    "Valid authored distribution profile retains its MonoScript after reload",
+    "Keyboard-edited unresolved profile creates a preview-only draft",
+    "Second native creation refuses an existing draft",
+    "Invalid distribution field remains visible in the root summary on another tab",
+    "Minimum 420x360 logical content wraps tabs/summaries and scrolls controls",
+    "Changing tabs resets the scroll position",
+    "Light editor skin keeps shared Forge text and Odin fields legible",
+    "150% native pixelsPerPoint=1.5 rendering keeps tabs/summaries/guidance legible",
+    "Original Dark/default desktop scaling/ShowAllWindowsInTaskbar=false selections restored",
+    "Only the isolated private editor closed; original live project left running",
+    "Genuine vendor payloads compared after desktop checks with zero differences"
+  ],
+  "preferencesRestored": true,
+  "preferenceScope": "Original choices restored through native Preferences UI; display/taskbar changes apply on subsequent launches. The test process was closed before final batch validation.",
+  "nativeSteamActivation": false,
+  "nativeAccountAcceptance": false,
+  "automaticSaveLoadSlotSync": false,
+  "captures": [
+    {
+      "file": "DarkDistribution.png",
+      "testedCandidateCommit": "042745575699d920eaec3e2931d836877c51693a",
+      "review": "100% dark, normal window: persistent authored profile, unresolved IDs and onboarding guidance."
+    },
+    {
+      "file": "DarkCreateSucceeded.png",
+      "testedCandidateCommit": "042745575699d920eaec3e2931d836877c51693a",
+      "review": "Injected keyboard/mouse workflow created the unresolved desktop_acceptance preview draft."
+    },
+    {
+      "file": "DarkExistingPreserved.png",
+      "testedCandidateCommit": "042745575699d920eaec3e2931d836877c51693a",
+      "review": "A second native UI creation was refused with an existing-draft preservation message; retained files were inspected afterward."
+    },
+    {
+      "file": "DarkConfiguration.png",
+      "testedCandidateCommit": "de72e690242ee1ee1ceff39d55bace7dd2eef498",
+      "review": "100% dark, normal window: Local mode and optional native services off by default."
+    },
+    {
+      "file": "DarkServices.png",
+      "testedCandidateCommit": "de72e690242ee1ee1ceff39d55bace7dd2eef498",
+      "review": "100% dark, normal window: readable game-action, acknowledgement and cloud-acceptance guidance."
+    },
+    {
+      "file": "DarkInactiveDistributionError.png",
+      "testedCandidateCommit": "de72e690242ee1ee1ceff39d55bace7dd2eef498",
+      "review": "Empty draft ID reports a distribution error even on the Services tab; the field was then restored to a valid value."
+    },
+    {
+      "file": "DarkCompactServices.png",
+      "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+      "review": "100% dark at 420x360 logical content: wrapped tabs/summaries, scrollable guidance and fresh tab opening at the top."
+    },
+    {
+      "file": "LightCompactServices.png",
+      "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+      "review": "100% light editor at 420x360 logical content: shared Forge surface remains readable."
+    },
+    {
+      "file": "LightCompactDistribution.png",
+      "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+      "review": "100% light editor: scrolled authored Odin AppID/depot/player/draft fields remain legible at minimum size."
+    },
+    {
+      "file": "Light150Overview.png",
+      "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+      "review": "150% light editor rendering at 420x360 logical content; native display receipt observes pixelsPerPoint=1.5."
+    },
+    {
+      "file": "Light150Services.png",
+      "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+      "review": "150% light rendering: readable wrapped tabs, summary and scrollable services guidance; full scaled input acceptance is unverified."
+    },
+    {
+      "file": "PreferencesTaskbarRestored.png",
+      "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+      "review": "Original Show All Windows in Taskbar=false selected; restart required and the isolated editor was then closed."
+    },
+    {
+      "file": "PreferencesScalingRestored.png",
+      "testedCandidateCommit": "6000eac695ae9c0d1262fa148cf3d123a2c24c1e",
+      "review": "Original default desktop scaling mode restored after selecting 100%; current 150% process requires restart and was then closed."
+    }
+  ],
+  "earlierCandidates": "0427455 supplies distribution keyboard/create/refusal evidence; de72e69 supplies root-summary/configuration evidence. Final 6000eac changes only editor scrolling; the final Editor, PlayMode and local player policy checks passed at that source.",
+  "remaining": [
+    "Real Steam account/AppID, native launch/overlay/server/cloud/depot acceptance",
+    "Physical input devices, docking and complete 150% interaction testing"
+  ]
+}

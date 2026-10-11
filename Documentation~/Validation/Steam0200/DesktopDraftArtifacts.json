@@ -1,0 +1,20 @@
+{
+  "scope": "Native UI created the unresolved preview draft at 0427455 and a second creation was refused; these retained files were verified after all later desktop steps.",
+  "files": [
+    {
+      "name": "app_build.template.vdf",
+      "sha256": "c1be332a97b58cca589b867ffae04734b0d85ac23cb70b554bcf85183821aa0d"
+    },
+    {
+      "name": "depot_build.vdf",
+      "sha256": "0df5f21caa59706b6c92d98cd168e7f8cda3d71eef0b77396526800eef042ccc"
+    },
+    {
+      "name": "REVIEW.txt",
+      "sha256": "d05492fdde39f5d71c138ea1425503929d5ed9a7e71d9cd6d3f86de3b21ae828"
+    }
+  ],
+  "noSetLive": true,
+  "noUpload": true,
+  "unresolvedPartnerIds": true
+}

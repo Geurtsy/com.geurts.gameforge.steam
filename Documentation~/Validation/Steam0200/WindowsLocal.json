@@ -1,0 +1,20 @@
+{
+    "success": true,
+    "passed": 11,
+    "failed": 0,
+    "checks": [
+        "retained bootstrap owns registry",
+        "optional Steam status provided",
+        "local mode native off",
+        "no invented platform identity",
+        "optional achievement contract provided",
+        "local achievement remains unavailable",
+        "local stats never dispatch",
+        "optional cloud contract provided",
+        "local cloud read never dispatches",
+        "local cloud write never dispatches",
+        "no native Steam DLL loaded"
+    ],
+    "error": "",
+    "unity": "6000.6.3f1"
+}
