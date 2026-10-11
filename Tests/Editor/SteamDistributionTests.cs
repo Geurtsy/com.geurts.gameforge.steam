@@ -13,12 +13,14 @@ namespace Geurts.GameForge.Steam.Editor.Tests
     {
         private SteamDistributionProfile _profile;
         private string _draft;
+        /// <summary>Verifies the named preparation policy with isolated local resources.</summary>
         [SetUp] public void SetUp()
         {
             if (!File.Exists(Path.Combine(SteamPreparation.ProjectRoot, "stage2_fixture.txt"))) Assert.Ignore("Requires the explicitly disposable fixture.");
             _profile = ScriptableObject.CreateInstance<SteamDistributionProfile>(); _profile.draftId = "test_" + Guid.NewGuid().ToString("N");
             _draft = Path.Combine(SteamPreparation.ProjectRoot, "Builds/SteamPipeDrafts", _profile.draftId);
         }
+        /// <summary>Verifies the named preparation policy with isolated local resources.</summary>
         [TearDown] public void TearDown()
         {
             if (_profile) UnityEngine.Object.DestroyImmediate(_profile);
@@ -29,6 +31,7 @@ namespace Geurts.GameForge.Steam.Editor.Tests
                 SteamDistribution.RegularPath(_draft); Directory.Delete(_draft, true);
             }
         }
+        /// <summary>Verifies the named preparation policy with isolated local resources.</summary>
         [Test] public void AccountFreeDraftRetainsPlaceholdersPreviewAndNoCredentials()
         {
             var review = SteamDistribution.Review(_profile); Assert.That(review.Finding, Is.Empty, review.Finding); Assert.That(review.TemplateOnly, Is.True); Assert.That(Directory.Exists(_draft), Is.False);
@@ -39,11 +42,13 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             Assert.That(outcome.Verification, Is.EqualTo(FORGE_VERIFICATION.UNKNOWN));
             Assert.That(SteamDistribution.Save(review).Status, Is.EqualTo(FORGE_OPERATION_STATUS.BLOCKED)); Assert.That(File.ReadAllText(Path.Combine(_draft, "app_build.template.vdf")), Is.EqualTo(vdf));
         }
+        /// <summary>Verifies the named preparation policy with isolated local resources.</summary>
         [Test] public void InvalidAndSampleIdentitiesCannotCreateDrafts()
         {
             _profile.appId = 480; Assert.That(SteamDistribution.Review(_profile).Finding, Does.Contain("Sample"));
             _profile.appId = 0; _profile.draftId = "../escape"; Assert.That(SteamDistribution.Review(_profile).Finding, Does.Contain("draft ID")); Assert.That(Directory.Exists(_draft), Is.False);
         }
+        /// <summary>Verifies the named preparation policy with isolated local resources.</summary>
         [Test] public void PlayerReceiptBindsAppProfileAndCompleteActualInventory()
         {
             string root = Path.Combine(Path.GetTempPath(), "ggf_steam_receipt_" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(root);
@@ -58,6 +63,7 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             }
             finally { SteamDistribution.RegularPath(root); Directory.Delete(root, true); }
         }
+        /// <summary>Verifies the named preparation policy with isolated local resources.</summary>
         [TestCase("steam_appid.txt"), TestCase("Game.Tests.dll"), TestCase("nunit.framework.dll"), TestCase(".env"), TestCase("loginusers.vdf")]
         public void CustomerInventoryRejectsDevelopmentAndAccountArtifacts(string name)
         {

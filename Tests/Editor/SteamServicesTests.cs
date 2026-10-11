@@ -17,12 +17,15 @@ namespace Geurts.GameForge.Steam.Editor.Tests
         private FakeServices _backend;
         private SteamServices _service;
         private double _time;
+        /// <summary>Exercises the named managed policy with an isolated adapter; no real Steam access occurs.</summary>
         [SetUp] public void SetUp()
         {
             _time = 0; _backend = new FakeServices();
             _service = new SteamServices(new SteamConfiguration { mode = STEAM_EXECUTION_MODE.STEAM_DEVELOPMENT_TEST, developmentAppId = 480, enableAchievements = true, enableRemoteStorage = true, maxCloudBytes = 32, operationTimeoutSeconds = 5 }, () => _backend, () => _time);
         }
+        /// <summary>Exercises the named managed policy with an isolated adapter; no real Steam access occurs.</summary>
         [TearDown] public void TearDown() => _service.Dispose();
+        /// <summary>Exercises the named managed policy with an isolated adapter; no real Steam access occurs.</summary>
         [Test] public void LocalModeAndDisabledServicesNeverResolveAnAdapter()
         {
             using (var local = new SteamServices(new SteamConfiguration { enableAchievements = true, enableRemoteStorage = true }, () => throw new Exception("must not resolve")))
@@ -33,6 +36,7 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             }
             using (var disabled = new SteamServices(new SteamConfiguration { mode = STEAM_EXECUTION_MODE.STEAM_DEVELOPMENT_TEST }, () => throw new Exception("off"))) Assert.That(disabled.CommitAsync().Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.UNAVAILABLE));
         }
+        /// <summary>Exercises the named managed policy with an isolated adapter; no real Steam access occurs.</summary>
         [UnityTest] public IEnumerator CachedAchievementAndTypedStatsNeedExplicitAcknowledgement()
         {
             Assert.That(_service.Unlock("ACH_TEST").Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.LOCAL_CHANGE));
@@ -44,11 +48,13 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             Assert.That(_service.Unlock("OTHER").Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.BUSY));
             _backend.Store(new SteamNativeCompletion(true, "ack")); yield return null; Assert.That(commit.Result.Succeeded, Is.True); Assert.That(_backend.Disposals, Is.EqualTo(1));
         }
+        /// <summary>Exercises the named managed policy with an isolated adapter; no real Steam access occurs.</summary>
         [UnityTest] public IEnumerator FailedStoreDoesNotCertifyAchievements()
         {
             var commit = _service.CommitAsync(); _backend.Store(new SteamNativeCompletion(false, "InvalidParam")); yield return null;
             Assert.That(commit.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.FAILED)); Assert.That(commit.Result.Message, Does.Contain("InvalidParam"));
         }
+        /// <summary>Exercises the named managed policy with an isolated adapter; no real Steam access occurs.</summary>
         [UnityTest] public IEnumerator StatsTimeoutBlocksRetryAndIgnoresLateAcknowledgement()
         {
             var commit = _service.CommitAsync(); var late = _backend.Store; _time = 6; _service.Tick(); yield return null;
@@ -56,23 +62,27 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             Assert.That(_service.CommitAsync().Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.BUSY));
             late(new SteamNativeCompletion(true, "late")); Assert.That(commit.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.UNKNOWN));
         }
+        /// <summary>Exercises the named managed policy with an isolated adapter; no real Steam access occurs.</summary>
         [UnityTest] public IEnumerator StatsAccountChangeDoesNotAcknowledgeAnotherAccount()
         {
             var commit = _service.CommitAsync(); _backend.Account = "other"; _backend.Store(new SteamNativeCompletion(true, "ack")); yield return null;
             Assert.That(commit.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.ACCOUNT_CHANGED)); Assert.That(commit.Result.MayHaveCommitted, Is.True);
         }
+        /// <summary>Exercises the named managed policy with an isolated adapter; no real Steam access occurs.</summary>
         [Test] public void InvalidApiAndNonfiniteValuesPreserveTheCache()
         {
             Assert.That(_service.Unlock("../bad").Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.INVALID_REQUEST));
             Assert.That(_service.SetNumber("STAT", float.NaN).Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.INVALID_REQUEST));
             Assert.That(_service.SetNumber("STAT", float.PositiveInfinity).Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.INVALID_REQUEST)); Assert.That(_backend.Changes, Is.Zero);
         }
+        /// <summary>Exercises the named managed policy with an isolated adapter; no real Steam access occurs.</summary>
         [UnityTest] public IEnumerator NewCloudFileIsScopedCopiedAndAcknowledgesOnlyTheCache()
         {
             byte[] input = Bytes("one"); var write = _service.WriteAsync("slot_one", input); input[0] = (byte)'x';
             Assert.That(_backend.WriteName, Is.EqualTo("game_save_slot_one.gfg")); Assert.That(Encoding.UTF8.GetString(_backend.WriteBytes), Is.EqualTo("one"));
             _backend.Write(new SteamNativeCompletion(true, "cache")); yield return null; Assert.That(write.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.LOCAL_CHANGE)); Assert.That(write.Result.Succeeded, Is.False);
         }
+        /// <summary>Exercises the named managed policy with an isolated adapter; no real Steam access occurs.</summary>
         [UnityTest] public IEnumerator NewOnlyPreservesExistingDataAndReplacementRequiresContentReview()
         {
             _backend.FileBytes = Bytes("one"); var create = _service.WriteAsync("slot", Bytes("two")); _backend.CompleteRead(); yield return null;
@@ -81,6 +91,7 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             _backend.FileBytes = Bytes("bad"); var replace = _service.WriteAsync("slot", Bytes("new"), review); _backend.CompleteRead(); yield return null;
             Assert.That(replace.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.CONFLICT), "Same length and timestamp still require the actual checksum."); Assert.That(_backend.Writes, Is.Zero);
         }
+        /// <summary>Exercises the named managed policy with an isolated adapter; no real Steam access occurs.</summary>
         [UnityTest] public IEnumerator ReviewedReplacementChecksAccountAndExactFile()
         {
             _backend.FileBytes = Bytes("one"); var read = _service.ReadAsync("slot"); _backend.CompleteRead(); yield return null;
@@ -89,6 +100,7 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             _backend.Account = "other"; Assert.That(_service.WriteAsync("slot", Bytes("two"), review).Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.ACCOUNT_CHANGED));
             _backend.Account = "account"; Assert.That(_service.WriteAsync("another", Bytes("two"), review).Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.ACCOUNT_CHANGED));
         }
+        /// <summary>Exercises the named managed policy with an isolated adapter; no real Steam access occurs.</summary>
         [UnityTest] public IEnumerator ReadAccountAndMetadataChangesDiscardReturnedData()
         {
             _backend.FileBytes = Bytes("one"); var read = _service.ReadAsync("slot"); _backend.Account = "other"; _backend.CompleteRead(); yield return null;
@@ -96,6 +108,7 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             _backend.Account = "account"; read = _service.ReadAsync("slot"); _backend.Timestamp++; _backend.CompleteRead(); yield return null;
             Assert.That(read.Result.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.CONFLICT));
         }
+        /// <summary>Exercises the named managed policy with an isolated adapter; no real Steam access occurs.</summary>
         [Test] public void CloudScopeOptInLimitsQuotaAndOfflineStateRefuseDispatch()
         {
             Assert.That(_service.WriteAsync("../slot", Bytes("one")).Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.INVALID_REQUEST));
@@ -104,10 +117,12 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             _backend.Enabled = false; Assert.That(_service.ReadAsync("slot").Result.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.UNAVAILABLE));
             _backend.Enabled = true; _backend.Online = false; Assert.That(_service.WriteAsync("slot", Bytes("one")).Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.UNAVAILABLE)); Assert.That(_backend.Writes, Is.Zero);
         }
+        /// <summary>Exercises the named managed policy with an isolated adapter; no real Steam access occurs.</summary>
         [Test] public void OversizedRemoteFilesArePreservedWithoutReading()
         {
             _backend.FileBytes = new byte[33]; Assert.That(_service.ReadAsync("slot").Result.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.INVALID_REQUEST)); Assert.That(_backend.Reads, Is.Zero);
         }
+        /// <summary>Exercises the named managed policy with an isolated adapter; no real Steam access occurs.</summary>
         [UnityTest] public IEnumerator CloudBusyTimeoutAndLateCallbackDoNotClaimUndoOrSuccess()
         {
             var write = _service.WriteAsync("slot", Bytes("one")); var late = _backend.Write;
@@ -116,6 +131,16 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             Assert.That(_service.WriteAsync("slot", Bytes("two")).Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.BUSY));
             late(new SteamNativeCompletion(true, "late")); Assert.That(write.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.UNKNOWN));
         }
+        /// <summary>A missing native I/O outcome cannot be treated as a confirmed refused write.</summary>
+        /// <summary>Exercises the named managed policy with an isolated adapter; no real Steam access occurs.</summary>
+        [UnityTest] public IEnumerator NativeIoFailureRetainsUncertaintyAndBlocksCloudRetry()
+        {
+            var write = _service.WriteAsync("slot", Bytes("one"));
+            _backend.Write(new SteamNativeCompletion(false, "I/O result unavailable", uncertain: true)); yield return null;
+            Assert.That(write.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.UNKNOWN)); Assert.That(write.Result.MayHaveCommitted, Is.True);
+            Assert.That(_service.WriteAsync("slot", Bytes("two")).Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.BUSY));
+        }
+        /// <summary>Exercises the named managed policy with an isolated adapter; no real Steam access occurs.</summary>
         [UnityTest] public IEnumerator CancellationBeforeDispatchAndAfterDispatchHaveDifferentEvidence()
         {
             using (var cancel = new CancellationTokenSource())
@@ -128,12 +153,14 @@ namespace Geurts.GameForge.Steam.Editor.Tests
                 _backend.Write(new SteamNativeCompletion(true, "cache")); yield return null; Assert.That(write.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.LOCAL_CHANGE));
             }
         }
+        /// <summary>Exercises the named managed policy with an isolated adapter; no real Steam access occurs.</summary>
         [UnityTest] public IEnumerator ShutdownCompletesOwnedReadsAndWritesWithoutNativeUndoClaims()
         {
             var write = _service.WriteAsync("slot", Bytes("one")); var commit = _service.CommitAsync(); _service.Dispose(); yield return null;
             Assert.That(write.Result.MayHaveCommitted && commit.Result.MayHaveCommitted, Is.True); Assert.That(_backend.Disposals, Is.EqualTo(2));
             Assert.That(_service.ReadAsync("slot").Result.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.UNAVAILABLE));
         }
+        /// <summary>Exercises the named managed policy with an isolated adapter; no real Steam access occurs.</summary>
         [Test] public void BindingValidationAndUtf8InputsArePassive()
         {
             var owner = new GameObject("CTRL_Steam_Bindings_Test");
