@@ -1,4 +1,4 @@
-$10.2.0
+# Getting started with Steam 0.2.0
 Use Windows x64, Unity 6000.6.3f1 and the Mono scripting backend. Install God 0.39.0 or newer, its licensed Odin Inspector and Quantum Console prerequisites, and validated local Commandments 0.51.0 or newer. This package requires no other Forge peer. Adopt published immutable package sources manually; do not use a moving branch for consumer installation.
 
 1. In Package Manager, add the official project dependency `https://github.com/rlabrecque/Steamworks.NET.git?path=/com.rlabrecque.steamworks.net#c21a8f0e31c56ae8707130967faf491f7dd7c0d8`. This is a project-level Git dependency, never a nested Git dependency in this brick's package.json.
@@ -9,9 +9,9 @@ Use Windows x64, Unity 6000.6.3f1 and the Mono scripting backend. Install God 0.
 
 Settings use `ProjectSettings/GeurtsGameForge/com.geurts.gameforge.steam.json` and God's generated build defaults. Malformed existing files are reported and preserved. Reload discards an unsaved draft only after explicit confirmation. Save rejects busy Unity state, disabled/unavailable ownership, incompatible documentation and evidence changed since review.
 
-Native development testing is a separate explicit mode requiring a nonzero development App ID, matching external launch context, suitable client/account access and a fresh process. File presence never opts in. This package does not create App ID files or start/restart Steam. See [Compatibility](Compatibility.md) before selecting native mode. Native behavior and overlay rendering are not certified by a successful local prerequisite check.
+Native development testing is a separate explicit mode requiring a nonzero development App ID, matching external launch context, suitable client/account access and a fresh process. File presence never opts in. This package does not create AppID files. Local development never starts/restarts Steam; optional customer-player restart requires a deliberately selected real AppID and launch policy. See [Compatibility](Compatibility.md) before selecting native mode. Native behavior and overlay rendering are not certified by a successful local prerequisite check.
 
-Import the optional Local Preparation sample through Package Manager for a cached-status component. The Native Development Test sample contains a deliberate human verification checklist; importing it cannot activate Steam. Optional Settings, UI, Scene Loading, Diagnostics and Audio remain independent peers. See [Lifecycle](Lifecycle.md) for opt-in input cooperation and cleanup.
+Import the optional Local Preparation sample through Package Manager for a cached-status component. The Native Development Test sample contains a deliberate human verification checklist; importing it cannot activate Steam. Optional Settings, UI, Scene Loading, Diagnostics and Audio remain independent peers. See [Lifecycle](Lifecycle.md) for opt-in input cooperation and cleanup, [Optional services](OptionalServices.md) for achievements/stats and explicit cloud data, and [Distribution](Distribution.md) for account-free preview drafts.
 
 <!-- GEURTS-RELEASE-CONTEXT:BEGIN -->
 ```json

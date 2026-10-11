@@ -8,7 +8,7 @@ namespace Geurts.GameForge.Steam
 {
     /// <summary>Explicit launch policy. The legacy deferred value stays invalid; selecting customer mode requires a real game AppID.</summary>
     public enum STEAM_EXECUTION_MODE { LOCAL_DEVELOPMENT, STEAM_DEVELOPMENT_TEST, CUSTOMER_LAUNCH_DEFERRED, CUSTOMER_STEAM_LAUNCH }
-    /// <summary>Per-brick developer configuration consumed at the next Play or player launch.</summary>
+    /// <summary>Per-brick launch policy and explicit optional-service configuration consumed at the next Play or player launch.</summary>
     [Serializable]
     public sealed class SteamConfiguration : Geurts.GameForge.God.IValidatedBrickSettings
     {

@@ -24,8 +24,8 @@ namespace Geurts.GameForge.Steam.Backend
         private uint _appId;
         public event Action<SteamObservation> ObservationChanged;
         public event Action<bool> OverlayChanged;
-        /// <summary>Initializes in the selected development context and retains owned callbacks after success.</summary>
-        /// <param name="expectedAppId">Expected explicit development App ID.</param>
+        /// <summary>Initializes in the selected development/customer context and retains owned callbacks after success.</summary>
+        /// <param name="expectedAppId">Expected explicit development or real customer AppID.</param>
         /// <returns>The actual native observations.</returns>
         public SteamObservation Start(uint expectedAppId)
         {

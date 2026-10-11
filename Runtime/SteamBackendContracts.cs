@@ -22,8 +22,8 @@ namespace Geurts.GameForge.Steam
     {
         event Action<SteamObservation> ObservationChanged;
         event Action<bool> OverlayChanged;
-        /// <summary>Initializes once in a deliberately selected test context and checks the actual App ID.</summary>
-        /// <param name="expectedAppId">The explicitly saved development App ID.</param>
+        /// <summary>Initializes once in the deliberately selected development or customer-player context and checks the actual AppID.</summary>
+        /// <param name="expectedAppId">The explicitly selected development or real customer AppID.</param>
         /// <returns>The actual initial observations.</returns>
         SteamObservation Start(uint expectedAppId);
         /// <summary>Pumps callbacks on the owning main-thread host after successful startup.</summary>

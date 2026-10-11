@@ -40,17 +40,46 @@ namespace Geurts.GameForge.Steam
     {
         string CurrentUserId { get; }
         bool Connected { get; }
+        /// <summary>Reads an exact published achievement from the current Steam cache.</summary>
+        /// <param name="name">Exact case-sensitive dashboard API name.</param>
+        /// <param name="unlocked">Observed flag meaningful only on true.</param>
+        /// <returns>Whether Steam supplied the named cache entry.</returns>
         bool GetAchievement(string name, out bool unlocked);
+        /// <summary>Sets a named achievement in the Steam cache without assuming server storage.</summary>
+        /// <param name="name">Exact published API name.</param>
+        /// <returns>Actual cache-setter acceptance.</returns>
         bool Unlock(string name);
+        /// <summary>Reads a published integer stat.</summary>
+        /// <param name="name">Exact published integer API name.</param>
+        /// <param name="value">Observed absolute value.</param>
+        /// <returns>Whether the typed cache accessor succeeded.</returns>
         bool GetInteger(string name, out int value);
+        /// <summary>Reads a published numeric stat.</summary>
+        /// <param name="name">Exact published floating-point API name.</param>
+        /// <param name="value">Observed numeric value.</param>
+        /// <returns>Whether the typed cache accessor succeeded.</returns>
         bool GetNumber(string name, out float value);
+        /// <summary>Sets an absolute integer stat in Steam's cache.</summary>
+        /// <param name="name">Exact published integer API name.</param>
+        /// <param name="value">Game-owned absolute integer.</param>
+        /// <returns>Actual typed cache-setter acceptance.</returns>
         bool SetInteger(string name, int value);
+        /// <summary>Sets a finite absolute numeric stat in Steam's cache.</summary>
+        /// <param name="name">Exact published floating-point API name.</param>
+        /// <param name="value">Game-owned finite absolute value.</param>
+        /// <returns>Actual typed cache-setter acceptance.</returns>
         bool SetNumber(string name, float value);
         /// <summary>Submits cached stats and owns the filtered UserStatsStored callback.</summary>
         /// <param name="complete">Actual matching callback result, invoked on the main thread.</param>
         /// <returns>A disposable callback registration, including on refused dispatch.</returns>
         IDisposable BeginStore(Action<SteamNativeCompletion> complete);
+        /// <summary>Checks current account/app cloud opt-in and actual byte quota.</summary>
+        /// <param name="availableBytes">Actual remaining quota, meaningful only on true.</param>
+        /// <returns>Whether both opt-ins and quota inspection succeeded.</returns>
         bool CloudEnabled(out ulong availableBytes);
+        /// <summary>Inspects current scoped cache metadata without changing content.</summary>
+        /// <param name="name">Validated namespace-qualified provider filename.</param>
+        /// <returns>Actual length/timestamp, or length -1 when missing.</returns>
         SteamCloudFile InspectFile(string name);
         /// <summary>Starts a bounded complete asynchronous read.</summary>
         /// <param name="name">Validated scoped cache name.</param>

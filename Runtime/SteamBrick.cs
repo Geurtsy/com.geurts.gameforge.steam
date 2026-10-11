@@ -20,7 +20,7 @@ namespace Geurts.GameForge.Steam
         public string Version => "0.2.0";
         public string[] Dependencies => new[] { BrickHost.GodId };
         private SteamSession _session;
-        /// <summary>Registers passive status or starts one explicitly configured native development test.</summary>
+        /// <summary>Registers optional services and passive status, or starts one explicitly configured native development/customer-player session.</summary>
         /// <param name="context">God-owned capability, settings and cleanup context.</param>
         public void Start(BrickContext context)
         {

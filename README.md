@@ -4,7 +4,7 @@ Release 0.2.0 adds guarded customer-player launch, explicit achievement/stat act
 
 Start with [onboarding later](Documentation~/SteamworksOnboarding.md), [optional services](Documentation~/OptionalServices.md) and [distribution preparation](Documentation~/Distribution.md). Cloud transfers operate on explicit game data; this release does not automatically synchronize Save and Load slots.
 
-$10.2.0
+# Geurts Game Forge Steam 0.2.0
 Optional Windows x64 Steam preparation for Unity 6000.6.3f1. Local development is the default and never initializes Steam. God owns the lifecycle and neutral platform contracts; this brick owns the conditional Steam adapter.
 
 Start with [Getting started](Documentation~/GettingStarted.md), [Compatibility and acceptance](Documentation~/Compatibility.md), [Lifecycle and recovery](Documentation~/Lifecycle.md), and [supported AI usage](Documentation~/AIUsability.md). The native adapter is experimental: real Steam client/account/App ID, identity and overlay acceptance are outstanding. Customer-player launch and preview-only distribution drafts are implemented; real Steam distribution remains unverified.
