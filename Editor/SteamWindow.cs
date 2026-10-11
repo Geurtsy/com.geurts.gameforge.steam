@@ -52,7 +52,7 @@ namespace Geurts.GameForge.Steam.Editor
             if (_view) yield return SteamAuthoringRules.Configuration(_view.configuration, _view, "Configuration");
             if (_distribution) yield return SteamAuthoringRules.Binding(_distribution, _distribution.ConfigurationIssue(), "Distribution");
         }
-        private void UpdateSummary() { if (_tabSummary != null && _validation != null) _tabSummary.text = "Preparation: " + _validation.Summary("Preparation").Text + " | Configuration: " + _validation.Summary("Configuration").Text; }
+        private void UpdateSummary() { if (_tabSummary != null && _validation != null) _tabSummary.text = "Preparation: " + _validation.Summary("Preparation").Text + " | Configuration: " + _validation.Summary("Configuration").Text + " | Distribution: " + _validation.Summary("Distribution").Text; }
         private ForgeAuthoringSection Section(string title, string id)
         {
             var section = new ForgeAuthoringSection(title, id, _validation, true, "steam_" + id); _sections.Add(section); _body.Add(section.Root); return section;
@@ -60,7 +60,7 @@ namespace Geurts.GameForge.Steam.Editor
         private void DrawTab()
         {
             if (_body == null) return; DisposeSections(); _body.Clear();
-            _tabSummary.text = "Preparation: " + _validation.Summary("Preparation").Text + " | Configuration: " + _validation.Summary("Configuration").Text;
+            UpdateSummary();
             if (_tab == "Overview")
             {
                 var section = Section("Current observations", "Overview");
