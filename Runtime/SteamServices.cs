@@ -109,7 +109,7 @@ namespace Geurts.GameForge.Steam
         private static ForgePlatformResult Result(FORGE_PLATFORM_OPERATION status, string message, bool uncertain = false) => new ForgePlatformResult(status, message, uncertain);
         private void MainThread() { if (Thread.CurrentThread.ManagedThreadId != _thread) throw new InvalidOperationException("Steam services require their owning Unity main thread."); }
         internal static bool ValidApiName(string name) => name != null && Regex.IsMatch(name, "\\A[A-Za-z0-9_]{1,128}\\z");
-        internal static bool ValidFileId(string name) => name != null && Regex.IsMatch(name, "\\A[a-z][a-z0-9_]{0,47}\\z");
+        internal static bool ValidFileId(string name) => name != null && name.Length <= 48 && Regex.IsMatch(name, "\\A[a-z][a-z0-9]*(?:_[a-z0-9]+)*\\z");
         private ForgePlatformResult Ready(bool cloud, out ISteamServicesBackend backend, out string account)
         {
             MainThread(); backend = null; account = null;
@@ -187,7 +187,8 @@ namespace Geurts.GameForge.Steam
             if (issue != null) return issue;
             if (!ValidFileId(fileId) || !ValidFileId(_configuration.cloudNamespace)) return Result(FORGE_PLATFORM_OPERATION.INVALID_REQUEST, "Use lower_snake_case file and namespace IDs of at most 48 characters.");
             if (!backend.CloudEnabled(out quota)) return Result(FORGE_PLATFORM_OPERATION.UNAVAILABLE, "Steam Cloud is disabled for this account/app or its quota is unavailable. No local data was changed.");
-            name = _configuration.cloudNamespace + "_" + fileId + ".gfg";
+            // A delimiter excluded from valid IDs prevents namespace/file combinations from aliasing.
+            name = _configuration.cloudNamespace + "__" + fileId + ".gfg";
             return null;
         }
         /// <inheritdoc/>

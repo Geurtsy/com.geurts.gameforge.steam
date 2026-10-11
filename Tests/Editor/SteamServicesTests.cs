@@ -79,7 +79,7 @@ namespace Geurts.GameForge.Steam.Editor.Tests
         [UnityTest] public IEnumerator NewCloudFileIsScopedCopiedAndAcknowledgesOnlyTheCache()
         {
             byte[] input = Bytes("one"); var write = _service.WriteAsync("slot_one", input); input[0] = (byte)'x';
-            Assert.That(_backend.WriteName, Is.EqualTo("game_save_slot_one.gfg")); Assert.That(Encoding.UTF8.GetString(_backend.WriteBytes), Is.EqualTo("one"));
+            Assert.That(_backend.WriteName, Is.EqualTo("game_save__slot_one.gfg")); Assert.That(Encoding.UTF8.GetString(_backend.WriteBytes), Is.EqualTo("one"));
             _backend.Write(new SteamNativeCompletion(true, "cache")); yield return null; Assert.That(write.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.LOCAL_CHANGE)); Assert.That(write.Result.Succeeded, Is.False);
         }
         /// <summary>Exercises the named managed policy with an isolated adapter; no real Steam access occurs.</summary>
@@ -112,6 +112,8 @@ namespace Geurts.GameForge.Steam.Editor.Tests
         [Test] public void CloudScopeOptInLimitsQuotaAndOfflineStateRefuseDispatch()
         {
             Assert.That(_service.WriteAsync("../slot", Bytes("one")).Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.INVALID_REQUEST));
+            Assert.That(_service.WriteAsync("bad__slot", Bytes("one")).Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.INVALID_REQUEST));
+            Assert.That(_service.WriteAsync("bad_", Bytes("one")).Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.INVALID_REQUEST));
             Assert.That(_service.WriteAsync("slot", new byte[33]).Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.INVALID_REQUEST));
             _backend.Quota = 2; Assert.That(_service.WriteAsync("slot", Bytes("one")).Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.QUOTA_EXCEEDED));
             _backend.Enabled = false; Assert.That(_service.ReadAsync("slot").Result.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.UNAVAILABLE));
