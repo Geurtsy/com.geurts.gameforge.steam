@@ -17,6 +17,7 @@ namespace Geurts.GameForge.Steam.Editor
     /// <summary>Passive checks against the selected profile and actual output. Never switches targets or edits vendor files.</summary>
     public sealed class SteamBuildValidation : IPreprocessBuildWithReport, IPostprocessBuildWithReport
     {
+        private static string _customerConfiguration;
         public int callbackOrder => 2000;
         /// <summary>Reports configuration, backend and retained-scene preparation for the active profile.</summary>
         /// <returns>Actionable findings; an empty list does not establish native acceptance.</returns>
@@ -33,7 +34,7 @@ namespace Geurts.GameForge.Steam.Editor
                 if (scenes.Length < 2 || Path.GetFileNameWithoutExtension(scenes[0].path) != "SCN_BigBang" || Path.GetFileNameWithoutExtension(scenes[1].path) != "SCN_DevPlayground")
                     findings.Add("The selected profile must enable SCN_BigBang first and SCN_DevPlayground second. Use God's bootstrap setup explicitly.");
                 InspectSavedBootstrap(findings);
-                if (configuration.mode == STEAM_EXECUTION_MODE.STEAM_DEVELOPMENT_TEST && !SteamPreparation.Inspect(out string detail)) findings.Add(detail);
+                if (configuration.mode != STEAM_EXECUTION_MODE.LOCAL_DEVELOPMENT && !SteamPreparation.Inspect(out string detail)) findings.Add(detail);
             }
             catch (Exception error) { findings.Add("Steam build evidence is unavailable: " + error.Message); }
             return findings;
@@ -58,9 +59,22 @@ namespace Geurts.GameForge.Steam.Editor
         /// <param name="report">Unity's actual build request.</param>
         public void OnPreprocessBuild(BuildReport report)
         {
+            _customerConfiguration = null;
             if (!SteamPreparation.Store.Read(SteamBrick.PackageId).enabled) return;
             var findings = CheckConfiguration();
             if (report.summary.platform != BuildTarget.StandaloneWindows64) findings.Add("Steam preparation supports Windows x64 only.");
+            var configuration = SteamPreparation.Load();
+            if (configuration.mode == STEAM_EXECUTION_MODE.CUSTOMER_STEAM_LAUNCH)
+            {
+                if ((report.summary.options & BuildOptions.Development) != 0) findings.Add("Customer builds must disable Development Build.");
+                string root = Path.GetDirectoryName(report.summary.outputPath); SteamDistribution.RegularPath(root);
+                if (File.Exists(Path.Combine(root, SteamDistribution.ReceiptName))) findings.Add("Use a fresh customer output directory; an earlier build receipt is preserved.");
+                string defaultsPath = "Assets/_Generated/GeurtsGameForge/Resources/GeurtsBrickDefaults.json";
+                var bundle = File.Exists(defaultsPath) ? UnityEngine.JsonUtility.FromJson<BrickSettingsBundle>(File.ReadAllText(defaultsPath)) : null;
+                var module = bundle?.bricks?.SingleOrDefault(record => record.id == SteamBrick.PackageId);
+                if (module == null || !module.enabled || UnityEngine.JsonUtility.ToJson(UnityEngine.JsonUtility.FromJson<SteamConfiguration>(module.json)) != UnityEngine.JsonUtility.ToJson(configuration)) findings.Add("Generated player defaults do not match the explicitly enabled customer configuration. Reconcile and build again.");
+                _customerConfiguration = UnityEngine.JsonUtility.ToJson(configuration);
+            }
             if (findings.Count > 0) throw new BuildFailedException(string.Join("\n", findings));
         }
         /// <summary>Checks the produced x64 plugin and rejects accidentally staged development App ID files.</summary>
@@ -75,6 +89,16 @@ namespace Geurts.GameForge.Steam.Editor
             if (wrapper && (copies.Length != 1 || !SteamPrerequisiteInspector.NativeMatches(copies[0])) || !wrapper && copies.Length != 0 || File.Exists(Path.Combine(root, "steam_api64.dll")) || File.Exists(Path.Combine(root, "steam_api.dll")) || Directory.Exists(data) && Directory.GetFiles(data, "steam_api.dll", SearchOption.AllDirectories).Length > 0)
                 throw new BuildFailedException("Actual Steam native output differs from the tested plugin profile. Inspect the staged output and vendor importer settings; Forge did not repair it.");
             if (File.Exists(Path.Combine(root, "steam_appid.txt"))) throw new BuildFailedException("A development steam_appid.txt is staged beside the player. Reconcile the output explicitly; Forge never treats it as a customer identity or distributes it automatically.");
+            if (_customerConfiguration != null)
+            {
+                var configuration = UnityEngine.JsonUtility.FromJson<SteamConfiguration>(_customerConfiguration);
+                if (copies.Length != 1 || !string.Equals(Path.GetFullPath(copies[0]), Path.GetFullPath(Path.Combine(data, "Plugins/x86_64/steam_api64.dll")), StringComparison.OrdinalIgnoreCase)) throw new BuildFailedException("Customer output requires the exact x64 Steam plugin in the tested Unity output location.");
+                string inventory = SteamDistribution.Inventory(root);
+                var receipt = new SteamDistribution.Receipt { packageVersion = "0.2.0", appId = configuration.customerAppId, mode = configuration.mode.ToString(), backend = "Mono", sdkCommit = SteamCompatibility.Commit, inventorySha256 = SteamDistribution.Hash(inventory), nativeAcceptanceVerified = false };
+                using (var stream = new FileStream(Path.Combine(root, SteamDistribution.ReceiptName), FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                using (var writer = new StreamWriter(stream, new System.Text.UTF8Encoding(false))) writer.Write(UnityEngine.JsonUtility.ToJson(receipt, true));
+                _customerConfiguration = null;
+            }
         }
     }
 }

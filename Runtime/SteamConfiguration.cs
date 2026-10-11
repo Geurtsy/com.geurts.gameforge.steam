@@ -6,8 +6,8 @@ using UnityEngine;
 
 namespace Geurts.GameForge.Steam
 {
-    /// <summary>Saved developer launch mode. Customer distribution remains deliberately unavailable.</summary>
-    public enum STEAM_EXECUTION_MODE { LOCAL_DEVELOPMENT, STEAM_DEVELOPMENT_TEST, CUSTOMER_LAUNCH_DEFERRED }
+    /// <summary>Explicit launch policy. The legacy deferred value stays invalid; selecting customer mode requires a real game AppID.</summary>
+    public enum STEAM_EXECUTION_MODE { LOCAL_DEVELOPMENT, STEAM_DEVELOPMENT_TEST, CUSTOMER_LAUNCH_DEFERRED, CUSTOMER_STEAM_LAUNCH }
     /// <summary>Per-brick developer configuration consumed at the next Play or player launch.</summary>
     [Serializable]
     public sealed class SteamConfiguration : Geurts.GameForge.God.IValidatedBrickSettings
@@ -20,6 +20,20 @@ namespace Geurts.GameForge.Steam
         public uint developmentAppId;
         [ForgeSection("Launch configuration"), BoxGroup("Launch configuration/Values", false), Tooltip("The initial tested Windows x64 scripting backend. Other backends require separate validation.")]
         public string windowsBackend = "Mono";
+        [ForgeSection("Launch configuration"), BoxGroup("Launch configuration/Values", false), Tooltip("Your real game AppID. Zero remains unconfigured; sample AppID 480 is rejected for customers.")]
+        public uint customerAppId;
+        [ForgeSection("Launch configuration"), BoxGroup("Launch configuration/Values", false), Tooltip("Explicit customer-player-only RestartAppIfNecessary before initialization. Never called in Editor Play. A true result quits this process.")]
+        public bool restartViaSteam;
+        [ForgeSection("Optional services"), BoxGroup("Optional services/Values", false), Tooltip("Expose explicit achievement/stat cache actions. Requires published Steamworks API names and a connected account; off by default.")]
+        public bool enableAchievements;
+        [ForgeSection("Optional services"), BoxGroup("Optional services/Values", false), Tooltip("Use explicit Remote Storage transfers. Do not also configure Auto-Cloud over the same files. Local saves and God settings are never uploaded automatically.")]
+        public bool enableRemoteStorage;
+        [ForgeSection("Optional services"), BoxGroup("Optional services/Values", false), Tooltip("Stable lower_snake_case game namespace, at most 48 characters. Changing it does not migrate another namespace or account.")]
+        public string cloudNamespace = "game_save";
+        [ForgeSection("Optional services"), BoxGroup("Optional services/Values", false), Tooltip("Maximum complete cloud payload per operation, 1 byte to 16 MiB. Actual Steam quota may be smaller.")]
+        public int maxCloudBytes = 1048576;
+        [ForgeSection("Optional services"), BoxGroup("Optional services/Values", false), Tooltip("Main-thread callback deadline, 5–120 seconds. An uncertain write blocks further writes until a fresh session.")]
+        public int operationTimeoutSeconds = 30;
         private bool ValidAppId(uint value) => mode != STEAM_EXECUTION_MODE.STEAM_DEVELOPMENT_TEST || value != 0;
         /// <summary>Checks the saved schema and local configuration without loading or initializing native Steam.</summary>
         /// <returns>The owner's unsupported configuration reason, or an empty string for supported local values.</returns>
@@ -31,6 +45,9 @@ namespace Geurts.GameForge.Steam
             if (schemaVersion != 1) return "Unsupported Steam settings schema. Preserve the saved file and use a compatible package; no automatic migration is performed.";
             if (!Enum.IsDefined(typeof(STEAM_EXECUTION_MODE), mode)) return "Select a supported execution mode.";
             if (mode == STEAM_EXECUTION_MODE.CUSTOMER_LAUNCH_DEFERRED) return "Customer launch and distribution are deferred. Select Local development or an explicit development test.";
+            if (mode == STEAM_EXECUTION_MODE.CUSTOMER_STEAM_LAUNCH && (customerAppId == 0 || customerAppId == 480)) return "Customer launch requires your real game AppID; zero and sample AppID 480 are not a customer identity.";
+            if (restartViaSteam && mode != STEAM_EXECUTION_MODE.CUSTOMER_STEAM_LAUNCH) return "Restart via Steam is available only in an explicitly selected customer player launch.";
+            if (!SteamServices.ValidFileId(cloudNamespace) || maxCloudBytes < 1 || maxCloudBytes > 16777216 || operationTimeoutSeconds < 5 || operationTimeoutSeconds > 120) return "Use a lower_snake_case cloud namespace up to 48 characters, a byte limit of 1–16777216, and a callback timeout of 5–120 seconds.";
             if (windowsBackend != "Mono") return "This release validates Windows x64 Mono only. Select Mono, or separately validate another backend before advertising it.";
             if (!ValidAppId(developmentAppId)) return "An explicit Steam development test requires a nonzero development App ID and matching external launch context.";
             return "";

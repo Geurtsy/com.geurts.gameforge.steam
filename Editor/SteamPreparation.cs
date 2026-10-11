@@ -50,7 +50,7 @@ namespace Geurts.GameForge.Steam.Editor
             {
                 string finding = Gate() ?? draft?.Validate() ?? "Configuration is missing.";
                 Load(); // Malformed existing data must never be replaced by a default draft.
-                if (finding.Length == 0 && draft.mode == STEAM_EXECUTION_MODE.STEAM_DEVELOPMENT_TEST)
+                if (finding.Length == 0 && draft.mode != STEAM_EXECUTION_MODE.LOCAL_DEVELOPMENT)
                     finding = Inspect(out string detail) ? "" : detail;
                 return new SteamConfigurationReview(json, Fingerprint(json), finding);
             }
@@ -77,7 +77,7 @@ namespace Geurts.GameForge.Steam.Editor
         }
         private static ForgeOperationResult Result(FORGE_OPERATION_STATUS status, string detail, FORGE_VERIFICATION verification) =>
             new ForgeOperationResult(SteamBrick.PackageId, "save_steam_configuration", status, detail, new[] { ForgeTarget.File(SettingsPath) }, verification);
-        private static string Gate()
+        internal static string Gate()
         {
             string busy = ForgeEditorOperations.UnavailableReason; if (busy != null) return busy;
             var module = ForgeSettingsAuthoring.ModuleIssue(SteamBrick.PackageId, new Version(0, 1, 0)); if (module != null) return module.ToString();
@@ -134,6 +134,9 @@ namespace Geurts.GameForge.Steam.Editor
             yield return new ForgeOperation("save_steam_configuration", "Save an explicit SteamConfigurationReview for the next launch; stale evidence is rejected.",
                 request => { var review = request.RequirePayload<SteamConfigurationReview>(); return ForgeOperationResult.For(request, review.CanCommit ? FORGE_OPERATION_STATUS.SUCCEEDED : FORGE_OPERATION_STATUS.BLOCKED, review.Finding, FORGE_VERIFICATION.NOT_APPLICABLE); },
                 request => SteamPreparation.Save(request.RequirePayload<SteamConfigurationReview>()));
+            yield return new ForgeOperation("create_steam_distribution_draft", "Create an explicitly reviewed preview-only SteamPipe draft. Unresolved partner IDs remain placeholders; no upload or login occurs.",
+                request => { var review = request.RequirePayload<SteamDistributionReview>(); return ForgeOperationResult.For(request, review.Finding.Length == 0 ? FORGE_OPERATION_STATUS.SUCCEEDED : FORGE_OPERATION_STATUS.BLOCKED, review.Finding, FORGE_VERIFICATION.UNKNOWN); },
+                request => SteamDistribution.Save(request.RequirePayload<SteamDistributionReview>()));
         }
     }
 }

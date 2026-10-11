@@ -1,0 +1,171 @@
+// IMPORTANT: Follow the active Geurts technical, code, naming, authoring and folder techniques.
+using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Threading;
+using Geurts.GameForge.God;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace Geurts.GameForge.Steam.Editor.Tests
+{
+    /// <summary>Injected adapter tests prove managed ownership and policy, not a real Steam account or server.</summary>
+    internal sealed class SteamServicesTests
+    {
+        private FakeServices _backend;
+        private SteamServices _service;
+        private double _time;
+        [SetUp] public void SetUp()
+        {
+            _time = 0; _backend = new FakeServices();
+            _service = new SteamServices(new SteamConfiguration { mode = STEAM_EXECUTION_MODE.STEAM_DEVELOPMENT_TEST, developmentAppId = 480, enableAchievements = true, enableRemoteStorage = true, maxCloudBytes = 32, operationTimeoutSeconds = 5 }, () => _backend, () => _time);
+        }
+        [TearDown] public void TearDown() => _service.Dispose();
+        [Test] public void LocalModeAndDisabledServicesNeverResolveAnAdapter()
+        {
+            using (var local = new SteamServices(new SteamConfiguration { enableAchievements = true, enableRemoteStorage = true }, () => throw new Exception("must not resolve")))
+            {
+                Assert.That(local.Unlock("ACH_TEST").Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.UNAVAILABLE));
+                Assert.That(local.ReadAsync("save").Result.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.UNAVAILABLE));
+                Assert.That(local.WriteAsync("save", new byte[1]).Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.UNAVAILABLE));
+            }
+            using (var disabled = new SteamServices(new SteamConfiguration { mode = STEAM_EXECUTION_MODE.STEAM_DEVELOPMENT_TEST }, () => throw new Exception("off"))) Assert.That(disabled.CommitAsync().Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.UNAVAILABLE));
+        }
+        [Test] public void CachedAchievementAndTypedStatsNeedExplicitAcknowledgement()
+        {
+            Assert.That(_service.Unlock("ACH_TEST").Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.LOCAL_CHANGE));
+            Assert.That(_service.SetInteger("SCORE", 4).Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.LOCAL_CHANGE));
+            Assert.That(_service.GetInteger("SCORE").Value, Is.EqualTo(4));
+            Assert.That(_service.SetNumber("DISTANCE", 1.5f).Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.LOCAL_CHANGE));
+            Assert.That(_service.GetNumber("DISTANCE").Value, Is.EqualTo(1.5f));
+            var commit = _service.CommitAsync(); Assert.That(commit.IsCompleted, Is.False);
+            Assert.That(_service.Unlock("OTHER").Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.BUSY));
+            _backend.Store(new SteamNativeCompletion(true, "ack")); Assert.That(commit.Result.Succeeded, Is.True); Assert.That(_backend.Disposals, Is.EqualTo(1));
+        }
+        [Test] public void FailedStoreDoesNotCertifyAchievements()
+        {
+            var commit = _service.CommitAsync(); _backend.Store(new SteamNativeCompletion(false, "InvalidParam"));
+            Assert.That(commit.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.FAILED)); Assert.That(commit.Result.Message, Does.Contain("InvalidParam"));
+        }
+        [Test] public void StatsTimeoutBlocksRetryAndIgnoresLateAcknowledgement()
+        {
+            var commit = _service.CommitAsync(); var late = _backend.Store; _time = 6; _service.Tick();
+            Assert.That(commit.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.UNKNOWN)); Assert.That(commit.Result.MayHaveCommitted, Is.True);
+            Assert.That(_service.CommitAsync().Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.BUSY));
+            late(new SteamNativeCompletion(true, "late")); Assert.That(commit.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.UNKNOWN));
+        }
+        [Test] public void StatsAccountChangeDoesNotAcknowledgeAnotherAccount()
+        {
+            var commit = _service.CommitAsync(); _backend.Account = "other"; _backend.Store(new SteamNativeCompletion(true, "ack"));
+            Assert.That(commit.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.ACCOUNT_CHANGED)); Assert.That(commit.Result.MayHaveCommitted, Is.True);
+        }
+        [Test] public void InvalidApiAndNonfiniteValuesPreserveTheCache()
+        {
+            Assert.That(_service.Unlock("../bad").Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.INVALID_REQUEST));
+            Assert.That(_service.SetNumber("STAT", float.NaN).Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.INVALID_REQUEST));
+            Assert.That(_service.SetNumber("STAT", float.PositiveInfinity).Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.INVALID_REQUEST)); Assert.That(_backend.Changes, Is.Zero);
+        }
+        [Test] public void NewCloudFileIsScopedCopiedAndAcknowledgesOnlyTheCache()
+        {
+            byte[] input = Bytes("one"); var write = _service.WriteAsync("slot_one", input); input[0] = (byte)'x';
+            Assert.That(_backend.WriteName, Is.EqualTo("game_save_slot_one.gfg")); Assert.That(Encoding.UTF8.GetString(_backend.WriteBytes), Is.EqualTo("one"));
+            _backend.Write(new SteamNativeCompletion(true, "cache")); Assert.That(write.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.LOCAL_CHANGE)); Assert.That(write.Result.Succeeded, Is.False);
+        }
+        [Test] public void NewOnlyPreservesExistingDataAndReplacementRequiresContentReview()
+        {
+            _backend.FileBytes = Bytes("one"); var create = _service.WriteAsync("slot", Bytes("two")); _backend.CompleteRead();
+            Assert.That(create.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.CONFLICT)); Assert.That(_backend.Writes, Is.Zero);
+            var read = _service.ReadAsync("slot"); _backend.CompleteRead(); var review = read.Result.Revision;
+            _backend.FileBytes = Bytes("bad"); var replace = _service.WriteAsync("slot", Bytes("new"), review); _backend.CompleteRead();
+            Assert.That(replace.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.CONFLICT), "Same length and timestamp still require the actual checksum."); Assert.That(_backend.Writes, Is.Zero);
+        }
+        [Test] public void ReviewedReplacementChecksAccountAndExactFile()
+        {
+            _backend.FileBytes = Bytes("one"); var read = _service.ReadAsync("slot"); _backend.CompleteRead();
+            var review = read.Result.Revision; var replace = _service.WriteAsync("slot", Bytes("two"), review); _backend.CompleteRead();
+            _backend.Write(new SteamNativeCompletion(true, "cache")); Assert.That(replace.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.LOCAL_CHANGE));
+            _backend.Account = "other"; Assert.That(_service.WriteAsync("slot", Bytes("two"), review).Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.ACCOUNT_CHANGED));
+            _backend.Account = "account"; Assert.That(_service.WriteAsync("another", Bytes("two"), review).Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.ACCOUNT_CHANGED));
+        }
+        [Test] public void ReadAccountAndMetadataChangesDiscardReturnedData()
+        {
+            _backend.FileBytes = Bytes("one"); var read = _service.ReadAsync("slot"); _backend.Account = "other"; _backend.CompleteRead();
+            Assert.That(read.Result.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.ACCOUNT_CHANGED)); Assert.That(read.Result.Bytes, Is.Null);
+            _backend.Account = "account"; read = _service.ReadAsync("slot"); _backend.Timestamp++; _backend.CompleteRead();
+            Assert.That(read.Result.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.CONFLICT));
+        }
+        [Test] public void CloudScopeOptInLimitsQuotaAndOfflineStateRefuseDispatch()
+        {
+            Assert.That(_service.WriteAsync("../slot", Bytes("one")).Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.INVALID_REQUEST));
+            Assert.That(_service.WriteAsync("slot", new byte[33]).Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.INVALID_REQUEST));
+            _backend.Quota = 2; Assert.That(_service.WriteAsync("slot", Bytes("one")).Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.QUOTA_EXCEEDED));
+            _backend.Enabled = false; Assert.That(_service.ReadAsync("slot").Result.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.UNAVAILABLE));
+            _backend.Enabled = true; _backend.Online = false; Assert.That(_service.WriteAsync("slot", Bytes("one")).Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.UNAVAILABLE)); Assert.That(_backend.Writes, Is.Zero);
+        }
+        [Test] public void OversizedRemoteFilesArePreservedWithoutReading()
+        {
+            _backend.FileBytes = new byte[33]; Assert.That(_service.ReadAsync("slot").Result.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.INVALID_REQUEST)); Assert.That(_backend.Reads, Is.Zero);
+        }
+        [Test] public void CloudBusyTimeoutAndLateCallbackDoNotClaimUndoOrSuccess()
+        {
+            var write = _service.WriteAsync("slot", Bytes("one")); var late = _backend.Write;
+            Assert.That(_service.ReadAsync("slot").Result.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.BUSY));
+            _time = 6; _service.Tick(); Assert.That(write.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.UNKNOWN)); Assert.That(write.Result.MayHaveCommitted, Is.True);
+            Assert.That(_service.WriteAsync("slot", Bytes("two")).Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.BUSY));
+            late(new SteamNativeCompletion(true, "late")); Assert.That(write.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.UNKNOWN));
+        }
+        [Test] public void CancellationBeforeDispatchAndAfterDispatchHaveDifferentEvidence()
+        {
+            using (var cancel = new CancellationTokenSource())
+            {
+                cancel.Cancel(); Assert.That(_service.WriteAsync("slot", Bytes("one"), cancellation: cancel.Token).Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.CANCELLED)); Assert.That(_backend.Writes, Is.Zero);
+            }
+            using (var cancel = new CancellationTokenSource())
+            {
+                var write = _service.WriteAsync("slot", Bytes("one"), cancellation: cancel.Token); cancel.Cancel(); Assert.That(write.IsCompleted, Is.False);
+                _backend.Write(new SteamNativeCompletion(true, "cache")); Assert.That(write.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.LOCAL_CHANGE));
+            }
+        }
+        [Test] public void ShutdownCompletesOwnedReadsAndWritesWithoutNativeUndoClaims()
+        {
+            var write = _service.WriteAsync("slot", Bytes("one")); var commit = _service.CommitAsync(); _service.Dispose();
+            Assert.That(write.Result.MayHaveCommitted && commit.Result.MayHaveCommitted, Is.True); Assert.That(_backend.Disposals, Is.EqualTo(2));
+            Assert.That(_service.ReadAsync("slot").Result.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.UNAVAILABLE));
+        }
+        [Test] public void BindingValidationAndUtf8InputsArePassive()
+        {
+            var owner = new GameObject("CTRL_Steam_Bindings_Test");
+            try
+            {
+                var achievement = owner.AddComponent<SteamAchievementBinding>(); var stat = owner.AddComponent<SteamStatBinding>(); var cloud = owner.AddComponent<SteamCloudBinding>();
+                Assert.That(achievement.ConfigurationIssue(), Is.Null); achievement.apiName = "bad/name"; Assert.That(achievement.ConfigurationIssue(), Is.Not.Null);
+                Assert.That(stat.ConfigurationIssue(), Is.Null); cloud.fileId = "../slot"; Assert.That(cloud.ConfigurationIssue(), Is.Not.Null); cloud.fileId = "slot"; cloud.SetText("Perth ☀"); Assert.That(cloud.text, Is.EqualTo("Perth ☀"));
+                Assert.That(_backend.Changes + _backend.Reads + _backend.Writes, Is.Zero);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(owner); }
+        }
+        private static byte[] Bytes(string value) => Encoding.UTF8.GetBytes(value);
+        private sealed class Token : IDisposable { private Action _dispose; internal Token(Action dispose) { _dispose = dispose; } public void Dispose() { var dispose = _dispose; _dispose = null; dispose?.Invoke(); } }
+        private sealed class FakeServices : ISteamServicesBackend
+        {
+            internal string Account = "account"; internal bool Online = true, Enabled = true;
+            internal ulong Quota = 100; internal byte[] FileBytes; internal long Timestamp = 1;
+            internal int Changes, Reads, Writes, Disposals, Integer; internal float Number;
+            internal Action<SteamNativeCompletion> Store, Read, Write;
+            internal string WriteName; internal byte[] WriteBytes;
+            public string CurrentUserId => Account; public bool Connected => Online;
+            public bool GetAchievement(string name, out bool unlocked) { unlocked = false; return true; }
+            public bool Unlock(string name) { Changes++; return true; }
+            public bool GetInteger(string name, out int value) { value = Integer; return true; }
+            public bool GetNumber(string name, out float value) { value = Number; return true; }
+            public bool SetInteger(string name, int value) { Integer = value; Changes++; return true; }
+            public bool SetNumber(string name, float value) { Number = value; Changes++; return true; }
+            public IDisposable BeginStore(Action<SteamNativeCompletion> complete) { Store = complete; return new Token(() => Disposals++); }
+            public bool CloudEnabled(out ulong availableBytes) { availableBytes = Quota; return Enabled; }
+            public SteamCloudFile InspectFile(string name) => new SteamCloudFile(FileBytes?.Length ?? -1, Timestamp);
+            public IDisposable BeginRead(string name, int length, Action<SteamNativeCompletion> complete) { Read = complete; Reads++; return new Token(() => Disposals++); }
+            public IDisposable BeginWrite(string name, byte[] bytes, Action<SteamNativeCompletion> complete) { Write = complete; WriteName = name; WriteBytes = bytes; Writes++; return new Token(() => Disposals++); }
+            internal void CompleteRead() => Read(new SteamNativeCompletion(true, "read", (byte[])FileBytes.Clone()));
+        }
+    }
+}

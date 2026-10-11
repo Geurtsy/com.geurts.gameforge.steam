@@ -32,8 +32,28 @@ namespace Geurts.GameForge.Steam.Editor
             }
         }
     }
+    [CustomEditor(typeof(SteamAchievementBinding)), CanEditMultipleObjects]
+    internal sealed class SteamAchievementBindingEditor : ForgeThemedEditor
+    {
+        protected override IEnumerable<ForgeAuthoringObjectResult> EvaluateAuthoring() { foreach (var item in targets) yield return SteamAuthoringRules.Binding(item, ((SteamAchievementBinding)item).ConfigurationIssue(), "Achievement"); }
+    }
+    [CustomEditor(typeof(SteamStatBinding)), CanEditMultipleObjects]
+    internal sealed class SteamStatBindingEditor : ForgeThemedEditor
+    {
+        protected override IEnumerable<ForgeAuthoringObjectResult> EvaluateAuthoring() { foreach (var item in targets) yield return SteamAuthoringRules.Binding(item, ((SteamStatBinding)item).ConfigurationIssue(), "Stat"); }
+    }
+    [CustomEditor(typeof(SteamCloudBinding)), CanEditMultipleObjects]
+    internal sealed class SteamCloudBindingEditor : ForgeThemedEditor
+    {
+        protected override IEnumerable<ForgeAuthoringObjectResult> EvaluateAuthoring() { foreach (var item in targets) yield return SteamAuthoringRules.Binding(item, ((SteamCloudBinding)item).ConfigurationIssue(), "Cloud file"); }
+    }
     internal static class SteamAuthoringRules
     {
+        internal static ForgeAuthoringObjectResult Binding(Object owner, string issue, string section)
+        {
+            var findings = issue == null ? new ForgeAuthoringFinding[0] : new[] { ForgeAuthoringFinding.Detailed(section, "Authored binding", issue, ruleId: "steam_authored_binding", ownerPackageId: SteamBrick.PackageId).ForObject(owner) };
+            return ForgeAuthoringObjectResult.Checked(owner, findings);
+        }
         internal static ForgeAuthoringObjectResult Configuration(SteamConfiguration value, Object owner, string section)
         {
             string issue = value?.Validate() ?? "Load a readable configuration before saving.";

@@ -73,7 +73,7 @@ namespace Geurts.GameForge.Steam.Editor.Tests
         [Test] public void SupportedDescriptorsDoNotExecuteProjectWork()
         {
             var operations = new SteamAutomationProvider().Operations().ToArray(); var steps = new SteamSetupProvider().GetSteps().ToArray();
-            Assert.That(operations.Select(value => value.Id), Is.EquivalentTo(new[] { "inspect_sources", "inspect_steam_preparation", "save_steam_configuration" }));
+            Assert.That(operations.Select(value => value.Id), Is.EquivalentTo(new[] { "inspect_sources", "inspect_steam_preparation", "save_steam_configuration", "create_steam_distribution_draft" }));
             Assert.That(steps.Single().Dependencies, Is.Empty); Assert.That(File.Exists(SteamPreparation.SettingsPath), Is.False);
             Assert.That(UnityEngine.Object.FindObjectsByType<SteamCallbackHost>(), Is.Empty);
         }
@@ -84,7 +84,7 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             try
             {
                 window.CreateGUI();
-                foreach (string tab in new[] { "overview", "configuration", "validation", "help" }) Assert.That(window.rootVisualElement.Q<Button>("steam_tab_" + tab), Is.Not.Null);
+                foreach (string tab in new[] { "overview", "configuration", "services", "distribution", "validation", "help" }) Assert.That(window.rootVisualElement.Q<Button>("steam_tab_" + tab), Is.Not.Null);
                 typeof(SteamWindow).GetField("_tab", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(window, "Configuration"); window.CreateGUI();
                 Assert.That(window.rootVisualElement.Q<Button>("steam_save_configuration"), Is.Not.Null); Assert.That(window.rootVisualElement.Query<IMGUIContainer>().ToList().Count, Is.EqualTo(1));
                 Assert.That(File.Exists(SteamPreparation.SettingsPath), Is.False);

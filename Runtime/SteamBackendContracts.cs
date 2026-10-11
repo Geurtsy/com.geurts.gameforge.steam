@@ -36,6 +36,14 @@ namespace Geurts.GameForge.Steam
         /// <returns>An adapter owned and disposed by the requesting session.</returns>
         ISteamBackend Create();
     }
+    /// <summary>Optional pre-initialization customer launch policy, implemented only by the native adapter.</summary>
+    public interface ISteamLaunchBackend
+    {
+        /// <summary>Checks an explicit real AppID before initialization. Never invoke in an Editor or local context.</summary>
+        /// <param name="appId">Real game AppID, excluding sample 480.</param>
+        /// <returns>True means Steam requested relaunch and this process must quit without initialization.</returns>
+        bool RestartIfNecessary(uint appId);
+    }
     internal static class SteamBackendResolver
     {
         internal const string FactoryType = "Geurts.GameForge.Steam.Backend.SteamworksBackendFactory, Geurts.GameForge.Steam.Backend";

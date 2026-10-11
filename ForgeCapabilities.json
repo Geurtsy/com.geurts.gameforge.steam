@@ -1,14 +1,14 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.1.2",
+  "packageVersion": "0.2.0",
   "maturity": "pre_release",
   "prerequisites": [
     {
       "id": "com.geurts.gameforge.god",
       "detail": "Exact minimum declared by package.json.",
       "kind": "package",
-      "minimumVersion": "0.38.3",
+      "minimumVersion": "0.39.0",
       "required": true
     },
     {

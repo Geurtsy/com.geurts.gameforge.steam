@@ -22,6 +22,8 @@ namespace Geurts.GameForge.Steam.Editor
         private VisualElement _body;
         private string _baseline, _tab = "Overview";
         private Button _save;
+        private SteamDistributionProfile _distribution;
+        private UnityEditor.Editor _distributionInspector;
         /// <summary>Opens the installed owner's standalone or embedded menu surface without starting Steam.</summary>
         [MenuItem("Tools/Geurts Game Forge/Steam"), BrickEditorMenu(SteamBrick.PackageId)]
         public static void Open() => ForgeEditorTheme.OpenWindow<SteamWindow>(new Vector2(420, 360), "Steam").Show();
@@ -31,10 +33,10 @@ namespace Geurts.GameForge.Steam.Editor
             DisposeSections(); rootVisualElement.Clear(); ForgeEditorTheme.ApplyToolkit(rootVisualElement);
             rootVisualElement.style.paddingLeft = rootVisualElement.style.paddingRight = 12; rootVisualElement.style.paddingTop = 12;
             var title = new Label("Steam preparation"); title.style.fontSize = 22; title.style.marginBottom = 8; rootVisualElement.Add(title);
-            rootVisualElement.Add(Text("Windows x64 • Native activation is off by default • Customer distribution is deferred"));
+            rootVisualElement.Add(Text("Windows x64 • Steam services are off by default • Partner account and AppID can be added later"));
             _validation ??= new ForgeAuthoringValidation(EvaluateAuthoring);
             var tabs = new VisualElement(); tabs.style.flexDirection = FlexDirection.Row; tabs.style.flexWrap = Wrap.Wrap; tabs.style.marginTop = 16;
-            foreach (string label in new[] { "Overview", "Configuration", "Validation", "Help" })
+            foreach (string label in new[] { "Overview", "Configuration", "Services", "Distribution", "Validation", "Help" })
             { string selected = label; tabs.Add(new Button(() => { _tab = selected; DrawTab(); }) { text = label, name = "steam_tab_" + label.ToLowerInvariant() }); }
             rootVisualElement.Add(tabs);
             _tabSummary = Text(""); _tabSummary.style.marginTop = 8; rootVisualElement.Add(_tabSummary);
@@ -48,6 +50,7 @@ namespace Geurts.GameForge.Steam.Editor
         {
             yield return SteamPreparation.Findings();
             if (_view) yield return SteamAuthoringRules.Configuration(_view.configuration, _view, "Configuration");
+            if (_distribution) yield return SteamAuthoringRules.Binding(_distribution, _distribution.ConfigurationIssue(), "Distribution");
         }
         private void UpdateSummary() { if (_tabSummary != null && _validation != null) _tabSummary.text = "Preparation: " + _validation.Summary("Preparation").Text + " | Configuration: " + _validation.Summary("Configuration").Text; }
         private ForgeAuthoringSection Section(string title, string id)
@@ -81,10 +84,33 @@ namespace Geurts.GameForge.Steam.Editor
                 var source = new TextField("Tested project Git source") { value = SteamCompatibility.Source, isReadOnly = true, multiline = true }; section.Controls.Add(source);
                 section.Controls.Add(new Button(() => { var findings = SteamBuildValidation.CheckConfiguration(); _message.text = findings.Count == 0 ? "Selected Windows x64 Mono preparation checks passed. Native launch and overlay remain unverified." : string.Join("\n", findings); }) { text = "Inspect Windows preparation" });
             }
+            else if (_tab == "Services")
+            {
+                var section = Section("Explicit game actions", "Services");
+                section.Controls.Add(Text("Enable each optional service in Configuration only after a deliberate native launch context exists. Local development never resolves a native backend.\n\nAchievement Binding: connect a game UnityEvent to UnlockAndCommit. Acknowledged fires only after Steam confirms stats storage. API names must match your published Steamworks dashboard.\n\nStat Binding: SetInteger or SetNumber changes the Steam cache. Connect Commit to a meaningful game milestone; respect Steam rate limits.\n\nCloud Text Binding: SetText chooses game data. UploadNew preserves existing files. ReviewRemote reads a replacement review without applying gameplay; ReplaceReviewed rejects changed content or accounts. Download emits strictly decoded UTF-8 through an explicit authored event. No local save directories or God settings are discovered.\n\nCloud write acknowledgement covers Steam's local cache. Server sync, another device, offline conflicts and game restoration still require real account acceptance. Choose Remote Storage or Steam Auto-Cloud for each file scope; avoid overlapping both."));
+                section.Controls.Add(new Button(() => Application.OpenURL("https://partner.steamgames.com/doc/features/cloud")) { text = "Open Valve cloud setup guide" });
+            }
+            else if (_tab == "Distribution")
+            {
+                var section = Section("SteamPipe preview draft", "Distribution");
+                section.Controls.Add(ForgeAuthoringPresentation.Callout("Before a partner account", "Leave AppID and depot ID at zero. Create an unresolved preview template now, then add assigned IDs after onboarding. Real-ID drafts require a matching clean customer build receipt. Steam launch and release acceptance remain separate.", FORGE_AUTHORING_SEVERITY.INFORMATION));
+                var selector = new UnityEditor.UIElements.ObjectField("Distribution profile") { objectType = typeof(SteamDistributionProfile), allowSceneObjects = false, value = _distribution, name = "steam_distribution_profile" };
+                selector.RegisterValueChangedCallback(change => { _distribution = change.newValue as SteamDistributionProfile; _validation.Invalidate(); DrawTab(); }); section.Controls.Add(selector);
+                section.Controls.Add(new Button(() => EditorApplication.ExecuteMenuItem("Assets/Create/Geurts Game Forge/Steam/Distribution Profile")) { text = "Create distribution profile in selected Project folder", name = "steam_create_distribution_profile" });
+                if (_distribution)
+                {
+                    if (_distributionInspector) DestroyImmediate(_distributionInspector); _distributionInspector = UnityEditor.Editor.CreateEditor(_distribution);
+                    section.Controls.Add(new IMGUIContainer(() => { using (var change = new EditorGUI.ChangeCheckScope()) { if (_distributionInspector) _distributionInspector.OnInspectorGUI(); if (change.changed) _validation.Invalidate(); } }));
+                    section.Controls.Add(new Button(() => { var review = SteamDistribution.Review(_distribution); _message.text = review.Finding.Length > 0 ? review.Finding : (review.TemplateOnly ? "Unresolved preview template" : "Customer artifact review") + ": " + review.OutputDirectory + ". Nothing was created or uploaded."; }) { text = "Review current draft and artifacts", name = "steam_review_distribution" });
+                    section.Controls.Add(new Button(() => { var outcome = SteamDistribution.Save(SteamDistribution.Review(_distribution)); _message.text = outcome.Detail; }) { text = "Review and create preview draft", name = "steam_create_distribution_draft" });
+                }
+                section.Controls.Add(Text("Drafts are created once under Builds/SteamPipeDrafts/<draft_id>. Existing files are preserved. Preview=1, no SetLive, no credentials and no uploader execution. Review the generated files before manually using Valve's SteamPipe tools."));
+                section.Controls.Add(new Button(() => Application.OpenURL("https://partner.steamgames.com/doc/gettingstarted/onboarding")) { text = "Open Steamworks onboarding" });
+            }
             else
             {
                 var section = Section("Getting started and recovery", "Help");
-                section.Controls.Add(Text("1. Install the tested Steamworks.NET Git source in the project through Package Manager. Its import hook may create steam_appid.txt (480) and STEAMWORKS_NET; neither activates Steam.\n\n2. Keep Local development for ordinary authoring and Play. No Steam client or App ID is needed. Inspect local preparation separately.\n\n3. Save deliberate native-test defaults only when a suitable Steam client, matching App ID and account context are available. Start a fresh Editor/player process after a native attempt. The adapter owns callbacks and shutdown only after successful initialization.\n\n4. Use God's bootstrap setup for retained SCN_BigBang and SCN_DevPlayground. This window never changes scenes, profiles, vendor files or another integration.\n\nDuplicate SDKs, legacy SteamManager, malformed defaults or incompatible profiles require explicit reconciliation. Preserve existing files and read the actionable findings. Closing this window retains its draft for this Editor session; save before exiting Unity.\n\nOptional overlay input suspension requires an authored SteamOverlayInput component and selected gameplay maps. UI input, pause and audio behavior remain game choices.\n\nNative session/overlay acceptance and game distribution are separate future milestones. Package Documentation~/GettingStarted.md and Compatibility.md record the tested scope."));
+                section.Controls.Add(Text("1. Install the tested Steamworks.NET Git source in the project through Package Manager. Its import hook may create steam_appid.txt (480) and STEAMWORKS_NET; neither activates Steam.\n\n2. Keep Local development for ordinary authoring and Play. No Steam client or App ID is needed. Inspect local preparation separately.\n\n3. Save deliberate native-test defaults only when a suitable Steam client, matching App ID and account context are available. Start a fresh Editor/player process after a native attempt. The adapter owns callbacks and shutdown only after successful initialization.\n\n4. Use God's bootstrap setup for retained SCN_BigBang and SCN_DevPlayground. This window never changes scenes, profiles, vendor files or another integration.\n\nDuplicate SDKs, legacy SteamManager, malformed defaults or incompatible profiles require explicit reconciliation. Preserve existing files and read the actionable findings. Closing this window retains its draft for this Editor session; save before exiting Unity.\n\nOptional overlay input suspension requires an authored SteamOverlayInput component and selected gameplay maps. UI input, pause and audio behavior remain game choices.\n\nAfter Steamworks onboarding, publish real achievement/stat API names, set cloud quotas and assign the Windows depot, launch options and private test branch. Customer restart is optional and player-only. Actual Steam launch, overlay, cloud conflicts, achievements, depot installation and clean-machine acceptance remain pending. Package Documentation~/SteamworksOnboarding.md, OptionalServices.md and Distribution.md describe the supported workflows."));
             }
         }
         private void Restore()
@@ -132,6 +158,6 @@ namespace Geurts.GameForge.Steam.Editor
         private void OnEnable() { Undo.undoRedoPerformed += Changed; EditorApplication.playModeStateChanged += PlayChanged; }
         private void PlayChanged(PlayModeStateChange state) => RefreshGate();
         private void DisposeSections() { foreach (var section in _sections) section.Dispose(); _sections.Clear(); }
-        private void OnDisable() { Persist(); _gateRefresh?.Pause(); _gateRefresh = null; Undo.undoRedoPerformed -= Changed; EditorApplication.playModeStateChanged -= PlayChanged; DisposeSections(); _validation?.Dispose(); _validation = null; if (_inspector) DestroyImmediate(_inspector); if (_view) DestroyImmediate(_view); }
+        private void OnDisable() { Persist(); _gateRefresh?.Pause(); _gateRefresh = null; Undo.undoRedoPerformed -= Changed; EditorApplication.playModeStateChanged -= PlayChanged; DisposeSections(); _validation?.Dispose(); _validation = null; if (_inspector) DestroyImmediate(_inspector); if (_view) DestroyImmediate(_view); if (_distributionInspector) DestroyImmediate(_distributionInspector); }
     }
 }

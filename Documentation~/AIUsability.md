@@ -27,11 +27,11 @@ Native activation, account tests, overlay acceptance and customer distribution h
 {
   "packageId": "com.geurts.gameforge.steam",
   "dependencies": {
-    "com.geurts.gameforge.god": "0.38.3",
+    "com.geurts.gameforge.god": "0.39.0",
     "com.unity.inputsystem": "1.20.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   },
-  "packageVersion": "0.1.2"
+  "packageVersion": "0.2.0"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

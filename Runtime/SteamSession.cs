@@ -15,6 +15,9 @@ namespace Geurts.GameForge.Steam
         private readonly Func<ISteamBackend> _createBackend;
         private readonly Func<GameObject> _createHost;
         private readonly Func<IDisposable> _acquireGuard;
+        private readonly Func<bool> _isEditor;
+        private readonly Action _quit;
+        private SteamServices _services;
         private ISteamBackend _backend;
         private IDisposable _guard;
         private GameObject _host;
@@ -23,31 +26,41 @@ namespace Geurts.GameForge.Steam
         private FORGE_PLATFORM_FACT _overlay = FORGE_PLATFORM_FACT.UNKNOWN;
         public ForgePlatformSnapshot Snapshot { get; private set; } = new ForgePlatformSnapshot("steam", FORGE_PLATFORM_AVAILABILITY.UNCONFIGURED, "Native activation is off. Configure explicitly for a development test.");
         internal string CleanupFailure { get; private set; }
-        internal SteamSession(BrickContext context, Func<ISteamBackend> createBackend = null, Func<GameObject> createHost = null, Func<IDisposable> acquireGuard = null)
+        internal SteamSession(BrickContext context, Func<ISteamBackend> createBackend = null, Func<GameObject> createHost = null, Func<IDisposable> acquireGuard = null, Func<bool> isEditor = null, Action quit = null)
         {
             _context = context; _createBackend = createBackend ?? SteamBackendResolver.Create;
             _createHost = createHost ?? (() => { if (ForgeBootstrap.RequireOwnershipScene().name != "SCN_BigBang") throw new InvalidOperationException("Steam native tests require the retained SCN_BigBang ownership scene."); return ForgeBootstrap.CreateRuntimeHost("CTRL_Steam_Runtime"); });
             _acquireGuard = acquireGuard ?? SteamProcessGuard.Acquire;
+            _isEditor = isEditor ?? (() => Application.isEditor); _quit = quit ?? (() => Application.Quit());
         }
         internal void Start(SteamConfiguration configuration, bool runtime, string configurationError = null)
         {
             if (_started) throw new InvalidOperationException("The session has already started."); _started = true;
-            if (_context.TryGet<IForgePlatformStatus>(out _) || _context.TryGet<IForgePlatformIdentity>(out _))
+            if (_context.TryGet<IForgePlatformStatus>(out _) || _context.TryGet<IForgePlatformIdentity>(out _) || _context.TryGet<IForgeAchievements>(out _) || _context.TryGet<IForgeCloudStorage>(out _))
                 throw new InvalidOperationException("A platform provider already owns the neutral contracts. Stop the conflicting owner explicitly.");
             _context.Provide<IForgePlatformStatus>(this); _context.Provide<IForgePlatformIdentity>(this);
+            _services = new SteamServices(configuration, () => _pumping && !_stopped ? _backend as ISteamServicesBackend : null);
+            _context.Provide<IForgeAchievements>(_services); _context.Provide<IForgeCloudStorage>(_services);
             string finding = configurationError ?? configuration?.Validate() ?? "Steam configuration is unavailable.";
             if (!string.IsNullOrEmpty(finding)) { State(FORGE_PLATFORM_AVAILABILITY.FAILED, finding); return; }
             if (!runtime || configuration.mode == STEAM_EXECUTION_MODE.LOCAL_DEVELOPMENT)
             { State(FORGE_PLATFORM_AVAILABILITY.UNCONFIGURED, runtime ? "Local development: native Steam is off. No client or App ID is required." : "Editor authoring is passive. Saved native-test configuration applies on the next Play or player launch."); return; }
+            bool customer = configuration.mode == STEAM_EXECUTION_MODE.CUSTOMER_STEAM_LAUNCH;
+            if (customer && _isEditor()) { State(FORGE_PLATFORM_AVAILABILITY.FAILED, "Customer Steam launch is player-only. Select local development or an explicit development test for Editor Play."); return; }
             State(FORGE_PLATFORM_AVAILABILITY.STARTING, "Attempting the explicitly configured development test once.");
             try
             {
                 _host = _createHost();
                 _guard = _acquireGuard();
                 _backend = _createBackend() ?? throw new InvalidOperationException("Steam backend factory supplied no adapter. Restore the tested conditional backend; local development remains available.");
+                if (customer && configuration.restartViaSteam)
+                {
+                    if (!(_backend is ISteamLaunchBackend launch)) throw new InvalidOperationException("The selected backend does not implement the explicit customer restart policy.");
+                    if (launch.RestartIfNecessary(configuration.customerAppId)) { Cleanup(); State(FORGE_PLATFORM_AVAILABILITY.STOPPED, "Steam requested customer relaunch. This process is quitting without native initialization."); _quit(); return; }
+                }
                 _acceptObservations = true;
                 _backend.ObservationChanged += Observe; _backend.OverlayChanged += Overlay;
-                var observation = _backend.Start(configuration.developmentAppId);
+                var observation = _backend.Start(customer ? configuration.customerAppId : configuration.developmentAppId);
                 _pumping = true; Observe(observation);
                 if (_host) _host.AddComponent<SteamCallbackHost>().Bind(this);
             }
@@ -60,7 +73,7 @@ namespace Geurts.GameForge.Steam
         internal void Tick()
         {
             if (!_pumping || _stopped) return;
-            try { _backend.Pump(); }
+            try { _backend.Pump(); _services?.Tick(); }
             catch (Exception error) { Cleanup(); State(FORGE_PLATFORM_AVAILABILITY.FAILED, "Steam callback pump failed: " + error.Message + ". A fresh process is required for another test." + (CleanupFailure == null ? "" : " Cleanup: " + CleanupFailure)); if (ForgeLog.CaptureAvailable) ForgeLog.Exception(error, null, "Steam"); }
         }
         private void Observe(SteamObservation value)
@@ -99,6 +112,7 @@ namespace Geurts.GameForge.Steam
             if (_overlay != FORGE_PLATFORM_FACT.UNKNOWN) _context.Publish(new ForgePlatformOverlayChanged("steam", FORGE_PLATFORM_FACT.UNKNOWN));
             _overlay = FORGE_PLATFORM_FACT.UNKNOWN;
             var failures = new List<Exception>();
+            try { _services?.Dispose(); } catch (Exception error) { failures.Add(error); }
             if (_backend != null)
             {
                 var backend = _backend; _backend = null;
