@@ -33,3 +33,17 @@ Choose one model per file scope: Steam Auto-Cloud for deliberately mapped local 
 Save and Load owns its local envelope, slots, backup, migration and reversible gameplay restoration. Its current API does not export/import complete slot envelopes to cloud. This release supplies a general byte API and authored text transfer, not automatic slot synchronization. A Saved Value text participant can supply game-owned text through authored events, but games must validate their own payload before restoration. Never copy God module settings into cloud, scan persistentDataPath broadly, discard local saves after cloud failure or silently transfer progress between Steam accounts.
 
 Preserve local/remote copies on conflict. Re-read before deliberate replacement. A game-specific merge or selection policy must be authored or implemented explicitly. Test offline changes, opt-out, quota/file-count exhaustion, rejected writes, account switching, another device and unknown results with the real game before claiming cloud saves are release-ready.
+
+<!-- GEURTS-RELEASE-CONTEXT:BEGIN -->
+```json
+{
+  "packageId": "com.geurts.gameforge.steam",
+  "packageVersion": "0.2.0",
+  "dependencies": {
+    "com.geurts.gameforge.god": "0.39.0",
+    "com.unity.inputsystem": "1.20.0",
+    "com.unity.modules.jsonserialize": "1.0.0"
+  }
+}
+```
+<!-- GEURTS-RELEASE-CONTEXT:END -->

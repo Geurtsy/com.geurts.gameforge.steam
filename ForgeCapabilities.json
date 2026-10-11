@@ -87,6 +87,57 @@
       ],
       "id": "overlay_input",
       "maturity": "pre_release"
+    },
+    {
+      "id": "customer_launch",
+      "description": "Explicit real-AppID customer-player launch and optional pre-init Steam restart; Editor customer Play is rejected.",
+      "implemented": true,
+      "maturity": "experimental_unverified_native",
+      "provider": "runtime",
+      "operations": [],
+      "validation": [
+        "injected_restart_ordering_and_editor_refusal",
+        "real_appid_steam_launch_unverified"
+      ]
+    },
+    {
+      "id": "achievements_stats",
+      "description": "Explicit typed cache access and owned AppID-filtered server-storage acknowledgement; no automatic resets or retries.",
+      "implemented": true,
+      "maturity": "experimental_unverified_native",
+      "provider": "runtime",
+      "operations": [],
+      "validation": [
+        "injected_cache_callback_timeout_account_ownership",
+        "published_dashboard_and_real_server_acceptance_unverified"
+      ]
+    },
+    {
+      "id": "remote_storage",
+      "description": "Explicit bounded game-data transfers with opt-in, quota, account-qualified content reviews and truthful local cache outcomes; no automatic slot synchronization.",
+      "implemented": true,
+      "maturity": "experimental_unverified_native",
+      "provider": "runtime",
+      "operations": [],
+      "validation": [
+        "injected_scope_quota_copy_conflict_account_timeout_and_stop",
+        "real_cloud_sync_other_device_and_game_restore_unverified"
+      ]
+    },
+    {
+      "id": "distribution_drafts",
+      "description": "Reviewed create-only preview SteamPipe templates and complete customer artifact receipt gates. Missing partner IDs stay unresolved.",
+      "implemented": true,
+      "maturity": "pre_release",
+      "provider": "editor",
+      "operations": [
+        "create_steam_distribution_draft"
+      ],
+      "validation": [
+        "local_template_and_artifact_policy_tests",
+        "native_desktop_check",
+        "actual_steam_depot_installation_and_release_unverified"
+      ]
     }
   ],
   "operations": [
@@ -110,15 +161,23 @@
       "source": "Editor/SteamPreparation.cs",
       "symbol": "SteamAutomationProvider",
       "confirmationRequired": false
+    },
+    {
+      "id": "create_steam_distribution_draft",
+      "description": "Create an explicitly reviewed preview-only SteamPipe draft; no authentication, upload or SetLive.",
+      "source": "Editor/SteamPreparation.cs",
+      "symbol": "SteamAutomationProvider",
+      "confirmationRequired": false
     }
   ],
   "validation": {
     "unityVersion": "6000.6.3f1",
     "scope": "Local Windows x64 Mono preparation and injected lifecycle checks. See matching release evidence.",
     "unverified": [
-      "Real Steam client, App ID/account, identity, callbacks, shutdown and overlay rendering.",
-      "Customer distribution and IL2CPP.",
-      "Interactive Editor appearance and physical input acceptance until separately recorded."
+      "Real Steam-launched init/identity/entitlement/callback/shutdown and rendered overlay input require a partner app/account.",
+      "Achievement/stat server storage, actual Remote Storage quota/conflicts/offline/account switches/another device and game restoration remain unverified.",
+      "Customer build and SteamPipe depot installation/private branch/clean-machine release require assigned game AppID/depot and Steamworks access.",
+      "Automatic Save and Load slot synchronization, matchmaking, IL2CPP and non-Windows platforms are outside this release."
     ]
   }
 }

@@ -1,4 +1,4 @@
-# Getting started with Steam 0.1.2
+$10.2.0
 Use Windows x64, Unity 6000.6.3f1 and the Mono scripting backend. Install God 0.39.0 or newer, its licensed Odin Inspector and Quantum Console prerequisites, and validated local Commandments 0.51.0 or newer. This package requires no other Forge peer. Adopt published immutable package sources manually; do not use a moving branch for consumer installation.
 
 1. In Package Manager, add the official project dependency `https://github.com/rlabrecque/Steamworks.NET.git?path=/com.rlabrecque.steamworks.net#c21a8f0e31c56ae8707130967faf491f7dd7c0d8`. This is a project-level Git dependency, never a nested Git dependency in this brick's package.json.

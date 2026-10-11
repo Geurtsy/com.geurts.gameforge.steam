@@ -11,3 +11,17 @@ No Steamworks partner account or game AppID is required to author local gameplay
 5. Perform native development tests in fresh processes, then customer-mode Windows x64 Mono builds and private Steam installations. Keep local preparation, native integration verification and game release validation as separate recorded states.
 
 The remaining external acceptance includes actual Steam-launched initialization with your AppID, identity/entitlement, callbacks and shutdown, rendered overlay/input, achievement storage, cloud/account/conflict and another-device behavior, depot installation and clean-machine release checks. Until those occur, the capabilities remain explicitly unverified for real Steam use.
+
+<!-- GEURTS-RELEASE-CONTEXT:BEGIN -->
+```json
+{
+  "packageId": "com.geurts.gameforge.steam",
+  "packageVersion": "0.2.0",
+  "dependencies": {
+    "com.geurts.gameforge.god": "0.39.0",
+    "com.unity.inputsystem": "1.20.0",
+    "com.unity.modules.jsonserialize": "1.0.0"
+  }
+}
+```
+<!-- GEURTS-RELEASE-CONTEXT:END -->

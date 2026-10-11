@@ -16,7 +16,10 @@
     "Documentation~/Compatibility.md",
     "Documentation~/Lifecycle.md",
     "Documentation~/AIUsability.md",
-    "Documentation~/GameIntegration.md"
+    "Documentation~/GameIntegration.md",
+    "Documentation~/OptionalServices.md",
+    "Documentation~/Distribution.md",
+    "Documentation~/SteamworksOnboarding.md"
   ],
   "packageVersion": "0.2.0",
   "schemaVersion": "1.0.0",

@@ -1,3 +1,7 @@
+Release 0.2.0 supports account-free local preparation and explicit optional services. ForgeCapabilities.json and AIUsabilityValidation.json record exact implemented and unverified scopes.
+
+For create_steam_distribution_draft, pass SteamDistributionReview from SteamDistribution.Review(profile). The same gate serves the window, typed API and automation. Unresolved IDs remain placeholders; save creates preview-only files with UNKNOWN distribution verification. No login, upload, native activation or branch promotion occurs.
+
 # Supported Steam preparation automation
 
 Discover the installed owner `com.geurts.gameforge.steam` through God's operation API 1.0.0. Discovery is descriptive and causes no setup, package request, configuration save or native attempt. `inspect_sources` checks the project-owned settings scope; explicit object selections are reported unavailable. `inspect_steam_preparation` checks the pinned local wrapper profile without starting Steam.

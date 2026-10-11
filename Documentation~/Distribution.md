@@ -27,3 +27,17 @@ When AppID, depot ID and player path are all supplied, a distribution draft requ
 `SteamDistribution.Review(profile)` freezes a local review without writing. `SteamDistribution.Save(review)` rechecks that exact content and creates the draft. Supported automation exposes `create_steam_distribution_draft` with a typed SteamDistributionReview payload, sharing the same owner/foundation/busy/path gates as the window. A saved draft reports actual paths and UNKNOWN distribution verification.
 
 After onboarding, configure your Windows depot, packages/entitlements, launch options, private branch, published achievements/stats and cloud settings in Steamworks. Review and manually execute Valve's uploader using an authorized builder account; keep credentials out of assets, scripts, command history, receipts and releases. Test installation from Steam on the private branch, then actual game launch, expected AppID/account, callback/shutdown, overlay input, optional services and a clean machine before deliberate release promotion.
+
+<!-- GEURTS-RELEASE-CONTEXT:BEGIN -->
+```json
+{
+  "packageId": "com.geurts.gameforge.steam",
+  "packageVersion": "0.2.0",
+  "dependencies": {
+    "com.geurts.gameforge.god": "0.39.0",
+    "com.unity.inputsystem": "1.20.0",
+    "com.unity.modules.jsonserialize": "1.0.0"
+  }
+}
+```
+<!-- GEURTS-RELEASE-CONTEXT:END -->
