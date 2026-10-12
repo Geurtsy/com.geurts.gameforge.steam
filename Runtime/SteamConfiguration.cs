@@ -18,7 +18,7 @@ namespace Geurts.GameForge.Steam
         public STEAM_EXECUTION_MODE mode = STEAM_EXECUTION_MODE.LOCAL_DEVELOPMENT;
         [ForgeSection("Launch configuration"), BoxGroup("Launch configuration/Values", false), Tooltip("Optional development App ID. Zero is valid for local use. 480 identifies the vendor sample only, never your game."), ValidateInput(nameof(ValidAppId), "Select a nonzero development App ID for an explicit native test.")]
         public uint developmentAppId;
-        [ForgeSection("Launch configuration"), BoxGroup("Launch configuration/Values", false), Tooltip("The initial tested Windows x64 scripting backend. Other backends require separate validation.")]
+        [ForgeSection("Launch configuration"), BoxGroup("Launch configuration/Values", false), Tooltip("Windows x64 scripting backend: Mono or IL2CPP. Select the same backend in the active Windows Build Profile. Native Steam acceptance remains separate.")]
         public string windowsBackend = "Mono";
         [ForgeSection("Launch configuration"), BoxGroup("Launch configuration/Values", false), Tooltip("Your real game AppID. Zero remains unconfigured; sample AppID 480 is rejected for customers.")]
         public uint customerAppId;
@@ -48,7 +48,7 @@ namespace Geurts.GameForge.Steam
             if (mode == STEAM_EXECUTION_MODE.CUSTOMER_STEAM_LAUNCH && (customerAppId == 0 || customerAppId == 480)) return "Customer launch requires your real game AppID; zero and sample AppID 480 are not a customer identity.";
             if (restartViaSteam && mode != STEAM_EXECUTION_MODE.CUSTOMER_STEAM_LAUNCH) return "Restart via Steam is available only in an explicitly selected customer player launch.";
             if (!SteamServices.ValidFileId(cloudNamespace) || maxCloudBytes < 1 || maxCloudBytes > 16777216 || operationTimeoutSeconds < 5 || operationTimeoutSeconds > 120) return "Use a lower_snake_case cloud namespace up to 48 characters, a byte limit of 1–16777216, and a callback timeout of 5–120 seconds.";
-            if (windowsBackend != "Mono") return "This release validates Windows x64 Mono only. Select Mono, or separately validate another backend before advertising it.";
+            if (!SteamCompatibility.SupportsWindowsBackend(windowsBackend)) return "Select Mono or IL2CPP for Windows x64 preparation. Other backends remain unsupported.";
             if (!ValidAppId(developmentAppId)) return "An explicit Steam development test requires a nonzero development App ID and matching external launch context.";
             return "";
         }
@@ -56,6 +56,10 @@ namespace Geurts.GameForge.Steam
     /// <summary>Exact external compatibility profile. Wrapper acquisition belongs to the project package manager.</summary>
     public static class SteamCompatibility
     {
+        /// <summary>Checks the exact backend labels supported by Windows x64 preparation without claiming native Steam acceptance.</summary>
+        /// <param name="backend">The saved or generated backend label: Mono or IL2CPP.</param>
+        /// <returns>Whether the label identifies a supported preparation backend.</returns>
+        public static bool SupportsWindowsBackend(string backend) => backend == "Mono" || backend == "IL2CPP";
         public const string PackageId = "com.rlabrecque.steamworks.net", Version = "2025.164.1", SdkVersion = "1.64";
         public const string Commit = "c21a8f0e31c56ae8707130967faf491f7dd7c0d8";
         public const string Source = "https://github.com/rlabrecque/Steamworks.NET.git?path=/com.rlabrecque.steamworks.net#" + Commit;

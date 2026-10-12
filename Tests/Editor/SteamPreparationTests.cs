@@ -17,6 +17,33 @@ namespace Geurts.GameForge.Steam.Editor.Tests
     internal sealed class SteamPreparationTests
     {
         private byte[] _saved;
+        /// <summary>Accepts explicit local IL2CPP configuration without activating or claiming a native Steam session.</summary>
+        [Test] public void Il2CppLocalConfigurationUsesTheSharedReviewAndSavePath()
+        {
+            var review = SteamPreparation.Review(new SteamConfiguration { windowsBackend = "IL2CPP" });
+            Assert.That(review.CanCommit, Is.True, review.Finding);
+            var result = SteamPreparation.Save(review);
+            Assert.That(result.Status, Is.EqualTo(FORGE_OPERATION_STATUS.SUCCEEDED), result.Detail);
+            Assert.That(SteamPreparation.Load().windowsBackend, Is.EqualTo("IL2CPP"));
+            Assert.That(SteamPreparation.Load().mode, Is.EqualTo(STEAM_EXECUTION_MODE.LOCAL_DEVELOPMENT));
+            Assert.That(UnityEngine.Object.FindObjectsByType<SteamCallbackHost>(), Is.Empty);
+        }
+        /// <summary>Checks both real profile selections and rejects mismatched saved settings without changing either selection.</summary>
+        [TestCase(ScriptingImplementation.Mono2x, "Mono"), TestCase(ScriptingImplementation.IL2CPP, "IL2CPP")]
+        public void BuildPreparationRequiresTheActualBackendToMatchSavedConfiguration(ScriptingImplementation backend, string label)
+        {
+            var original = UnityEditor.PlayerSettings.GetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Standalone);
+            try
+            {
+                UnityEditor.PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Standalone, backend);
+                SteamPreparation.Store.Save(SteamBrick.PackageId, new SteamConfiguration { windowsBackend = label });
+                Assert.That(SteamBuildValidation.CheckConfiguration().Any(finding => finding.Contains("backend") || finding.Contains("Build Profile uses")), Is.False);
+                SteamPreparation.Store.Save(SteamBrick.PackageId, new SteamConfiguration { windowsBackend = label == "Mono" ? "IL2CPP" : "Mono" });
+                Assert.That(SteamBuildValidation.CheckConfiguration().Any(finding => finding.Contains("Build Profile uses " + label)), Is.True);
+                Assert.That(UnityEditor.PlayerSettings.GetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Standalone), Is.EqualTo(backend));
+            }
+            finally { UnityEditor.PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Standalone, original); }
+        }
         /// <summary>Waits for the real Editor's idle transition before testing explicit authoring admission.</summary>
         [UnitySetUp] public IEnumerator AwaitIdle()
         {

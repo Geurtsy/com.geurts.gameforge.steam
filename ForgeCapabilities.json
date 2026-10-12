@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.2.0",
+  "packageVersion": "0.3.0",
   "maturity": "pre_release",
   "prerequisites": [
     {
@@ -172,13 +172,13 @@
   ],
   "validation": {
     "unityVersion": "6000.6.3f1",
-    "scope": "57 final Editor passes (56 Steam plus one literal recipe), three PlayMode passes with one optional Diagnostics skip, 11 Windows local player checks, and separately scoped desktop authoring/rendering. Real Steam/account/distribution acceptance is unverified.",
+    "scope": "Candidate Windows x64 Mono and IL2CPP preparation; acceptance results will be recorded before publication. Real Steam/account/distribution acceptance remains unverified.",
     "unverified": [
       "Real game AppID/account entitlement, Steam launch/init/identity/callback/shutdown and rendered overlay input.",
       "Published achievement/stat definitions and actual server acknowledgement.",
       "Actual Remote Storage quotas, offline/cloud conflicts, account switching, another device and game-owned restoration.",
       "Real customer player artifact, SteamPipe upload, depot installation, private branch and clean-machine acceptance.",
-      "Automatic Save and Load slot synchronization, matchmaking, IL2CPP and non-Windows platforms.",
+      "Automatic Save and Load slot synchronization, matchmaking and non-Windows platforms.",
       "Physical input hardware and docking; normal desktop inputs were injected, and 150% evidence covers rendering only."
     ]
   }

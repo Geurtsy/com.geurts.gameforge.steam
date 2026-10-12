@@ -1,4 +1,10 @@
 # Changelog
+
+## 0.3.0 — 2026-10-13
+- Windows x64 preparation accepts Mono and IL2CPP through the shared configuration, build and artifact gates, with an explicit match between saved Steam configuration and the selected Build Profile.
+- Customer receipts record the actual selected backend and current package version; unsupported labels and prior-version receipts remain rejected.
+- Retains local mode by default and separate native/account/service/depot acceptance.
+
 ## 0.2.0 — 2026-10-12
 
 - Add guarded customer-player launch and optional pre-init Steam restart, rejecting customer-mode Editor Play and sample AppID 480.

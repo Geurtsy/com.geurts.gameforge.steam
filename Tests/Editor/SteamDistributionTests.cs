@@ -66,16 +66,21 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             finally { if (AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(path)) AssetDatabase.DeleteAsset(path); }
         }
         /// <summary>Verifies the named preparation policy with isolated local resources.</summary>
-        [Test] public void PlayerReceiptBindsAppProfileAndCompleteActualInventory()
+        [TestCase("Mono"), TestCase("IL2CPP")] public void PlayerReceiptBindsAppProfileAndCompleteActualInventory(string backend)
         {
             string root = Path.Combine(Path.GetTempPath(), "ggf_steam_receipt_" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(root);
             try
             {
                 File.WriteAllBytes(Path.Combine(root, "Player.exe"), new byte[] { 1, 2, 3 }); string inventory = SteamDistribution.Inventory(root);
-                var receipt = new SteamDistribution.Receipt { packageVersion = "0.2.0", appId = 123456, mode = STEAM_EXECUTION_MODE.CUSTOMER_STEAM_LAUNCH.ToString(), backend = "Mono", sdkCommit = SteamCompatibility.Commit, inventorySha256 = SteamDistribution.Hash(inventory) };
+                var receipt = new SteamDistribution.Receipt { packageVersion = SteamBrick.PackageVersion, appId = 123456, mode = STEAM_EXECUTION_MODE.CUSTOMER_STEAM_LAUNCH.ToString(), backend = backend, sdkCommit = SteamCompatibility.Commit, inventorySha256 = SteamDistribution.Hash(inventory) };
                 File.WriteAllText(Path.Combine(root, SteamDistribution.ReceiptName), JsonUtility.ToJson(receipt));
                 Assert.DoesNotThrow(() => SteamDistribution.VerifyCustomerReceipt(root, 123456, inventory));
                 Assert.Throws<IOException>(() => SteamDistribution.VerifyCustomerReceipt(root, 123457, inventory));
+                receipt.backend = "unsupported"; File.WriteAllText(Path.Combine(root, SteamDistribution.ReceiptName), JsonUtility.ToJson(receipt));
+                Assert.Throws<IOException>(() => SteamDistribution.VerifyCustomerReceipt(root, 123456, inventory));
+                receipt.backend = backend; receipt.packageVersion = "0.2.0"; File.WriteAllText(Path.Combine(root, SteamDistribution.ReceiptName), JsonUtility.ToJson(receipt));
+                Assert.Throws<IOException>(() => SteamDistribution.VerifyCustomerReceipt(root, 123456, inventory));
+                receipt.packageVersion = SteamBrick.PackageVersion; File.WriteAllText(Path.Combine(root, SteamDistribution.ReceiptName), JsonUtility.ToJson(receipt));
                 File.WriteAllBytes(Path.Combine(root, "Player.exe"), new byte[] { 4 }); Assert.Throws<IOException>(() => SteamDistribution.VerifyCustomerReceipt(root, 123456, SteamDistribution.Inventory(root)));
             }
             finally { SteamDistribution.RegularPath(root); Directory.Delete(root, true); }

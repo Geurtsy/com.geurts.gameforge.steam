@@ -15,9 +15,11 @@ namespace Geurts.GameForge.Steam
         public void ValidateSettingsJson(string json) => BrickSettingsStore.ValidateJson<SteamConfiguration>(json);
 
         public const string PackageId = "com.geurts.gameforge.steam";
+        /// <summary>The immutable package version used by discovery and generated build receipts.</summary>
+        public const string PackageVersion = "0.3.0";
         public string Id => PackageId;
         public string DisplayName => "Geurts Game Forge Steam";
-        public string Version => "0.2.0";
+        public string Version => PackageVersion;
         public string[] Dependencies => new[] { BrickHost.GodId };
         private SteamSession _session;
         /// <summary>Registers optional services and passive status, or starts one explicitly configured native development/customer-player session.</summary>

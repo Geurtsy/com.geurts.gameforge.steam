@@ -1,4 +1,4 @@
-Release 0.2.0 supports account-free local preparation and explicit optional services. ForgeCapabilities.json and AIUsabilityValidation.json record exact implemented and unverified scopes.
+Release 0.3.0 supports account-free local preparation and explicit optional services. ForgeCapabilities.json and AIUsabilityValidation.json record exact implemented and unverified scopes.
 
 For create_steam_distribution_draft, pass SteamDistributionReview from SteamDistribution.Review(profile). The same gate serves the window, typed API and automation. Unresolved IDs remain placeholders; save creates preview-only files with UNKNOWN distribution verification. No login, upload, native activation or branch promotion occurs.
 
@@ -35,7 +35,7 @@ Native activation, account tests, overlay acceptance and customer distribution h
     "com.unity.inputsystem": "1.20.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   },
-  "packageVersion": "0.2.0"
+  "packageVersion": "0.3.0"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

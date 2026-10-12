@@ -1,6 +1,6 @@
 # SteamPipe preparation and customer artifact gate
 
-**Version:** 0.2.0
+**Version:** 0.3.0
 
 This release prepares preview-only drafts. It does not log in, run steamcmd, upload content, create Steamworks objects or set a branch live. Real Steam distribution remains unverified until a partner account, game AppID, depot and actual test installation exist.
 
@@ -14,7 +14,7 @@ The app draft sets Preview=1, omits SetLive and contains no credentials or uploa
 
 ## Customer builds after IDs exist
 
-Select CUSTOMER_STEAM_LAUNCH explicitly, enter the real game AppID (zero and sample 480 are refused), and keep the Windows x64 Mono profile. Restart via Steam is optional; when enabled, it runs before initialization only in the standalone customer player. A true restart result disposes inactive ownership and quits this process without initialization. Editor Play rejects customer mode without acquiring native resources. Native development tests remain a separate explicit mode.
+Select CUSTOMER_STEAM_LAUNCH explicitly, enter the real game AppID (zero and sample 480 are refused), and select a Windows x64 Mono or IL2CPP profile with the same windowsBackend value in Steam configuration. Restart via Steam is optional; when enabled, it runs before initialization only in the standalone customer player. A true restart result disposes inactive ownership and quits this process without initialization. Editor Play rejects customer mode without acquiring native resources. Native development tests remain a separate explicit mode.
 
 Use God's retained bootstrap scenes and save their authored state. Customer builds reject Development Build and verify the generated player defaults against the enabled customer configuration. The build validates the exact pinned wrapper and actual x64 plugin layout/binary. Build into a fresh output directory; a previous build receipt is never overwritten.
 
@@ -32,7 +32,7 @@ After onboarding, configure your Windows depot, packages/entitlements, launch op
 ```json
 {
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.2.0",
+  "packageVersion": "0.3.0",
   "dependencies": {
     "com.geurts.gameforge.god": "0.39.0",
     "com.unity.inputsystem": "1.20.0",

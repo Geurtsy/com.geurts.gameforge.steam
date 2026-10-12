@@ -18,6 +18,7 @@ namespace Geurts.GameForge.Steam.Editor
     public sealed class SteamBuildValidation : IPreprocessBuildWithReport, IPostprocessBuildWithReport
     {
         private static string _customerConfiguration;
+        private static string _customerBackend;
         public int callbackOrder => 2000;
         /// <summary>Reports configuration, backend and retained-scene preparation for the active profile.</summary>
         /// <returns>Actionable findings; an empty list does not establish native acceptance.</returns>
@@ -28,7 +29,9 @@ namespace Geurts.GameForge.Steam.Editor
             {
                 var configuration = SteamPreparation.Load(); string invalid = configuration.Validate(); if (invalid.Length > 0) findings.Add(invalid);
                 if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.StandaloneWindows64) findings.Add("Select a Windows x64 Build Profile explicitly. This tool never switches targets.");
-                if (PlayerSettings.GetScriptingBackend(NamedBuildTarget.Standalone) != ScriptingImplementation.Mono2x) findings.Add("Select Mono for the tested Windows x64 preparation profile. IL2CPP is unverified.");
+                string backend = WindowsBackendName(PlayerSettings.GetScriptingBackend(NamedBuildTarget.Standalone));
+                if (!SteamCompatibility.SupportsWindowsBackend(backend)) findings.Add("Select Mono or IL2CPP in the Windows x64 Build Profile.");
+                else if (configuration.windowsBackend != backend) findings.Add("Steam configuration selects " + configuration.windowsBackend + " but the Windows x64 Build Profile uses " + backend + ". Review and save matching Steam configuration before building.");
                 BuildProfile profile = BuildProfile.GetActiveBuildProfile();
                 var scenes = (profile != null && profile.overrideGlobalScenes ? profile.scenes : EditorBuildSettings.globalScenes).Where(scene => scene.enabled).ToArray();
                 if (scenes.Length < 2 || Path.GetFileNameWithoutExtension(scenes[0].path) != "SCN_BigBang" || Path.GetFileNameWithoutExtension(scenes[1].path) != "SCN_DevPlayground")
@@ -55,11 +58,13 @@ namespace Geurts.GameForge.Steam.Editor
             catch (Exception error) { findings.Add("Saved bootstrap could not be inspected: " + error.Message); }
             finally { if (preview.IsValid()) EditorSceneManager.ClosePreviewScene(preview); }
         }
+        private static string WindowsBackendName(ScriptingImplementation backend) => backend == ScriptingImplementation.Mono2x ? "Mono" : backend.ToString();
         /// <summary>Rejects an unsupported actual build without editing its settings.</summary>
         /// <param name="report">Unity's actual build request.</param>
         public void OnPreprocessBuild(BuildReport report)
         {
             _customerConfiguration = null;
+            _customerBackend = null;
             if (!SteamPreparation.Store.Read(SteamBrick.PackageId).enabled) return;
             var findings = CheckConfiguration();
             if (report.summary.platform != BuildTarget.StandaloneWindows64) findings.Add("Steam preparation supports Windows x64 only.");
@@ -74,6 +79,7 @@ namespace Geurts.GameForge.Steam.Editor
                 var module = bundle?.bricks?.SingleOrDefault(record => record.id == SteamBrick.PackageId);
                 if (module == null || !module.enabled || UnityEngine.JsonUtility.ToJson(UnityEngine.JsonUtility.FromJson<SteamConfiguration>(module.json)) != UnityEngine.JsonUtility.ToJson(configuration)) findings.Add("Generated player defaults do not match the explicitly enabled customer configuration. Reconcile and build again.");
                 _customerConfiguration = UnityEngine.JsonUtility.ToJson(configuration);
+                _customerBackend = WindowsBackendName(PlayerSettings.GetScriptingBackend(NamedBuildTarget.Standalone));
             }
             if (findings.Count > 0) throw new BuildFailedException(string.Join("\n", findings));
         }
@@ -94,10 +100,11 @@ namespace Geurts.GameForge.Steam.Editor
                 var configuration = UnityEngine.JsonUtility.FromJson<SteamConfiguration>(_customerConfiguration);
                 if (copies.Length != 1 || !string.Equals(Path.GetFullPath(copies[0]), Path.GetFullPath(Path.Combine(data, "Plugins/x86_64/steam_api64.dll")), StringComparison.OrdinalIgnoreCase)) throw new BuildFailedException("Customer output requires the exact x64 Steam plugin in the tested Unity output location.");
                 string inventory = SteamDistribution.Inventory(root);
-                var receipt = new SteamDistribution.Receipt { packageVersion = "0.2.0", appId = configuration.customerAppId, mode = configuration.mode.ToString(), backend = "Mono", sdkCommit = SteamCompatibility.Commit, inventorySha256 = SteamDistribution.Hash(inventory), nativeAcceptanceVerified = false };
+                var receipt = new SteamDistribution.Receipt { packageVersion = SteamBrick.PackageVersion, appId = configuration.customerAppId, mode = configuration.mode.ToString(), backend = _customerBackend, sdkCommit = SteamCompatibility.Commit, inventorySha256 = SteamDistribution.Hash(inventory), nativeAcceptanceVerified = false };
                 using (var stream = new FileStream(Path.Combine(root, SteamDistribution.ReceiptName), FileMode.CreateNew, FileAccess.Write, FileShare.None))
                 using (var writer = new StreamWriter(stream, new System.Text.UTF8Encoding(false))) writer.Write(UnityEngine.JsonUtility.ToJson(receipt, true));
                 _customerConfiguration = null;
+                _customerBackend = null;
             }
         }
     }

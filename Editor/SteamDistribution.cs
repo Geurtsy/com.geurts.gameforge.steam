@@ -141,7 +141,7 @@ namespace Geurts.GameForge.Steam.Editor
             if (!File.Exists(path)) throw new IOException("A real-ID draft requires a clean customer-mode build receipt from this owner; build explicitly before drafting.");
             if (new FileInfo(path).Length > 8192) throw new IOException("Customer build receipt is oversized.");
             var receipt = JsonUtility.FromJson<Receipt>(File.ReadAllText(path));
-            if (receipt == null || receipt.schemaVersion != 1 || receipt.packageVersion != "0.2.0" || receipt.appId != appId || receipt.appId == 0 || receipt.appId == 480 || receipt.mode != STEAM_EXECUTION_MODE.CUSTOMER_STEAM_LAUNCH.ToString() || receipt.backend != "Mono" || receipt.sdkCommit != SteamCompatibility.Commit || receipt.inventorySha256 != Hash(inventory) || receipt.nativeAcceptanceVerified) throw new IOException("Customer receipt does not match this AppID, supported build profile and exact current artifacts. Rebuild into a fresh directory.");
+            if (receipt == null || receipt.schemaVersion != 1 || receipt.packageVersion != SteamBrick.PackageVersion || receipt.appId != appId || receipt.appId == 0 || receipt.appId == 480 || receipt.mode != STEAM_EXECUTION_MODE.CUSTOMER_STEAM_LAUNCH.ToString() || !SteamCompatibility.SupportsWindowsBackend(receipt.backend) || receipt.sdkCommit != SteamCompatibility.Commit || receipt.inventorySha256 != Hash(inventory) || receipt.nativeAcceptanceVerified) throw new IOException("Customer receipt does not match this AppID, supported build profile and exact current artifacts. Rebuild into a fresh directory.");
         }
     }
 }

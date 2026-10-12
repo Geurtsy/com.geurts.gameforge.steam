@@ -3,7 +3,7 @@
 | Boundary | Selected profile |
 |---|---|
 | Unity | 6000.6.3f1, C# 9 / .NET Standard 2.1 |
-| Runtime | Windows x64, Mono; other backends and platforms unverified |
+| Runtime | Windows x64, Mono or IL2CPP; High managed stripping local acceptance; other platforms and real native Steam acceptance unverified |
 | Wrapper | Steamworks.NET 2025.164.1, SDK 1.64 |
 | Source | c21a8f0e31c56ae8707130967faf491f7dd7c0d8, official rlabrecque/Steamworks.NET UPM subdirectory |
 | Native asset | Plugins/steam_api64.dll, PE AMD64, 317080 bytes |
@@ -17,7 +17,7 @@ The selected wrapper's Editor importer manages STEAMWORKS_NET unless explicitly 
 
 The preparation release must record actual EditMode, PlayMode, standalone local launch and output checks in its release validation evidence. Injected adapter tests establish ordering and cleanup only. They cannot establish successful native initialization, real identity, account entitlement or overlay injection.
 
-**Incomplete native milestone:** no real Steam client/App ID/account test or actual overlay activation/deactivation is certified by this release. Native mode is experimental and requires suitable access and explicit isolated interaction. Overlay rendering must be checked in a Steam-launched standalone; Editor observations do not establish it. Customer launch/restart policy, typed achievements/stats, explicit Remote Storage and preview-only SteamPipe drafts are implemented with injected/local evidence; real-account and depot acceptance remain unverified. Matchmaking and Steam Deck are deferred. IL2CPP is not advertised.
+**Incomplete native milestone:** no real Steam client/App ID/account test or actual overlay activation/deactivation is certified by this release. Native mode is experimental and requires suitable access and explicit isolated interaction. Overlay rendering must be checked in a Steam-launched standalone; Editor observations do not establish it. Customer launch/restart policy, typed achievements/stats, explicit Remote Storage and preview-only SteamPipe drafts are implemented with injected/local evidence; real-account and depot acceptance remain unverified. Matchmaking and Steam Deck are deferred. Both Mono and IL2CPP support local preparation. Real native Steam acceptance on each backend remains pending.
 
 Primary references: [selected wrapper release](https://github.com/rlabrecque/Steamworks.NET/releases/tag/2025.164.1), [wrapper installation](https://steamworks.github.io/installation/), [Valve API lifecycle](https://partner.steamgames.com/doc/sdk/api), and [Valve overlay requirements](https://partner.steamgames.com/doc/features/overlay). Wrapper code is MIT licensed in its source repository; Valve SDK/native redistribution has its own terms. No vendor SDK or binary is redistributed by this Forge package.
 
@@ -30,7 +30,7 @@ Primary references: [selected wrapper release](https://github.com/rlabrecque/Ste
     "com.unity.inputsystem": "1.20.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   },
-  "packageVersion": "0.2.0"
+  "packageVersion": "0.3.0"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->
