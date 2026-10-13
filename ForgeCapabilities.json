@@ -172,7 +172,7 @@
   ],
   "validation": {
     "unityVersion": "6000.6.3f1",
-    "scope": "Candidate Windows x64 Mono and IL2CPP preparation; acceptance results will be recorded before publication. Real Steam/account/distribution acceptance remains unverified.",
+    "scope": "Source-bound owning Editor/recipe checks and shared Windows x64 High-stripped Mono/IL2CPP lifecycle/persistence acceptance on Unity 6000.6.3f1 and 6000.6.5f1. Full account/device/native acceptance retains explicit limits.",
     "unverified": [
       "Real game AppID/account entitlement, Steam launch/init/identity/callback/shutdown and rendered overlay input.",
       "Published achievement/stat definitions and actual server acknowledgement.",
