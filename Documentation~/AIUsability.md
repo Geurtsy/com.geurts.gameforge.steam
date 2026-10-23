@@ -50,6 +50,7 @@ After the current Commandments entry and manifest, select the row matching the t
 | Review and save configuration | [Read this section](GameIntegration.md) |
 | Opt into platform services | [Read this section](OptionalServices.md) |
 | Prepare a customer build | [Read this section](Distribution.md) |
+| Validate this owner (maintainers) | [Release gate](../Tools~/Validate-Release.ps1) and [recorded evidence](AIUsabilityValidation.json) |
 
 ## Supported module settings
 
