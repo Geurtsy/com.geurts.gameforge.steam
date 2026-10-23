@@ -1,4 +1,4 @@
-# Steam preparation 0.3.0
+# Steam preparation 0.3.1
 
 Supports Mono and IL2CPP Windows x64 profiles, rejects saved/profile backend mismatches and records the actual backend in customer receipts. Native acceptance remains false until actual game/account checks succeed.
 
@@ -13,7 +13,7 @@ No game AppID or partner account is available for this delivery. Real native/ove
 <!-- GEURTS-RELEASE-CONTEXT:BEGIN -->
 ```json
 {
-  "packageVersion": "0.3.0",
+  "packageVersion": "0.3.1",
   "dependencies": {
     "com.geurts.gameforge.god": "0.39.0",
     "com.unity.inputsystem": "1.20.0",

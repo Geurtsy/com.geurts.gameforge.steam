@@ -19,7 +19,7 @@ namespace Geurts.GameForge.Examples.Tests
         /// <summary>Verifies frozen drafts, stale-state refusal and successful local defaults with real readback.</summary>
         [Test] public void LocalConfigurationRequiresUnchangedReviewedEvidence()
         {
-            Assert.That(File.Exists(Path.Combine(SteamPreparation.ProjectRoot, "integration_recipes_fixture.txt")), Is.True);
+            Assert.That(File.ReadAllText(Path.Combine(SteamPreparation.ProjectRoot, "integration_recipes_fixture.txt")).Trim(), Is.EqualTo("Geurts disposable integration recipes v1"));
             string path = SteamPreparation.SettingsPath; byte[] previous = File.Exists(path) ? File.ReadAllBytes(path) : null;
             try
             {

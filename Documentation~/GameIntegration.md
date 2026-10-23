@@ -40,11 +40,33 @@ namespace Geurts.GameForge.Examples
 
 The paired [recipe test](../Tools~/Examples/GameIntegrationRecipeTests.cs) is imported with the same owner test assembly in a disposable Unity 6000.6.3f1 project. Its exact executable case is `Geurts.GameForge.Examples.Tests.SteamIntegrationRecipeTests.LocalConfigurationRequiresUnchangedReviewedEvidence`. Release validation records candidate Git pins, compiled source fingerprint, test results and acceptance limits in [AIUsabilityValidation.json](AIUsabilityValidation.json). Read that evidence when validating a release, not as mandatory onboarding.
 
+## Reproduce the recipe test
+
+Use a new disposable Unity 6000.6.3f1 project at a short root, for example `Z:/CodexData/Work/gft` on CYBORGCORE. Keep the live game closed to these commands. Install God and this package from their exact current catalogue Git pins, import licensed Odin Inspector and Quantum Console separately, and use Unity Test Framework 1.8.0. Include `com.geurts.gameforge.steam` in the disposable manifest's `testables` array so its `Geurts.GameForge.Steam.Editor.Tests` assembly participates. Other packages are not required for this recipe.
+
+Close that disposable Editor, then run the published import helper from this package's `Tools~/Examples/` directory:
+
+```powershell
+& ./Prepare-RecipeFixture.ps1 -ProjectRoot 'Z:/CodexData/Work/gft' -ConfirmDisposableProject
+```
+
+The helper imports the exact example/test sources beneath `Assets/_Project/Scripts/Testing/EditMode/SteamRecipe/`, adds `Recipe.asmref` targeting `Geurts.GameForge.Steam.Editor.Tests`, and creates the exact `integration_recipes_fixture.txt` marker. It creates missing parents only, refuses differing existing files and linked/overlong paths, and installs no packages. Use a fresh fixture if import conflicts; never overwrite game code. Marker text is `Geurts disposable integration recipes v1` followed by a newline.
+
+Then invoke the installed Editor with these arguments (substitute its actual `Unity.exe` path):
+
+```text
+-batchmode -nographics -disable-audio -projectPath Z:/CodexData/Work/gft -runTests -testPlatform EditMode -testFilter Geurts.GameForge.Examples.Tests.SteamIntegrationRecipeTests.LocalConfigurationRequiresUnchangedReviewedEvidence -testResults Z:/CodexData/Work/gft/recipe-results.xml -logFile Z:/CodexData/Work/gft/recipe.log
+```
+
+Do not add `-quit` to the asynchronous test run. Require completed process exit code 0, an actual passed/non-skipped named case in the XML, and no first-party compiler errors or obsolete warnings. These are workflow checks, not rendered UI, physical-device or native-service acceptance. The imported sources remain test-only; never copy them into shipped game assemblies.
+
+The Steam test changes/restores only its isolated module settings file, including restoring original bytes in `finally`. The marker admits that deliberate fixture mutation; it is never permission to run against a live project. It starts no native Steam host.
+
 <!-- GEURTS-RELEASE-CONTEXT:BEGIN -->
 ```json
 {
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.3.0",
+  "packageVersion": "0.3.1",
   "dependencies": {
     "com.geurts.gameforge.god": "0.39.0",
     "com.unity.inputsystem": "1.20.0",

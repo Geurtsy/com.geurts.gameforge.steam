@@ -1,4 +1,4 @@
-Release 0.3.0 supports account-free local preparation and explicit optional services. ForgeCapabilities.json and AIUsabilityValidation.json record exact implemented and unverified scopes.
+Release 0.3.1 supports account-free local preparation and explicit optional services. ForgeCapabilities.json and AIUsabilityValidation.json record exact implemented and unverified scopes.
 
 For create_steam_distribution_draft, pass SteamDistributionReview from SteamDistribution.Review(profile). The same gate serves the window, typed API and automation. Unresolved IDs remain placeholders; save creates preview-only files with UNKNOWN distribution verification. No login, upload, native activation or branch promotion occurs.
 
@@ -35,10 +35,21 @@ Native activation, account tests, overlay acceptance and customer distribution h
     "com.unity.inputsystem": "1.20.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   },
-  "packageVersion": "0.3.0"
+  "packageVersion": "0.3.1"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->
+
+## Read only for the task
+
+After the current Commandments entry and manifest, select the row matching the task. Follow additional links only when that work needs them. Release evidence and history are optional during game integration.
+
+| Task | Minimum package reading |
+|---|---|
+| Configure local development | [Read this section](GettingStarted.md) |
+| Review and save configuration | [Read this section](GameIntegration.md) |
+| Opt into platform services | [Read this section](OptionalServices.md) |
+| Prepare a customer build | [Read this section](Distribution.md) |
 
 ## Supported module settings
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 - 2026-10-23
+
+- Publish reproducible disposable recipe setup and workflow test instructions.
+- Add concise task-based reading routes and preserve current installation, consent and compatibility boundaries.
+
 ## 0.3.0 — 2026-10-13
 - Windows x64 preparation accepts Mono and IL2CPP through the shared configuration, build and artifact gates, with an explicit match between saved Steam configuration and the selected Build Profile.
 - Customer receipts record the actual selected backend and current package version; unsupported labels and prior-version receipts remain rejected.
