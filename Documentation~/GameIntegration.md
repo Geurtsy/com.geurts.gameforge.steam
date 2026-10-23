@@ -4,7 +4,7 @@ Select the latest compatible released package and its exact immutable Git source
 
 ## Prepare local development, then opt into native testing
 
-1. Install the current Steam brick through the catalogue and complete the current Steam prerequisites when native testing is intended. BigBang handoff always verifies Steamworks.NET, even when God already exists. The Steam brick remains optional after setup; local development defaults to no native initialization.
+1. Install the current Steam brick through the catalogue and complete the [account-free Steamworks.NET prerequisite](GettingStarted.md) before project setup; native testing remains a separate opt-in. BigBang handoff always verifies Steamworks.NET, even when God already exists. The Steam brick remains optional after setup; local development defaults to no native initialization.
 2. Use the no-code Steam window or GameSteamPreparation.Review on a caller-owned SteamConfiguration draft. Read CanCommit and Finding; opening and review save nothing and launch no Steam code. Retain the original review/fingerprint rather than inventing an approval.
 3. After explicit user approval call SaveReviewed and inspect its structured Status, Detail, destination and verification. A changed local file or prerequisite state blocks stale reviews without replacing that content. Re-review current evidence; do not automatically retry or overwrite malformed settings. A successful save applies on the next Play/player launch, not the current service.
 4. Local development stays usable without Steam. For deliberate STEAM_DEVELOPMENT_TEST, supply an app context you own and satisfy the current prerequisite/native launch guide. Inspect actual IForgePlatformStatus state supplied through God; do not infer authentication/native success from wrapper compilation or a saved mode. Customer-player launch and preview-only distribution drafts are implemented; actual Steam account/depot acceptance remains unverified. Keep all preparation code Editor-only.
@@ -42,7 +42,9 @@ Use the [reproducible test setup](#reproduce-the-recipe-test) for the exact sour
 
 ## Reproduce the recipe test
 
-Use a new disposable Unity 6000.6.3f1 project at a short root, for example `Z:/CodexData/Work/gft` on CYBORGCORE. Keep the live game closed to these commands. Install God and this package from their exact current catalogue Git pins, import licensed Odin Inspector and Quantum Console separately, and use Unity Test Framework 1.8.0. Include `com.geurts.gameforge.steam` in the disposable manifest's `testables` array so its `Geurts.GameForge.Steam.Editor.Tests` assembly participates. Other packages are not required for this recipe.
+Complete the [account-free Steamworks.NET prerequisite](https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/main/GeurtsTechniques/GeurtsSteamIntegrationTechnique.md#package-prerequisite-and-installation) as part of fixture project setup; native Steam remains off.
+
+Use a new disposable Unity 6000.6.3f1 project at a short root, for example `Z:/CodexData/Work/gft` on CYBORGCORE. Keep the live game closed to these commands. Install God and this package from their exact current catalogue Git pins, import licensed Odin Inspector and Quantum Console separately, and use Unity Test Framework 1.8.0. Include `com.geurts.gameforge.steam` in the disposable manifest's `testables` array so its `Geurts.GameForge.Steam.Editor.Tests` assembly participates. No optional peer brick is required for this recipe.
 
 Close that disposable Editor, then run the published import helper from this package's `Tools~/Examples/` directory:
 
