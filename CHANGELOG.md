@@ -2,6 +2,8 @@
 
 ## 0.3.1 - 2026-10-23
 
+- Publish marker/assembly setup and exact isolated configuration-test steps.
+
 - Publish reproducible disposable recipe setup and workflow test instructions.
 - Add concise task-based reading routes and preserve current installation, consent and compatibility boundaries.
 

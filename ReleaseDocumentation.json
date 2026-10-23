@@ -34,7 +34,8 @@
       "testSource": "Tools~/Examples/GameIntegrationRecipeTests.cs",
       "tests": [
         "Geurts.GameForge.Examples.Tests.SteamIntegrationRecipeTests.LocalConfigurationRequiresUnchangedReviewedEvidence"
-      ]
+      ],
+      "fixtureSetupScript": "Tools~/Examples/Prepare-RecipeFixture.ps1"
     }
   ]
 }
