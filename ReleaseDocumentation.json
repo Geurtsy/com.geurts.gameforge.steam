@@ -22,7 +22,8 @@
     "Documentation~/OptionalServices.md",
     "Documentation~/Distribution.md",
     "Documentation~/SteamworksOnboarding.md",
-    "Documentation~/SteamReadiness.md"
+    "Documentation~/SteamReadiness.md",
+    "Documentation~/FeatureCoverage.md"
   ],
   "packageVersion": "0.4.0",
   "schemaVersion": "1.0.0",

@@ -1,8 +1,8 @@
 ## Windows x64 Steam preparation
 
-Release 0.4.0 extends local Windows x64 preparation to Mono and IL2CPP with matching configuration and build-profile gates. Customer launch, explicit achievement/stat actions, bounded account-qualified Remote Storage and preview-only SteamPipe drafts remain available. Keep local development while no Steamworks partner account or AppID exists. Real Steam launch, overlay, server/cloud and depot acceptance remain unverified.
+Release 0.4.0 adds explicit rich presence, bounded client/friend/DLC observations, overlay and screenshot requests, and account-bound cloud consent on the existing Windows x64 session. Customer launch, explicit achievement/stat actions, bounded account-qualified Remote Storage and preview-only SteamPipe drafts remain available. Keep local development while no Steamworks partner account or AppID exists. Real Steam launch, overlay, server/cloud and depot acceptance remain unverified.
 
-Start with [onboarding later](Documentation~/SteamworksOnboarding.md), [optional services](Documentation~/OptionalServices.md) and [distribution preparation](Documentation~/Distribution.md). Cloud transfers operate on explicit game data; this release does not automatically synchronize Save and Load slots.
+Inspect the [feature coverage matrix](Documentation~/FeatureCoverage.md). Start with [onboarding later](Documentation~/SteamworksOnboarding.md), [optional services](Documentation~/OptionalServices.md) and [distribution preparation](Documentation~/Distribution.md). Cloud transfers operate on explicit game data; this release does not automatically synchronize Save and Load slots.
 
 # Geurts Game Forge Steam 0.4.0
 Optional Windows x64 Steam preparation for Unity 6000.6.3f1. Local development is the default and never initializes Steam. God owns the lifecycle and neutral platform contracts; this brick owns the conditional Steam adapter.
