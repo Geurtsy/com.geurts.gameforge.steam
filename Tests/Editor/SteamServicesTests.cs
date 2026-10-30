@@ -176,6 +176,15 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             finally { UnityEngine.Object.DestroyImmediate(owner); }
         }
         private static byte[] Bytes(string value) => Encoding.UTF8.GetBytes(value);
+        /// <summary>New-file writes must retain explicit account consent, even without a remote revision to replace.</summary>
+        [Test] public void NewFileAccountConsentRejectsChangedAccountBeforeDispatch()
+        {
+            var consent = _service.GetCloudAccount(); Assert.That(consent.Result.Succeeded, Is.True);
+            _backend.Account = "other";
+            Assert.That(_service.WriteForAccountAsync("slot", Bytes("one"), consent.Value).Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.ACCOUNT_CHANGED));
+            Assert.That(_service.ReadForAccountAsync("slot", consent.Value).Result.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.ACCOUNT_CHANGED));
+            Assert.That(_backend.Writes + _backend.Reads, Is.Zero);
+        }
         private sealed class Token : IDisposable { private Action _dispose; internal Token(Action dispose) { _dispose = dispose; } public void Dispose() { var dispose = _dispose; _dispose = null; dispose?.Invoke(); } }
         private sealed class FakeServices : ISteamServicesBackend
         {

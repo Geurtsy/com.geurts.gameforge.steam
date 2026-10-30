@@ -1,6 +1,8 @@
 # SteamPipe preparation and customer artifact gate
 
-**Version:** 0.3.1
+> Candidate 0.4.0: publication and installation are blocked pending current source acceptance. See [the current validation record](AIUsabilityValidation.json). Earlier release results retained in this guide do not certify the candidate.
+
+**Version:** 0.4.0
 
 This release prepares preview-only drafts. It does not log in, run steamcmd, upload content, create Steamworks objects or set a branch live. Real Steam distribution remains unverified until a partner account, game AppID, depot and actual test installation exist.
 
@@ -32,9 +34,9 @@ After onboarding, configure your Windows depot, packages/entitlements, launch op
 ```json
 {
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.3.1",
+  "packageVersion": "0.4.0",
   "dependencies": {
-    "com.geurts.gameforge.god": "0.39.0",
+    "com.geurts.gameforge.god": "0.40.0",
     "com.unity.inputsystem": "1.20.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   }

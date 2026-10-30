@@ -1,0 +1,1565 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 57064)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 62364)
+VBCSCompiler prewarm took 102.53 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.6/staging' branch; Version is '6000.6.3f1 (45d8eee7de74) revision 4577518'; Using compiler version '194234433'; Build Type 'Release'
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-david_3oqzree" at "2026-10-30T08:11:49.8978184Z"
+OS: 'Windows 11  (10.0.26300) Professional' Language: 'en' Physical Memory: 65416 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-10-30T08:11:49Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 42804, path: "C:/Program Files/Unity/Hub/Editor/6000.6.3f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id: [redacted local account identifier]
+  Correlation Id: [redacted local account identifier]
+  External correlation Id: [redacted local account identifier]
+  Machine Id: [redacted local account identifier]
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-david_3oqzree" (connect: 0.00s, validation: 0.03s, handshake: 0.09s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-david_3oqzree-notifications" at "2026-10-30T08:11:50.0194588Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: [redacted local account identifier]
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Module] Licensing Background thread has ended after 0.13s
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.6.3f1\Editor\Unity.exe
+-batchmode
+-nographics
+-disable-audio
+-projectPath
+C:/gfsteam1030/u
+-runTests
+-testPlatform
+EditMode
+-testFilter
+Geurts.GameForge.Steam;Geurts.GameForge.SaveLoad;ForgePlatformContractTests;Geurts.GameForge.Examples.Tests
+-testResults
+C:/gfsteam1030/u/Evidence/Focused.xml
+-logFile
+C:/gfsteam1030/u/Evidence/Focused.log
+Successfully changed project path to: C:/gfsteam1030/u
+C:/gfsteam1030/u
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [55580]  Target information:
+
+Player connection [55580]  * "[IP] 192.168.8.204 [Port] 55505 [Flags] 2 [Guid] 776711456 [EditorId] 776711456 [Version] 1048832 [Id] WindowsEditor(7,HeatExhaust) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [55580] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [55580] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-63416" after 0.5 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.6.3f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = C:/gfsteam1030/uUnity Data Store running and initialised
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.3f1 (45d8eee7de74)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=1048576, entitiesPerBlock=256, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.6.3f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/gfsteam1030/u/Assets
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.3f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.3f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.3f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.3f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56416
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.3f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.005729 seconds.
+Native extension for WindowsStandalone target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  1.191 seconds
+Domain Reload Profiling: 2196ms
+	BeginReloadAssembly (276ms)
+		CreateAndSetChildDomain (31ms)
+	RebuildCommonClasses (7ms)
+	RebuildNativeTypeToScriptingClass (25ms)
+	initialDomainReloadingComplete (150ms)
+	LoadAllAssembliesAndSetupDomain (545ms)
+		LoadAssemblies (231ms)
+		TypeCache.Refresh (349ms)
+			TypeCache.ScanAssembly (326ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (1193ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (4ms)
+			BeforeProcessingInitializeOnLoad (213ms)
+			ProcessInitializeOnLoadAttributes (161ms)
+			ProcessInitializeOnLoadMethodAttributes (429ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 21 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.inputsystem@1.20.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194)
+  Built-in packages:
+    com.unity.test-framework@1.8.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.test-framework@80f691d4262b)
+    com.unity.modules.imgui@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.uielements@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.audio@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.physics@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.screencapture@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.ugui@2.6.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.ugui@0727b404f3a0)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.ui@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.modules.animation@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.animation)
+    com.unity.ext.nunit@2.1.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+  Git packages:
+    com.geurts.gameforge.god@https://github.com/Geurtsy/com.geurts.gameforge.god.git#1d7fa6fac5cc91574ee71ec7cce2294b212f0181 (location: C:\gfsteam1030\u\Library\PackageCache\com.geurts.gameforge.god@1d7fa6fac5cc)
+    com.geurts.gameforge.steam@https://github.com/Geurtsy/com.geurts.gameforge.steam.git#8d3a8b4778e7346206816f0911bfc79ce82bbaf9 (location: C:\gfsteam1030\u\Library\PackageCache\com.geurts.gameforge.steam@8d3a8b4778e7)
+    com.geurts.gameforge.saveload@https://github.com/Geurtsy/com.geurts.gameforge.saveload.git#b14dd47c4aff987e20745b04fda5d54ad2a48ba3 (location: C:\gfsteam1030\u\Library\PackageCache\com.geurts.gameforge.saveload@b14dd47c4aff)
+    com.rlabrecque.steamworks.net@https://github.com/rlabrecque/Steamworks.NET.git?path=/com.rlabrecque.steamworks.net#c21a8f0e31c56ae8707130967faf491f7dd7c0d8 (location: C:\gfsteam1030\u\Library\PackageCache\com.rlabrecque.steamworks.net@6fb66c768572)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.03 seconds
+[Package Manager] Done resolving packages in 10.16 seconds
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Lock file was modified
+[Package Manager] Registered 21 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.inputsystem@1.20.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194)
+  Built-in packages:
+    com.unity.test-framework@1.8.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.test-framework@80f691d4262b)
+    com.unity.modules.imgui@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.uielements@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.audio@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.physics@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.screencapture@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.ugui@2.6.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.ugui@0727b404f3a0)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.ui@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.modules.animation@1.0.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.modules.animation)
+    com.unity.ext.nunit@2.1.0 (location: C:\gfsteam1030\u\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+  Git packages:
+    com.geurts.gameforge.god@https://github.com/Geurtsy/com.geurts.gameforge.god.git#1d7fa6fac5cc91574ee71ec7cce2294b212f0181 (location: C:\gfsteam1030\u\Library\PackageCache\com.geurts.gameforge.god@1d7fa6fac5cc)
+    com.geurts.gameforge.steam@https://github.com/Geurtsy/com.geurts.gameforge.steam.git#c8e2e5bd0e0ab50aefc8366a6f75ea06b0a4766f (location: C:\gfsteam1030\u\Library\PackageCache\com.geurts.gameforge.steam@c8e2e5bd0e0a)
+    com.geurts.gameforge.saveload@https://github.com/Geurtsy/com.geurts.gameforge.saveload.git#9bb15be5fd448a2fb05aab96586881f73486da8c (location: C:\gfsteam1030\u\Library\PackageCache\com.geurts.gameforge.saveload@9bb15be5fd44)
+    com.rlabrecque.steamworks.net@https://github.com/rlabrecque/Steamworks.NET.git?path=/com.rlabrecque.steamworks.net#c21a8f0e31c56ae8707130967faf491f7dd7c0d8 (location: C:\gfsteam1030\u\Library\PackageCache\com.rlabrecque.steamworks.net@6fb66c768572)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.00 seconds
+Asset Packages/com.geurts.gameforge.god/AGENTS.md has no meta file, but it's in an immutable folder. The asset will be ignored.
+Asset Packages/com.geurts.gameforge.saveload/AGENTS.md has no meta file, but it's in an immutable folder. The asset will be ignored.
+Asset Packages/com.geurts.gameforge.steam/AGENTS.md has no meta file, but it's in an immutable folder. The asset will be ignored.
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.3f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aEDbg.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/gfsteam1030/u
+DisplayProgressbar: Compiling Scripts
+ExitCode: 4 Duration: 1s212ms
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/1900b0aEDbg-inputdata.json
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.dll (+2 others) [CacheMiss 67043d8d6afc8e274169b22c92c5789f00000000000000000000000000000006]
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.dll (+2 others) [CacheMiss cd3f0aa2ec97355778d9aea95e0328f000000000000000000000000000000006]
+[426/549    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra requires additional run (1.15 seconds), 3 items updated, 425 evaluated
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.3f1\Editor\Data\DotNetSdk\dotnet.exe "C:\Program Files\Unity\Hub\Editor\6000.6.3f1\Editor\Data\Tools\BuildPipeline\ScriptCompilationBuildProgram.exe" "Library/Bee/1900b0aEDbg.dag.json" "Library/Bee/1900b0aEDbg-inputdata.json" "Library\Bee\buildprogram0.traceevents"
+WorkingDir: C:/gfsteam1030/u
+ExitCode: 0 Duration: 1s109ms
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.3f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aEDbg.dag" --continue-on-failure --dagfilejson="Library\Bee\1900b0aEDbg.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
+WorkingDir: C:/gfsteam1030/u
+ExitCode: 0 Duration: 13s
+Finished compiling graph: 552 nodes, 8122 flattened edges (7176 ToBuild, 76 ToUse), maximum node priority 484
+[216/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.UI.rsp
+[217/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.UI.rsp
+[218/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.TestRunner.rsp
+[219/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.rsp
+[220/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.God.rsp
+[221/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.rsp
+[222/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.God.Editor.rsp
+[223/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.rsp
+[224/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.ForUI.rsp
+[225/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.rsp
+[226/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.TestRunner.rsp
+[227/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/com.rlabrecque.steamworks.net.rsp
+[228/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InternalAPIEngineBridge.004.rsp
+[230/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Unity.TextMeshPro.rsp
+[285/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Editor.Tools.rsp
+[286/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Editor.rsp
+[287/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.Editor.rsp
+[288/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.QGUI.rsp
+[289/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Grammar.rsp
+[290/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Suggestors.rsp
+[291/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Extras.rsp
+[293/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.ScanRules.rsp
+[294/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.UI.rsp
+[295/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Serializers.rsp
+[300/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Demo.rsp
+[301/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Parsers.rsp
+[302/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Backend.rsp
+[303/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Editor.rsp
+[304/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.God.Editor.Tests.rsp
+[305/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.UI.Analytics.rsp
+[306/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.PlayMode.Tests.rsp
+[307/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.ForUI.Editor.rsp
+[308/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/com.rlabrecque.steamworks.net.editor.rsp
+[309/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.TestFramework.rsp
+[310/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.DocCodeSamples.rsp
+[311/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Unity.TextMeshPro.Editor.rsp
+[312/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Editor.Tests.rsp
+[313/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.Editor.Tests.rsp
+[314/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/7691459929876932751.rsp
+[315/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/2819044925309898150.rsp
+[316/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/4548742629711739815.rsp
+[317/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/11886990643505106610.rsp
+[318/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/5068094731376506261.rsp
+[319/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/14811776502145285846.rsp
+[320/549    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[321/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/5225711839270955445.rsp
+[322/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/10937714839473826478.rsp
+[323/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/12331940964169504952.rsp
+[323/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.UI.dll (+2 others) [CacheHit 7a42cc2848a0f9959a5c9429b239eae700000000000000000000000000000006]
+[324/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/12611245516693390799.rsp
+[325/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/997739259942172784.rsp
+[326/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/8971629601216688220.rsp
+[327/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.UI.dll (+2 others)
+[325/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.TestRunner.dll (+2 others) [CacheHit ceba05187ab4b960d6ef00ec54a582e400000000000000000000000000000006]
+[329/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/10296267438641890105.rsp
+[330/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/1372621703420081473.rsp
+[331/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.TestRunner.dll (+2 others)
+[332/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/16507700485020262114.rsp
+[334/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/12534682869382200696.rsp
+[335/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/3050411730461426618.rsp
+[336/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/17784773139048635918.rsp
+[337/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/9117878664096592058.rsp
+[338/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/3891313865419556215.rsp
+[342/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/6630985921793501939.rsp
+[343/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/16868173504329741775.rsp
+[344/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/7991877458527446085.rsp
+[345/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/17439210722014908168.rsp
+[346/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/12425149291004098784.rsp
+[347/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/13649132392520114595.rsp
+[348/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/17490164577652285565.rsp
+[349/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/2720798184712974806.rsp
+[350/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/1191125675877671024.rsp
+[351/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/3105537256935888800.rsp
+[352/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/15933012211598790064.rsp
+[353/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/4548105601002893332.rsp
+[354/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/11252949761592040748.rsp
+[355/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/13937618220218904785.rsp
+[356/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/5465071027294452425.rsp
+[357/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/15293703242323877863.rsp
+[358/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/6945528652442523951.rsp
+[359/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/12118716115387493619.rsp
+[357/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.TestRunner.dll (+2 others) [CacheHit b4abc27f69a34a1fc4a3428c013d6abc00000000000000000000000000000006]
+[360/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.TestRunner.dll (+2 others)
+[364/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/UnityEngine.UI.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.UI.dll, with 158 defines and 272 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[365/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/UnityEngine.TestRunner.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.TestRunner.dll, with 154 defines and 262 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[366/549    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.UI.pdb
+[367/549    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.UI.dll
+[368/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/UnityEditor.TestRunner.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.TestRunner.dll, with 152 defines and 296 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[369/549    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.TestRunner.dll
+[370/549    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.TestRunner.pdb
+[366/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.UI.dll (+2 others) [CacheHit b531ad1cdb85b282a73148689209559600000000000000000000000000000006]
+[371/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.UI.dll (+2 others)
+[390/549    0s] CopyFiles Library/ScriptAssemblies/UnityEditor.TestRunner.pdb
+[391/549    0s] CopyFiles Library/ScriptAssemblies/UnityEditor.TestRunner.dll
+[387/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/com.rlabrecque.steamworks.net.dll (+2 others) [CacheHit adf6991f02d3426af04bfa013ce2edee00000000000000000000000000000006]
+[392/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/com.rlabrecque.steamworks.net.dll (+2 others)
+[388/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.dll (+2 others) [CacheHit f00112f3aab2f5b57fd1a764be7148c800000000000000000000000000000006]
+[394/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.dll (+2 others)
+[389/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InternalAPIEngineBridge.004.dll (+2 others) [CacheHit 88f9ee4724dd4b7375186fae8b6f88d800000000000000000000000000000006]
+[396/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InternalAPIEngineBridge.004.dll (+2 others)
+[410/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/UnityEditor.UI.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.UI.dll, with 154 defines and 307 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[411/549    0s] CopyFiles Library/ScriptAssemblies/UnityEditor.UI.pdb
+[412/549    0s] CopyFiles Library/ScriptAssemblies/UnityEditor.UI.dll
+[405/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/com.rlabrecque.steamworks.net.editor.dll (+2 others) [CacheHit 2b6ab45be4479cb74703fd3577d76da100000000000000000000000000000006]
+[413/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/com.rlabrecque.steamworks.net.editor.dll (+2 others)
+[406/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.TextMeshPro.dll (+2 others) [CacheHit 24d345df348be5befe53ac53568f635200000000000000000000000000000006]
+[415/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.TextMeshPro.dll (+2 others)
+[407/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.ForUI.dll (+2 others) [CacheHit 8c00290e1d9ee8fce1cc54e72959e88600000000000000000000000000000006]
+[417/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.ForUI.dll (+2 others)
+[418/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.TestFramework.dll (+2 others) [CacheHit 0ba7d769b8a93fa612bb98176db1ca0200000000000000000000000000000006]
+[429/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.TestFramework.dll (+2 others)
+[419/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.DocCodeSamples.dll (+2 others) [CacheHit d4222a970079513bddfcdcaae66a1c3a00000000000000000000000000000006]
+[431/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.DocCodeSamples.dll (+2 others)
+[433/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/com.rlabrecque.steamworks.net.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/com.rlabrecque.steamworks.net.dll, with 153 defines and 265 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[434/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Unity.InputSystem.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.dll, with 164 defines and 274 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[435/549    0s] CopyFiles Library/ScriptAssemblies/com.rlabrecque.steamworks.net.pdb
+[436/549    0s] CopyFiles Library/ScriptAssemblies/com.rlabrecque.steamworks.net.dll
+[437/549    0s] CopyFiles Library/ScriptAssemblies/Unity.InputSystem.pdb
+[438/549    0s] CopyFiles Library/ScriptAssemblies/Unity.InputSystem.dll
+[426/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.UI.Analytics.dll (+2 others) [CacheHit 9ee79226c751e24ffc1366279090e13d00000000000000000000000000000006]
+[439/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.UI.Analytics.dll (+2 others)
+[427/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.ForUI.Editor.dll (+2 others) [CacheHit 894f2aea26e9e8afccc7b8d30e5cfaed00000000000000000000000000000006]
+[441/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.ForUI.Editor.dll (+2 others)
+[428/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.TextMeshPro.Editor.dll (+2 others) [CacheHit 417ef514a823e358c084f336ddf4f38900000000000000000000000000000006]
+[443/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.TextMeshPro.Editor.dll (+2 others)
+[445/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/com.rlabrecque.steamworks.net.editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/com.rlabrecque.steamworks.net.editor.dll, with 151 defines and 300 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[446/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Unity.InputSystem.ForUI.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.ForUI.dll, with 153 defines and 275 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[447/549    1s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Unity.InternalAPIEngineBridge.004.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InternalAPIEngineBridge.004.dll, with 153 defines and 274 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[448/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Unity.InputSystem.DocCodeSamples.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.DocCodeSamples.dll, with 151 defines and 300 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[449/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Unity.InputSystem.TestFramework.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.TestFramework.dll, with 155 defines and 267 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[450/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Unity.TextMeshPro.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Unity.TextMeshPro.dll, with 154 defines and 275 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[451/549    0s] CopyFiles Library/ScriptAssemblies/com.rlabrecque.steamworks.net.editor.pdb
+[452/549    0s] CopyFiles Library/ScriptAssemblies/com.rlabrecque.steamworks.net.editor.dll
+[453/549    0s] CopyFiles Library/ScriptAssemblies/Unity.InputSystem.ForUI.pdb
+[454/549    0s] CopyFiles Library/ScriptAssemblies/Unity.InputSystem.ForUI.dll
+[455/549    0s] CopyFiles Library/ScriptAssemblies/Unity.InternalAPIEngineBridge.004.pdb
+[456/549    0s] CopyFiles Library/ScriptAssemblies/Unity.InternalAPIEngineBridge.004.dll
+[457/549    0s] CopyFiles Library/ScriptAssemblies/Unity.InputSystem.DocCodeSamples.pdb
+[458/549    0s] CopyFiles Library/ScriptAssemblies/Unity.InputSystem.DocCodeSamples.dll
+[459/549    0s] CopyFiles Library/ScriptAssemblies/Unity.InputSystem.TestFramework.pdb
+[460/549    0s] CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.dll
+[461/549    0s] CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.pdb
+[462/549    0s] CopyFiles Library/ScriptAssemblies/Unity.InputSystem.TestFramework.dll
+[463/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/UnityEditor.UI.Analytics.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.UI.Analytics.dll, with 151 defines and 309 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[464/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Unity.InputSystem.ForUI.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.ForUI.Editor.dll, with 151 defines and 310 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[465/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Unity.TextMeshPro.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Unity.TextMeshPro.Editor.dll, with 151 defines and 309 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[466/549    0s] CopyFiles Library/ScriptAssemblies/UnityEditor.UI.Analytics.dll
+[467/549    0s] CopyFiles Library/ScriptAssemblies/UnityEditor.UI.Analytics.pdb
+[468/549    0s] CopyFiles Library/ScriptAssemblies/Unity.InputSystem.ForUI.Editor.pdb
+[469/549    0s] CopyFiles Library/ScriptAssemblies/Unity.InputSystem.ForUI.Editor.dll
+[470/549    0s] CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.Editor.pdb
+[471/549    0s] CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.Editor.dll
+[472/549    2s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Editor.Tools.dll (+2 others)
+[473/549    2s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.QGUI.dll (+2 others)
+[474/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/QFSW.QC.Editor.Tools.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Editor.Tools.dll, with 151 defines and 308 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[475/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/QFSW.QC.QGUI.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.QGUI.dll, with 151 defines and 308 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[476/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Editor.Tools.dll
+[477/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Editor.Tools.pdb
+[478/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.QGUI.dll
+[479/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.QGUI.pdb
+[480/549    2s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.dll (+2 others)
+[465/549    1s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.God.dll (+2 others) [CacheHit 9d814facb7f5cff2adec8d53d78d91ad00000000000000000000000000000006]
+[481/549    1s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.God.dll (+2 others)
+[483/549    1s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/QFSW.QC.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.dll, with 153 defines and 276 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[484/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.dll
+[485/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.pdb
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.dll (+2 others) [CacheMiss 38b1338e3ce080a2c75719fb95dc3a5600000000000000000000000000000006]
+[469/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.God.Editor.dll (+2 others) [CacheHit be7b9328e681342cae19e30f6b3a53d700000000000000000000000000000006]
+[486/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.God.Editor.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.dll (+2 others) [CacheMiss f1d74a218ff1780c5e3401c779cec94a00000000000000000000000000000006]
+[488/549    1s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Geurts.GameForge.God.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.God.dll, with 153 defines and 268 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[489/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Geurts.GameForge.God.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.God.Editor.dll, with 151 defines and 308 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[490/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.God.dll
+[491/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.God.pdb
+[492/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.God.Editor.pdb
+[493/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.God.Editor.dll
+[494/549    2s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Serializers.dll (+2 others)
+[495/549    3s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Suggestors.dll (+2 others)
+[496/549    3s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Demo.dll (+2 others)
+[497/549    3s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.UI.dll (+2 others)
+[498/549    3s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Parsers.dll (+2 others)
+[499/549    3s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Extras.dll (+2 others)
+[500/549    3s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Editor.dll (+2 others)
+[501/549    3s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.ScanRules.dll (+2 others)
+[502/549    3s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Grammar.dll (+2 others)
+[503/549    1s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.dll (+2 others)
+[504/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/QFSW.QC.Serializers.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Serializers.dll, with 153 defines and 275 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[505/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/QFSW.QC.Demo.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Demo.dll, with 153 defines and 276 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[506/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Serializers.dll
+[507/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Serializers.pdb
+[508/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/QFSW.QC.Parsers.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Parsers.dll, with 153 defines and 275 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[509/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Demo.dll
+[510/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Demo.pdb
+[511/549    2s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.dll (+2 others)
+[512/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Parsers.dll
+[513/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Parsers.pdb
+[514/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/QFSW.QC.Grammar.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Grammar.dll, with 153 defines and 275 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[515/549    1s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/QFSW.QC.UI.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.UI.dll, with 153 defines and 276 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[516/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/QFSW.QC.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Editor.dll, with 151 defines and 312 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.dll (+2 others) [CacheWrite 38b1338e3ce080a2c75719fb95dc3a5600000000000000000000000000000006]
+[517/549    1s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/QFSW.QC.Suggestors.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Suggestors.dll, with 153 defines and 275 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[518/549    1s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/QFSW.QC.Extras.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Extras.dll, with 153 defines and 275 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.dll (+2 others) [CacheWrite f1d74a218ff1780c5e3401c779cec94a00000000000000000000000000000006]
+[519/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/QFSW.QC.ScanRules.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.ScanRules.dll, with 153 defines and 275 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[520/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Editor.dll
+[521/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Editor.pdb
+[522/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Suggestors.dll
+[523/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Suggestors.pdb
+[524/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Grammar.dll
+[525/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Grammar.pdb
+[526/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Extras.pdb
+[527/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Extras.dll
+[528/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.UI.pdb
+[529/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.UI.dll
+[530/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.ScanRules.dll
+[531/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.ScanRules.pdb
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.Editor.dll (+2 others) [CacheMiss e77df4310ce123227b2eeb7573c279e700000000000000000000000000000006]
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.PlayMode.Tests.dll (+2 others) [CacheMiss 71c93bcfddad8a9c01127c1dfc58546300000000000000000000000000000006]
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Editor.dll (+2 others) [CacheMiss b7d4e57177d6484801829bf5dcf2541200000000000000000000000000000006]
+[532/549    3s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.God.Editor.Tests.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Backend.dll (+2 others) [CacheMiss 50ad1f5b4edf2c178fb24d3ae435393200000000000000000000000000000006]
+[533/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Geurts.GameForge.SaveLoad.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.dll, with 153 defines and 268 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[534/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Geurts.GameForge.Steam.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.dll, with 153 defines and 269 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[535/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.Steam.dll
+[536/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.Steam.pdb
+[537/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.SaveLoad.pdb
+[538/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.SaveLoad.dll
+[539/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Geurts.GameForge.God.Editor.Tests.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.God.Editor.Tests.dll, with 151 defines and 308 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[540/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.God.Editor.Tests.pdb
+[541/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.God.Editor.Tests.dll
+[542/549    1s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.Editor.dll (+2 others)
+[543/549    1s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.PlayMode.Tests.dll (+2 others)
+[544/549    1s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Editor.dll (+2 others)
+[545/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Backend.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.Editor.dll (+2 others) [CacheWrite e77df4310ce123227b2eeb7573c279e700000000000000000000000000000006]
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.PlayMode.Tests.dll (+2 others) [CacheWrite 71c93bcfddad8a9c01127c1dfc58546300000000000000000000000000000006]
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Editor.dll (+2 others) [CacheWrite b7d4e57177d6484801829bf5dcf2541200000000000000000000000000000006]
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Backend.dll (+2 others) [CacheWrite 50ad1f5b4edf2c178fb24d3ae435393200000000000000000000000000000006]
+[546/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Geurts.GameForge.Steam.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Editor.dll, with 151 defines and 308 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[547/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Geurts.GameForge.SaveLoad.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.Editor.dll, with 151 defines and 307 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[548/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Geurts.GameForge.Steam.PlayMode.Tests.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.PlayMode.Tests.dll, with 153 defines and 271 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[549/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.Steam.PlayMode.Tests.dll
+[550/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.Steam.PlayMode.Tests.pdb
+[551/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.Steam.Editor.pdb
+[552/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.Steam.Editor.dll
+[553/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.SaveLoad.Editor.pdb
+[554/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.SaveLoad.Editor.dll
+[555/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Geurts.GameForge.Steam.Backend.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Backend.dll, with 154 defines and 266 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[556/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.Steam.Backend.dll
+[557/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.Steam.Backend.pdb
+[558/549    1s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Editor.Tests.dll (+2 others)
+[559/549    1s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.Editor.Tests.dll (+2 others)
+[560/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Geurts.GameForge.Steam.Editor.Tests.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Editor.Tests.dll, with 151 defines and 306 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[561/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.Steam.Editor.Tests.pdb
+[562/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.Steam.Editor.Tests.dll
+[563/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Geurts.GameForge.SaveLoad.Editor.Tests.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.Editor.Tests.dll, with 151 defines and 303 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[564/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.SaveLoad.Editor.Tests.dll
+[565/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.SaveLoad.Editor.Tests.pdb
+*** Tundra build success (13.52 seconds), 212 items updated, 549 evaluated
+AssetDatabase: script compilation time: 17.147032s
+Begin MonoManager ReloadAssembly
+Importing 'GUID: 9123417b936aea8c2406fb12c8875d5b - Path: Packages/com.geurts.gameforge.steam' with importer (DefaultImporter)
+Imported 'GUID: 9123417b936aea8c2406fb12c8875d5b' -> (Import Result ID: 'e6ec274ab2b0a45ab08dc059150cf02c') in 0.021 seconds [static dependencies only]. Details - ImportResultOutputID=ffd6cfd1b06d9cc3ee49cbe11da57d6d DependenciesID=f1e3891929598532e748667e562f295a StaticDependenciesID=b15c8ca850bce5acade335c8eae8b288 
+Importing 'GUID: 26d566c4f5fcaa1264fb3d836a1f70f1 - Path: Packages/com.geurts.gameforge.saveload' with importer (DefaultImporter)
+Imported 'GUID: 26d566c4f5fcaa1264fb3d836a1f70f1' -> (Import Result ID: '812694140acca55765d5f0c9ed82a6b2') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=f17b29aaa4544279f9ccf6094d3db16e DependenciesID=2892ad1e4ed474c73d0f12d04fa843eb StaticDependenciesID=5132be1fc434d9f7215e31ea5b67b56c 
+Refreshing native plugins compatible for Editor in 2.58 ms, found 1 plugins.
+Native extension for WindowsStandalone target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  1.476 seconds
+Domain Reload Profiling: 3513ms
+	BeginReloadAssembly (695ms)
+		DisableScriptedObjects (38ms)
+		CreateAndSetChildDomain (200ms)
+	RebuildCommonClasses (20ms)
+	RebuildNativeTypeToScriptingClass (38ms)
+	initialDomainReloadingComplete (224ms)
+	LoadAllAssembliesAndSetupDomain (1055ms)
+		LoadAssemblies (818ms)
+		TypeCache.Refresh (133ms)
+			TypeCache.ScanAssembly (115ms)
+		AnalyzeDomain (38ms)
+			BuildScriptInfoCaches (31ms)
+			ResolveRequiredComponents (4ms)
+	FinalizeReload (1482ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (4ms)
+			InitializePlatformSupportModulesInManaged (3ms)
+			BeforeProcessingInitializeOnLoad (215ms)
+			ProcessInitializeOnLoadAttributes (322ms)
+			ProcessInitializeOnLoadMethodAttributes (349ms)
+			AfterProcessingInitializeOnLoad (45ms)
+			EditorAssembliesLoaded (5ms)
+		AwakeInstancesAfterBackupRestoration (115ms)
+Starting new worker id: 0 with log in C:/gfsteam1030/u/Logs/AssetImportWorkerHW0.log
+Importing 'GUID: 4136f2aa34ad44d388ce428b6ecd91f7 - Path: Packages/com.geurts.gameforge.saveload/README.md' with importer (TextScriptImporter)
+Imported 'GUID: 4136f2aa34ad44d388ce428b6ecd91f7' -> (Import Result ID: '258ff3c62232d448d33fdf4b9b9a3115') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=f56cc2e197c9573dcfbb0174357ed248 DependenciesID=16aaaf7fdc277fc97396b5a2e5b8b6b4 StaticDependenciesID=dcd83ff810507ce287bc0c28276d5d99 
+Importing 'GUID: 58b4063aabd20284eb5af28db9a4b13e - Path: Packages/com.geurts.gameforge.steam/ReleaseDocumentation.json' with importer (TextScriptImporter)
+Imported 'GUID: 58b4063aabd20284eb5af28db9a4b13e' -> (Import Result ID: 'ffecc0047359913243334ce7e4cab9de') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=02dc3e4f417e9b63e838fe291b61c896 DependenciesID=1eb00e34dd69d9dd5e54baa16401e8f1 StaticDependenciesID=411bcc6ab1a2791cb417edc2fd57dcce 
+Importing 'GUID: 58990132691799943adf92c32c78cf31 - Path: Packages/com.geurts.gameforge.steam/package.json' with importer (PackageManifestImporter)
+Imported 'GUID: 58990132691799943adf92c32c78cf31' -> (Import Result ID: 'd4b8d930ab02df2eff89827952b5c2eb') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=525be534d75f7ef27aa4aea9422b3382 DependenciesID=82f0173cfdb2e3cca079125ad67f3703 StaticDependenciesID=3dd2df5ca15ca9d9f7869a166592c2d9 
+Importing 'GUID: 4b43cb1570b5450b80356ba26cf2d9dd - Path: Packages/com.geurts.gameforge.saveload/package.json' with importer (PackageManifestImporter)
+Imported 'GUID: 4b43cb1570b5450b80356ba26cf2d9dd' -> (Import Result ID: '5466d7a592186761a18d13a398f1f2f0') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=2a7782eb90f54b8b3d112c98f61fe759 DependenciesID=00f006075e201af62124773291546cdb StaticDependenciesID=4034fae8b71cd42a765d18a4ddddbfd4 
+Importing 'GUID: 9e0cb9b791740cd45b2ae623984e0c10 - Path: Packages/com.geurts.gameforge.steam/README.md' with importer (TextScriptImporter)
+Imported 'GUID: 9e0cb9b791740cd45b2ae623984e0c10' -> (Import Result ID: '368c2f59e8008f27fd110c6b3d2ca762') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=cbb76c5d100a59a1e097dd0c319f11fd DependenciesID=820a50a3d03de4f54c7c628d87e88a85 StaticDependenciesID=bc5540b8de050cd2b07627cc4bdf12fa 
+Refreshing native plugins compatible for Editor in 3.46 ms, found 1 plugins.
+
+Asset Pipeline Refresh (id=3e548057e393480488cf3d384c2062d9): Total: 32.467 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=7 (actual=7, local cache=0, cache server=0)
+		Asset DB Process Time: managed=9 ms, native=2318 ms
+		Asset DB Callback time: managed=356 ms, native=10247 ms
+		Scripting: domain reloads=1, domain reload time=2219 ms, compile time=17154 ms, other=160 ms
+		Project Asset Count: scripts=427, non-scripts=357
+		Asset File Changes: new=2, changed=9, moved=0, deleted=2
+		Scan Filter Count: 0
+	InvokePackagesCallback: 10232.250ms
+	ApplyChangesToAssetFolders: 88.018ms
+	Scan: 170.876ms
+	Collect global state as custom dependencies: 14.547ms
+	OnSourceAssetsModified: 1.033ms
+	CategorizeScriptCompilationAssets: 18.681ms
+	ProcessAssetsWithTransientArtifactChanges: 50.258ms
+	CategorizeAssets: 41.587ms
+	CompileScripts: 17153.700ms
+	ImportOutOfDateAssets: 1640.042ms (1495.979ms without children)
+		ImportManagerImport: 74.477ms (5.979ms without children)
+			UpdateCategorizedAssets: 0.081ms
+		UnloadImportedAssets: 0.217ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.181ms
+		ImportSchedulerStart: 69.164ms
+	PostProcessAllAssets: 369.770ms
+		VCAutoAddAssetPostprocess 12.062ms
+		XRBuildSystem.XRAssetImported 1.250ms
+		MonoPostProcessAllAssets: 354.196ms
+			AssetPostprocessor.OnPostprocessAllAssets 109.004ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 103.136ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 40.020ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 14.269ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 12.485ms
+			DesignerAssetProcessor.OnPostprocessAllAssets 6.138ms
+			SyncVS.PostprocessSyncProject 3.640ms
+			AssetChangedListener.OnPostprocessAllAssets 2.988ms
+			AssetEvents.OnPostprocessAllAssets 1.875ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.658ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 1.574ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 1.530ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 1.454ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 1.225ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 1.214ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 1.121ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.691ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.675ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.510ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.348ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.318ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.235ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.232ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.229ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.205ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.200ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.108ms
+	PostAssetChangesProfiler: 6.135ms
+	UnloadStreamsBegin: 1.599ms
+	PersistCurrentRevisions: 0.871ms
+	GenerateScriptTypeHashes: 23.769ms
+	GenerateScriptTypeSerializationHashes: 62.472ms
+	Untracked: 2665.313ms
+
+Application.AssetDatabase Initial Refresh End
+Scanning for USB devices : 21.350ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-v
+Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 1772 unused Assets / (1.1 MB). Loaded Objects now: 2548.
+Memory consumption went from 276.6 MB to 275.5 MB.
+Total: 34.434300 ms (FindLiveObjects: 0.464000 ms CreateObjectMapping: 0.069300 ms MarkObjects: 32.942200 ms  DeleteObjects: 0.678100 ms)
+
+Unity is not designed to run with Administrator privileges.
+
+With elevated access, scripts in your project can modify system files, registry settings, or protected areas, even accidentally.
+This could make your system unstable or unbootable.
+
+Restart as a standard user for the safest experience.
+Microsoft Media Foundation video decoding to texture disabled: graphics device is Null, only Direct3D 11 and Direct3D 12 (only on desktop) are supported for hardware-accelerated video decoding.
+[Project] Loading completed in 36.949 seconds
+	Project init time: 				36.095 seconds
+		Template init time: 		0.000 seconds
+		Package Manager init time: 		0.476 seconds
+		Asset Database init time: 		0.454 seconds
+		Global illumination init time: 	0.013 seconds
+		Assemblies load time: 			2.327 seconds
+		Unity extensions init time: 	0.008 seconds
+		Asset Database refresh time: 	32.467 seconds
+	Scene opening time: 			0.202 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1793347946678,"processId":63416,"projectLoad":36.9492785,"projectInit":36.0953928,"templateInit":0.0,"packageManagerInit":0.4761345,"assetDatabaseInit":0.4538813,"globalIlluminationInit":0.0127177,"assembliesLoad":2.3273215,"unityExtensionsInit":0.0081577,"assetDatabaseRefresh":32.4670416,"sceneOpening":0.2024678}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1793347946678,"processId":63416,"editorVersion":"6000.6.3f1 (45d8eee7de74)","branch":"6000.6/staging","buildType":"Release","platform":"Windows"}
+[MODES] ModeService[default].LoadModes
+[Licensing::Client] Successfully resolved entitlement details
+Running tests for ExecutionSettings with details:
+targetPlatform = 
+playerHeartbeatTimeout = 600
+filters[0] = 
+   Filter with settings:
+   testMode = EditMode
+   targetPlatform = 
+   testNames = null
+   groupNames = Geurts.GameForge.Steam, Geurts.GameForge.SaveLoad, ForgePlatformContractTests, Geurts.GameForge.Examples.Tests
+   categoryNames = null
+   assemblyNames = null
+ignoreTests = {}
+featureFlags = null
+
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:InitializeAndExecuteRun (string[]) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/Executer.cs:53)
+UnityEditor.TestTools.TestRunner.CommandLineTest.TestStarter:InitializeAndExecuteRun () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/TestStarter.cs:64)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 53)
+
+[ScriptCompilation] Requested script compilation because: Define symbols changed
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.3f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aEDbg.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/gfsteam1030/u
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.3f1\Editor\Data\DotNetSdk\dotnet.exe "C:\Program Files\Unity\Hub\Editor\6000.6.3f1\Editor\Data\Tools\BuildPipeline\ScriptCompilationBuildProgram.exe" "Library/Bee/1900b0aEDbg.dag.json" "Library/Bee/1900b0aEDbg-inputdata.json" "Library\Bee\buildprogram0.traceevents"
+WorkingDir: C:/gfsteam1030/u
+ExitCode: 4 Duration: 0s541ms
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/1900b0aEDbg-inputdata.json
+[434/549    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra requires additional run (0.45 seconds), 1 items updated, 433 evaluated
+[UnityConnectServicesConfig] config is NOT valid, switching to default
+Created GICache directory at C:/Users/david_3oqzree/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.097s, timestamps: [36.953 - 37.049]
+Worker ready: AssetImportWorkerHW0 0
+ExitCode: 0 Duration: 1s336ms
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.3f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aEDbg.dag" --continue-on-failure --dagfilejson="Library\Bee\1900b0aEDbg.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
+WorkingDir: C:/gfsteam1030/u
+Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 2707.
+Memory consumption went from 307.5 MB to 307.5 MB.
+Total: 32.381600 ms (FindLiveObjects: 0.236500 ms CreateObjectMapping: 0.046200 ms MarkObjects: 31.901700 ms  DeleteObjects: 0.010300 ms)
+
+No graphic device is available to initialize the view.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.GUIView:Internal_Init (intptr&,int,int,bool,bool)
+UnityEditor.GUIView:SetWindow (UnityEditor.ContainerWindow)
+UnityEditor.HostView:SetWindow (UnityEditor.ContainerWindow)
+UnityEditor.View:SetWindowRecurse (UnityEditor.ContainerWindow)
+UnityEditor.View:AddChild (UnityEditor.View,int)
+UnityEditor.SplitView:AddChild (UnityEditor.View,int)
+UnityEditor.View:AddChild (UnityEditor.View)
+UnityEditor.EditorWindow:CreateNewWindowForEditorWindow (UnityEditor.EditorWindow,bool,bool,bool)
+UnityEditor.EditorWindow:Show (bool)
+UnityEditor.EditorWindow:Show ()
+UnityEditor.EditorWindow:GetWindowPrivate (System.Type,bool,string,bool,bool)
+UnityEditor.EditorWindow:GetWindow (System.Type,bool,string,bool)
+UnityEditor.EditorWindow:GetWindow<Geurts.GameForge.SaveLoad.Editor.SaveLoadWindow> (bool,string,bool)
+UnityEditor.EditorWindow:GetWindow<Geurts.GameForge.SaveLoad.Editor.SaveLoadWindow> (string,bool)
+UnityEditor.EditorWindow:GetWindow<Geurts.GameForge.SaveLoad.Editor.SaveLoadWindow> (string)
+Geurts.GameForge.God.Editor.ForgeEditorTheme:OpenWindow<Geurts.GameForge.SaveLoad.Editor.SaveLoadWindow> (UnityEngine.Vector2,string) (at ./Library/PackageCache/com.geurts.gameforge.god@1d7fa6fac5cc/Editor/ForgeEditorTheme.cs:75)
+Geurts.GameForge.SaveLoad.Editor.SaveLoadWindow:Open () (at ./Library/PackageCache/com.geurts.gameforge.saveload@9bb15be5fd44/Editor/SaveLoadWindow.cs:25)
+Geurts.GameForge.SaveLoad.Tests.SaveLoadStarterTests:PrimaryMenuIsTruthfulAndReadOnly () (at Library/PackageCache/com.geurts.gameforge.saveload@9bb15be5fd44/Tests/Editor/SaveLoadStarterTests.cs:81)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.MethodWrapper:Invoke (object,object[])
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunNonAsyncTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext)
+UnityEngine.TestTools.UnityTestMethodCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/UnityTestMethodCommand.cs:19)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<>c__DisplayClass3_0:<Execute>b__0 () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:32)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand:CaptureException (NUnit.Framework.Internal.TestResult,System.Action) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:93)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand:ExecuteAndCheckLog (UnityEngine.TestTools.Logging.LogScope,NUnit.Framework.Internal.TestResult,System.Action) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:104)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:32)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:43)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.ImmediateEnumerableCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/ImmediateEnumerableCommand.cs:18)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:220)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestRunner.NUnitExtensions.Runner.DefaultTestWorkItem/<PerformWork>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/DefaultTestWorkItem.cs:58)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEditor.TestTools.TestRunner.EditModeRunner:MoveNextAndUpdateYieldObject () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRunner/EditModeRunner.cs:180)
+UnityEditor.TestTools.TestRunner.EditModeRunner:TestConsumer (UnityEditor.TestTools.TestRunner.TestRunnerStateSerializer) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRunner/EditModeRunner.cs:220)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.EditModeR
+
+No graphic device is available to show the window.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.ContainerWindow:Internal_Show (intptr&,UnityEngine.Rect,int,UnityEngine.Vector2,UnityEngine.Vector2)
+UnityEditor.ContainerWindow:Internal_Show (UnityEngine.Rect,int,UnityEngine.Vector2,UnityEngine.Vector2)
+UnityEditor.ContainerWindow:Show (UnityEditor.ShowMode,bool,bool,bool)
+UnityEditor.EditorWindow:CreateNewWindowForEditorWindow (UnityEditor.EditorWindow,bool,bool,bool)
+UnityEditor.EditorWindow:Show (bool)
+UnityEditor.EditorWindow:Show ()
+UnityEditor.EditorWindow:GetWindowPrivate (System.Type,bool,string,bool,bool)
+UnityEditor.EditorWindow:GetWindow (System.Type,bool,string,bool)
+UnityEditor.EditorWindow:GetWindow<Geurts.GameForge.SaveLoad.Editor.SaveLoadWindow> (bool,string,bool)
+UnityEditor.EditorWindow:GetWindow<Geurts.GameForge.SaveLoad.Editor.SaveLoadWindow> (string,bool)
+UnityEditor.EditorWindow:GetWindow<Geurts.GameForge.SaveLoad.Editor.SaveLoadWindow> (string)
+Geurts.GameForge.God.Editor.ForgeEditorTheme:OpenWindow<Geurts.GameForge.SaveLoad.Editor.SaveLoadWindow> (UnityEngine.Vector2,string) (at ./Library/PackageCache/com.geurts.gameforge.god@1d7fa6fac5cc/Editor/ForgeEditorTheme.cs:75)
+Geurts.GameForge.SaveLoad.Editor.SaveLoadWindow:Open () (at ./Library/PackageCache/com.geurts.gameforge.saveload@9bb15be5fd44/Editor/SaveLoadWindow.cs:25)
+Geurts.GameForge.SaveLoad.Tests.SaveLoadStarterTests:PrimaryMenuIsTruthfulAndReadOnly () (at Library/PackageCache/com.geurts.gameforge.saveload@9bb15be5fd44/Tests/Editor/SaveLoadStarterTests.cs:81)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.MethodWrapper:Invoke (object,object[])
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunNonAsyncTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext)
+UnityEngine.TestTools.UnityTestMethodCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/UnityTestMethodCommand.cs:19)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<>c__DisplayClass3_0:<Execute>b__0 () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:32)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand:CaptureException (NUnit.Framework.Internal.TestResult,System.Action) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:93)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand:ExecuteAndCheckLog (UnityEngine.TestTools.Logging.LogScope,NUnit.Framework.Internal.TestResult,System.Action) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:104)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:32)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:43)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.ImmediateEnumerableCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/ImmediateEnumerableCommand.cs:18)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:220)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestRunner.NUnitExtensions.Runner.DefaultTestWorkItem/<PerformWork>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/DefaultTestWorkItem.cs:58)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEditor.TestTools.TestRunner.EditModeRunner:MoveNextAndUpdateYieldObject () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRunner/EditModeRunner.cs:180)
+UnityEditor.TestTools.TestRunner.EditModeRunner:TestConsumer (UnityEditor.TestTools.TestRunner.TestRunnerStateSerializer) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRunner/EditModeRunner.cs:220)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.EditModeRunTask/<Execute>d__1:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEdi
+
+No graphic device is available to initialize the view.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.GUIView:Internal_Init (intptr&,int,int,bool,bool)
+UnityEditor.GUIView:SetWindow (UnityEditor.ContainerWindow)
+UnityEditor.HostView:SetWindow (UnityEditor.ContainerWindow)
+UnityEditor.View:SetWindowRecurse (UnityEditor.ContainerWindow)
+UnityEditor.View:SetWindowRecurse (UnityEditor.ContainerWindow)
+UnityEditor.ContainerWindow:Show (UnityEditor.ShowMode,bool,bool,bool)
+UnityEditor.EditorWindow:CreateNewWindowForEditorWindow (UnityEditor.EditorWindow,bool,bool,bool)
+UnityEditor.EditorWindow:Show (bool)
+UnityEditor.EditorWindow:Show ()
+UnityEditor.EditorWindow:GetWindowPrivate (System.Type,bool,string,bool,bool)
+UnityEditor.EditorWindow:GetWindow (System.Type,bool,string,bool)
+UnityEditor.EditorWindow:GetWindow<Geurts.GameForge.SaveLoad.Editor.SaveLoadWindow> (bool,string,bool)
+UnityEditor.EditorWindow:GetWindow<Geurts.GameForge.SaveLoad.Editor.SaveLoadWindow> (string,bool)
+UnityEditor.EditorWindow:GetWindow<Geurts.GameForge.SaveLoad.Editor.SaveLoadWindow> (string)
+Geurts.GameForge.God.Editor.ForgeEditorTheme:OpenWindow<Geurts.GameForge.SaveLoad.Editor.SaveLoadWindow> (UnityEngine.Vector2,string) (at ./Library/PackageCache/com.geurts.gameforge.god@1d7fa6fac5cc/Editor/ForgeEditorTheme.cs:75)
+Geurts.GameForge.SaveLoad.Editor.SaveLoadWindow:Open () (at ./Library/PackageCache/com.geurts.gameforge.saveload@9bb15be5fd44/Editor/SaveLoadWindow.cs:25)
+Geurts.GameForge.SaveLoad.Tests.SaveLoadStarterTests:PrimaryMenuIsTruthfulAndReadOnly () (at Library/PackageCache/com.geurts.gameforge.saveload@9bb15be5fd44/Tests/Editor/SaveLoadStarterTests.cs:81)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.MethodWrapper:Invoke (object,object[])
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunNonAsyncTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext)
+UnityEngine.TestTools.UnityTestMethodCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/UnityTestMethodCommand.cs:19)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<>c__DisplayClass3_0:<Execute>b__0 () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:32)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand:CaptureException (NUnit.Framework.Internal.TestResult,System.Action) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:93)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand:ExecuteAndCheckLog (UnityEngine.TestTools.Logging.LogScope,NUnit.Framework.Internal.TestResult,System.Action) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:104)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:32)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:43)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.ImmediateEnumerableCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/ImmediateEnumerableCommand.cs:18)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:220)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestRunner.NUnitExtensions.Runner.DefaultTestWorkItem/<PerformWork>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/DefaultTestWorkItem.cs:58)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEditor.TestTools.TestRunner.EditModeRunner:MoveNextAndUpdateYieldObject () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRunner/EditModeRunner.cs:180)
+UnityEditor.TestTools.TestRunner.EditModeRunner:TestConsumer (UnityEditor.TestTools.TestRunner.TestRunnerStateSerializer) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRunner/EditModeRunner.cs:220)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.EditModeRunTask/<Execu
+
+No graphic device is available to initialize the view.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.GUIView:Internal_Init (intptr&,int,int,bool,bool)
+UnityEditor.GUIView:SetWindow (UnityEditor.ContainerWindow)
+UnityEditor.HostView:SetWindow (UnityEditor.ContainerWindow)
+UnityEditor.View:SetWindowRecurse (UnityEditor.ContainerWindow)
+UnityEditor.View:RemoveChild (int)
+UnityEditor.View:RemoveChild (UnityEditor.View)
+UnityEditor.SplitView:RemoveChild (UnityEditor.View)
+UnityEditor.SplitView:RemoveChildNice (UnityEditor.View)
+UnityEditor.DockArea:KillIfEmpty ()
+UnityEditor.DockArea:RemoveTab (UnityEditor.EditorWindow,bool,bool)
+UnityEditor.EditorWindow:Close ()
+Geurts.GameForge.SaveLoad.Tests.SaveLoadStarterTests:PrimaryMenuIsTruthfulAndReadOnly () (at Library/PackageCache/com.geurts.gameforge.saveload@9bb15be5fd44/Tests/Editor/SaveLoadStarterTests.cs:98)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.MethodWrapper:Invoke (object,object[])
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunNonAsyncTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext)
+UnityEngine.TestTools.UnityTestMethodCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/UnityTestMethodCommand.cs:19)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<>c__DisplayClass3_0:<Execute>b__0 () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:32)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand:CaptureException (NUnit.Framework.Internal.TestResult,System.Action) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:93)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand:ExecuteAndCheckLog (UnityEngine.TestTools.Logging.LogScope,NUnit.Framework.Internal.TestResult,System.Action) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:104)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:32)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:43)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.ImmediateEnumerableCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/ImmediateEnumerableCommand.cs:18)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:220)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestRunner.NUnitExtensions.Runner.DefaultTestWorkItem/<PerformWork>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/DefaultTestWorkItem.cs:58)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEditor.TestTools.TestRunner.EditModeRunner:MoveNextAndUpdateYieldObject () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRunner/EditModeRunner.cs:180)
+UnityEditor.TestTools.TestRunner.EditModeRunner:TestConsumer (UnityEditor.TestTools.TestRunner.TestRunnerStateSerializer) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRunner/EditModeRunner.cs:220)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.EditModeRunTask/<Execute>d__1:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRun/Tasks/EditModeRunTask.cs:48)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteStep () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:194)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteCallback () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:129)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+[./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRunner/EditModeRunner.cs line 180]
+
+ExitCode: 0 Duration: 13s
+Finished compiling graph: 552 nodes, 8122 flattened edges (7176 ToBuild, 76 ToUse), maximum node priority 484
+[216/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.TestRunner.rsp
+[217/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.UI.rsp
+[218/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.rsp
+[219/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Unity.TextMeshPro.rsp
+[220/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.TestRunner.rsp
+[221/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.UI.rsp
+[222/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.rsp
+[231/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.God.Editor.rsp
+[232/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.rsp
+[275/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Editor.rsp
+[276/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.God.rsp
+[277/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/com.rlabrecque.steamworks.net.rsp
+[278/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InternalAPIEngineBridge.004.rsp
+[280/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.rsp
+[281/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.TestFramework.rsp
+[282/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.ForUI.rsp
+[283/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.ScanRules.rsp
+[293/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Editor.Tools.rsp
+[294/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Grammar.rsp
+[295/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.Editor.rsp
+[296/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Parsers.rsp
+[297/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Serializers.rsp
+[298/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.UI.rsp
+[299/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.QGUI.rsp
+[300/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Demo.rsp
+[301/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Backend.rsp
+[302/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Suggestors.rsp
+[303/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Extras.rsp
+[304/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Editor.rsp
+[305/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.UI.Analytics.rsp
+[306/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Editor.Tests.rsp
+[307/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.God.Editor.Tests.rsp
+[308/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.Editor.Tests.rsp
+[309/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.PlayMode.Tests.rsp
+[310/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/com.rlabrecque.steamworks.net.editor.rsp
+[311/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.DocCodeSamples.rsp
+[312/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.ForUI.Editor.rsp
+[313/549    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Unity.TextMeshPro.Editor.rsp
+[314/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/12611245516693390799.rsp
+[315/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/5225711839270955445.rsp
+[316/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/1372621703420081473.rsp
+[317/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/14811776502145285846.rsp
+[318/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/7691459929876932751.rsp
+[319/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/10937714839473826478.rsp
+[320/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/12331940964169504952.rsp
+[321/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/11886990643505106610.rsp
+[322/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/2819044925309898150.rsp
+[323/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/4548742629711739815.rsp
+[324/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/5068094731376506261.rsp
+[325/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/997739259942172784.rsp
+[326/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/17784773139048635918.rsp
+[327/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/10296267438641890105.rsp
+[328/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/17439210722014908168.rsp
+[329/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/16507700485020262114.rsp
+[330/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/3050411730461426618.rsp
+[331/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/16868173504329741775.rsp
+[332/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/9117878664096592058.rsp
+[333/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/8971629601216688220.rsp
+[334/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/12534682869382200696.rsp
+[335/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/3891313865419556215.rsp
+[336/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/17490164577652285565.rsp
+[337/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/7991877458527446085.rsp
+[338/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/12425149291004098784.rsp
+[339/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/2720798184712974806.rsp
+[340/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/6630985921793501939.rsp
+[341/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/1191125675877671024.rsp
+[342/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/4548105601002893332.rsp
+[343/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/13649132392520114595.rsp
+[344/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/3105537256935888800.rsp
+[345/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/15933012211598790064.rsp
+[346/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/13937618220218904785.rsp
+[347/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/5465071027294452425.rsp
+[348/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/12118716115387493619.rsp
+[349/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/6945528652442523951.rsp
+[350/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/15293703242323877863.rsp
+[351/549    0s] WriteResponseFile Library/Bee/artifacts/rsp/11252949761592040748.rsp
+[352/549    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[352/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.UI.dll (+2 others) [CacheHit b024f9a119a7939c9a5c9429b239eae700000000000000000000000000000006]
+[353/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.UI.dll (+2 others)
+[354/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.TestRunner.dll (+2 others) [CacheHit ceba05182fea1fa2fba996f054a582e400000000000000000000000000000006]
+[356/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.TestRunner.dll (+2 others)
+[360/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/UnityEngine.UI.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.UI.dll, with 159 defines and 272 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[357/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.TestRunner.dll (+2 others) [CacheHit b4abc27f7ae0cef7e3a74d63013d6abc00000000000000000000000000000006]
+[361/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.TestRunner.dll (+2 others)
+[365/549    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.UI.pdb
+[366/549    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.UI.dll
+[367/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/UnityEngine.TestRunner.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.TestRunner.dll, with 155 defines and 262 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[368/549    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.TestRunner.dll
+[369/549    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.TestRunner.pdb
+[366/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.UI.dll (+2 others) [CacheHit b531ad1cdb85b2826ad1298e05618f2a00000000000000000000000000000006]
+[370/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.UI.dll (+2 others)
+[389/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/UnityEditor.TestRunner.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.TestRunner.dll, with 153 defines and 296 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[390/549    0s] CopyFiles Library/ScriptAssemblies/UnityEditor.TestRunner.pdb
+[391/549    0s] CopyFiles Library/ScriptAssemblies/UnityEditor.TestRunner.dll
+[387/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InternalAPIEngineBridge.004.dll (+2 others) [CacheHit 38897c5b24dd4b7375186faecbc4af2000000000000000000000000000000006]
+[392/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InternalAPIEngineBridge.004.dll (+2 others)
+[390/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/com.rlabrecque.steamworks.net.dll (+2 others) [CacheHit adf6991fe908e175030881223ce2edee00000000000000000000000000000006]
+[396/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/com.rlabrecque.steamworks.net.dll (+2 others)
+[391/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.dll (+2 others) [CacheHit f00112f3aab2f5b5079c02775cfb3d8000000000000000000000000000000006]
+[398/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.dll (+2 others)
+[410/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/UnityEditor.UI.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.UI.dll, with 155 defines and 307 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[411/549    0s] CopyFiles Library/ScriptAssemblies/UnityEditor.UI.pdb
+[412/549    0s] CopyFiles Library/ScriptAssemblies/UnityEditor.UI.dll
+[405/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.ForUI.dll (+2 others) [CacheHit 1cdfe9231d9ee8fce1cc54e70b71512d00000000000000000000000000000006]
+[413/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.ForUI.dll (+2 others)
+[408/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/com.rlabrecque.steamworks.net.editor.dll (+2 others) [CacheHit cd9cb6baf7d7d9db4703fd3577d76da100000000000000000000000000000006]
+[417/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/com.rlabrecque.steamworks.net.editor.dll (+2 others)
+[409/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.TestFramework.dll (+2 others) [CacheHit 0ba7d76968dce8dc5c73cb366db1ca0200000000000000000000000000000006]
+[419/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.TestFramework.dll (+2 others)
+[410/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.TextMeshPro.dll (+2 others) [CacheHit 24d345df537d2361c161d6a6568f635200000000000000000000000000000006]
+[421/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.TextMeshPro.dll (+2 others)
+[431/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Unity.InternalAPIEngineBridge.004.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InternalAPIEngineBridge.004.dll, with 154 defines and 274 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[432/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Unity.InputSystem.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.dll, with 165 defines and 274 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[433/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/com.rlabrecque.steamworks.net.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/com.rlabrecque.steamworks.net.dll, with 154 defines and 265 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[434/549    0s] CopyFiles Library/ScriptAssemblies/Unity.InternalAPIEngineBridge.004.dll
+[435/549    0s] CopyFiles Library/ScriptAssemblies/Unity.InternalAPIEngineBridge.004.pdb
+[436/549    0s] CopyFiles Library/ScriptAssemblies/Unity.InputSystem.pdb
+[437/549    0s] CopyFiles Library/ScriptAssemblies/Unity.InputSystem.dll
+[438/549    0s] CopyFiles Library/ScriptAssemblies/com.rlabrecque.steamworks.net.dll
+[439/549    0s] CopyFiles Library/ScriptAssemblies/com.rlabrecque.steamworks.net.pdb
+[428/549    1s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.DocCodeSamples.dll (+2 others) [CacheHit c53a438cc5d4f2b3ddfcdcaae66a1c3a00000000000000000000000000000006]
+[440/549    1s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.DocCodeSamples.dll (+2 others)
+[429/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.UI.Analytics.dll (+2 others) [CacheHit 9ee79226cddf3e833f5cc9e19090e13d00000000000000000000000000000006]
+[442/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.UI.Analytics.dll (+2 others)
+[430/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.ForUI.Editor.dll (+2 others) [CacheHit 894f2aea26e9e8afe6c5c008b71cfb3200000000000000000000000000000006]
+[444/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.ForUI.Editor.dll (+2 others)
+[431/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.TextMeshPro.Editor.dll (+2 others) [CacheHit 417ef514cd7e9eef73985a41ddf4f38900000000000000000000000000000006]
+[446/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.TextMeshPro.Editor.dll (+2 others)
+[448/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Unity.InputSystem.ForUI.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.ForUI.dll, with 154 defines and 275 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[449/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Unity.TextMeshPro.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Unity.TextMeshPro.dll, with 155 defines and 275 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[450/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Unity.InputSystem.TestFramework.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.TestFramework.dll, with 156 defines and 267 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[451/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/com.rlabrecque.steamworks.net.editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/com.rlabrecque.steamworks.net.editor.dll, with 152 defines and 300 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[452/549    2s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Editor.Tools.dll (+2 others)
+[453/549    0s] CopyFiles Library/ScriptAssemblies/Unity.InputSystem.ForUI.pdb
+[454/549    0s] CopyFiles Library/ScriptAssemblies/Unity.InputSystem.ForUI.dll
+[455/549    0s] CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.dll
+[456/549    0s] CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.pdb
+[457/549    2s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.QGUI.dll (+2 others)
+[458/549    0s] CopyFiles Library/ScriptAssemblies/com.rlabrecque.steamworks.net.editor.pdb
+[459/549    0s] CopyFiles Library/ScriptAssemblies/com.rlabrecque.steamworks.net.editor.dll
+[460/549    0s] CopyFiles Library/ScriptAssemblies/Unity.InputSystem.TestFramework.pdb
+[461/549    0s] CopyFiles Library/ScriptAssemblies/Unity.InputSystem.TestFramework.dll
+[462/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/UnityEditor.UI.Analytics.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.UI.Analytics.dll, with 152 defines and 309 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[463/549    0s] CopyFiles Library/ScriptAssemblies/UnityEditor.UI.Analytics.dll
+[464/549    0s] CopyFiles Library/ScriptAssemblies/UnityEditor.UI.Analytics.pdb
+[465/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Unity.InputSystem.ForUI.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.ForUI.Editor.dll, with 152 defines and 310 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[466/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Unity.InputSystem.DocCodeSamples.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.DocCodeSamples.dll, with 152 defines and 300 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[467/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Unity.TextMeshPro.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Unity.TextMeshPro.Editor.dll, with 152 defines and 309 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[468/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/QFSW.QC.Editor.Tools.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Editor.Tools.dll, with 152 defines and 308 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[469/549    0s] CopyFiles Library/ScriptAssemblies/Unity.InputSystem.ForUI.Editor.pdb
+[470/549    0s] CopyFiles Library/ScriptAssemblies/Unity.InputSystem.ForUI.Editor.dll
+[471/549    0s] CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.Editor.pdb
+[472/549    0s] CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.Editor.dll
+[473/549    0s] CopyFiles Library/ScriptAssemblies/Unity.InputSystem.DocCodeSamples.dll
+[474/549    0s] CopyFiles Library/ScriptAssemblies/Unity.InputSystem.DocCodeSamples.pdb
+[475/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Editor.Tools.dll
+[476/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Editor.Tools.pdb
+[477/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/QFSW.QC.QGUI.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.QGUI.dll, with 152 defines and 308 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[478/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.QGUI.pdb
+[479/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.QGUI.dll
+[480/549    1s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.dll (+2 others)
+[465/549    1s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.God.dll (+2 others) [CacheHit 6fdbf352e3811478adec8d53d78d91ad00000000000000000000000000000006]
+[481/549    1s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.God.dll (+2 others)
+[483/549    1s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/QFSW.QC.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.dll, with 154 defines and 276 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[484/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.dll
+[485/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.pdb
+[469/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.God.Editor.dll (+2 others) [CacheHit dc3f9c90140d63f0ae19e30f6b3a53d700000000000000000000000000000006]
+[486/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.God.Editor.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.dll (+2 others) [CacheMiss f1d74a218ff1780c0b68e5277b38962500000000000000000000000000000006]
+[488/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Geurts.GameForge.God.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.God.dll, with 154 defines and 268 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[489/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.God.dll
+[490/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.God.pdb
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.dll (+2 others) [CacheMiss 38b1338eae5a18b3b91e2b4b95dc3a5600000000000000000000000000000006]
+[491/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Geurts.GameForge.God.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.God.Editor.dll, with 152 defines and 308 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[492/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.God.Editor.dll
+[493/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.God.Editor.pdb
+[494/549    2s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.UI.dll (+2 others)
+[495/549    3s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.ScanRules.dll (+2 others)
+[496/549    3s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Suggestors.dll (+2 others)
+[497/549    3s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Serializers.dll (+2 others)
+[498/549    3s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Demo.dll (+2 others)
+[499/549    3s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Extras.dll (+2 others)
+[500/549    3s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Editor.dll (+2 others)
+[501/549    3s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Grammar.dll (+2 others)
+[502/549    3s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Parsers.dll (+2 others)
+[503/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/QFSW.QC.UI.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.UI.dll, with 154 defines and 276 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[504/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.UI.pdb
+[505/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.UI.dll
+[506/549    1s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.dll (+2 others)
+[507/549    1s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.dll (+2 others)
+[508/549    2s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.God.Editor.Tests.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.dll (+2 others) [CacheWrite f1d74a218ff1780c0b68e5277b38962500000000000000000000000000000006]
+[509/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/QFSW.QC.Suggestors.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Suggestors.dll, with 154 defines and 275 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[510/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/QFSW.QC.Serializers.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Serializers.dll, with 154 defines and 275 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[511/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/QFSW.QC.Demo.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Demo.dll, with 154 defines and 276 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[512/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/QFSW.QC.Grammar.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Grammar.dll, with 154 defines and 275 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.dll (+2 others) [CacheWrite 38b1338eae5a18b3b91e2b4b95dc3a5600000000000000000000000000000006]
+[513/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/QFSW.QC.Parsers.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Parsers.dll, with 154 defines and 275 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[514/549    1s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/QFSW.QC.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Editor.dll, with 152 defines and 312 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[515/549    1s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/QFSW.QC.Extras.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.Extras.dll, with 154 defines and 275 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[516/549    1s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/QFSW.QC.ScanRules.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/QFSW.QC.ScanRules.dll, with 154 defines and 275 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[517/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Serializers.pdb
+[518/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Serializers.dll
+[519/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Demo.dll
+[520/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Demo.pdb
+[521/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Suggestors.pdb
+[522/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Suggestors.dll
+[523/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Geurts.GameForge.God.Editor.Tests.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.God.Editor.Tests.dll, with 152 defines and 308 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[524/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Parsers.pdb
+[525/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Parsers.dll
+[526/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Grammar.dll
+[527/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Grammar.pdb
+[528/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Editor.dll
+[529/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Editor.pdb
+[530/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Extras.pdb
+[531/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.Extras.dll
+[532/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.ScanRules.pdb
+[533/549    0s] CopyFiles Library/ScriptAssemblies/QFSW.QC.ScanRules.dll
+[534/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.God.Editor.Tests.pdb
+[535/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.God.Editor.Tests.dll
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.PlayMode.Tests.dll (+2 others) [CacheMiss 71c93bcfddad8a9c4a5f447db78d657100000000000000000000000000000006]
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Editor.dll (+2 others) [CacheMiss f7a3ee4977d6484801829bf5dcf2541200000000000000000000000000000006]
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Backend.dll (+2 others) [CacheMiss 50ad1f5bf908a40d8fb24d3ae435393200000000000000000000000000000006]
+[536/549    1s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Geurts.GameForge.Steam.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.dll, with 154 defines and 269 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.Editor.dll (+2 others) [CacheMiss d7bc09a37900b17b7b2eeb7573c279e700000000000000000000000000000006]
+[537/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.Steam.dll
+[538/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.Steam.pdb
+[539/549    1s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Geurts.GameForge.SaveLoad.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.dll, with 154 defines and 268 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[540/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.SaveLoad.pdb
+[541/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.SaveLoad.dll
+[542/549    1s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.PlayMode.Tests.dll (+2 others)
+[543/549    1s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Backend.dll (+2 others)
+[544/549    1s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Editor.dll (+2 others)
+[545/549    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.Editor.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.PlayMode.Tests.dll (+2 others) [CacheWrite 71c93bcfddad8a9c4a5f447db78d657100000000000000000000000000000006]
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Backend.dll (+2 others) [CacheWrite 50ad1f5bf908a40d8fb24d3ae435393200000000000000000000000000000006]
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Editor.dll (+2 others) [CacheWrite f7a3ee4977d6484801829bf5dcf2541200000000000000000000000000000006]
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.Editor.dll (+2 others) [CacheWrite d7bc09a37900b17b7b2eeb7573c279e700000000000000000000000000000006]
+[546/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Geurts.GameForge.Steam.Backend.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Backend.dll, with 155 defines and 266 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[547/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Geurts.GameForge.Steam.PlayMode.Tests.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.PlayMode.Tests.dll, with 154 defines and 271 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[548/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Geurts.GameForge.Steam.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Editor.dll, with 152 defines and 308 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[549/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Geurts.GameForge.SaveLoad.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.Editor.dll, with 152 defines and 307 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[550/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.Steam.PlayMode.Tests.dll
+[551/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.Steam.PlayMode.Tests.pdb
+[552/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.Steam.Editor.pdb
+[553/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.Steam.Editor.dll
+[554/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.Steam.Backend.dll
+[555/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.Steam.Backend.pdb
+[556/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.SaveLoad.Editor.dll
+[557/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.SaveLoad.Editor.pdb
+[558/549    1s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Editor.Tests.dll (+2 others)
+[559/549    1s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.Editor.Tests.dll (+2 others)
+[560/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Geurts.GameForge.Steam.Editor.Tests.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.Steam.Editor.Tests.dll, with 152 defines and 306 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[561/549    0s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Geurts.GameForge.SaveLoad.Editor.Tests.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Geurts.GameForge.SaveLoad.Editor.Tests.dll, with 152 defines and 303 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[562/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.Steam.Editor.Tests.pdb
+[563/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.Steam.Editor.Tests.dll
+[564/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.SaveLoad.Editor.Tests.dll
+[565/549    0s] CopyFiles Library/ScriptAssemblies/Geurts.GameForge.SaveLoad.Editor.Tests.pdb
+*** Tundra build success (13.48 seconds), 212 items updated, 549 evaluated
+TrimDiskCacheJob: Current cache size 0mb

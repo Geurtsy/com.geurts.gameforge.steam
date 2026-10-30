@@ -1,8 +1,10 @@
 # Explicit achievements, stats and cloud data
 
-**Version:** 0.3.1
+> Candidate 0.4.0: publication and installation are blocked pending current source acceptance. See [the current validation record](AIUsabilityValidation.json). Earlier release results retained in this guide do not certify the candidate.
 
-These optional services are implemented behind the pinned Steamworks.NET adapter. Both switches are off by default. Managed tests and local builds do not establish real-account, achievement-server or cloud synchronization acceptance.
+**Version:** 0.4.0
+
+These optional services are implemented behind the pinned Steamworks.NET adapter. Every service switch is off by default. Managed tests and local builds do not establish real-account, achievement-server or cloud synchronization acceptance.
 
 ## Help and no-code use
 
@@ -30,17 +32,27 @@ Read and write results refer to Steam's local Remote Storage cache. File writes 
 
 Choose one model per file scope: Steam Auto-Cloud for deliberately mapped local game save files, or this explicit Remote Storage API for game-produced bounded payloads. Do not overlap both. Auto-Cloud setup lives in Steamworks and requires your real AppID, deliberate exact save-path mapping, account isolation and quotas. It is not silently configured by this package. [Valve Steam Cloud guide](https://partner.steamgames.com/doc/features/cloud)
 
-Save and Load owns its local envelope, slots, backup, migration and reversible gameplay restoration. Its current API does not export/import complete slot envelopes to cloud. This release supplies a general byte API and authored text transfer, not automatic slot synchronization. A Saved Value text participant can supply game-owned text through authored events, but games must validate their own payload before restoration. Never copy God module settings into cloud, scan persistentDataPath broadly, discard local saves after cloud failure or silently transfer progress between Steam accounts.
+Save and Load owns its local envelope, slots, backup, migration and reversible gameplay restoration. The optional Save and Load 0.5.0 candidate adds explicit slot transfer through God's `IForgeAccountCloudStorage`, without a mandatory Steam package dependency. Its `SaveCloudBinding` references an existing Save Load Binding. Enablement binds the observed account and uploads nothing. Review both copies, then explicitly keep the reviewed local or cloud copy. An import retains the previous local primary as backup and does not restore gameplay. Ordinary Load remains game-controlled. Check the authoritative catalogue before installation; an unreleased candidate is not an available release.
+
+Account-bound reads and writes take a caller-approved `ForgePlatformIdentity`, including create-only writes with no previous revision. A provider/account change rejects that consent before dispatch; it cannot silently bind a missing cloud file to a different account. Never copy God module settings into cloud, scan persistentDataPath broadly, discard local saves after cloud failure or silently transfer progress between accounts.
 
 Preserve local/remote copies on conflict. Re-read before deliberate replacement. A game-specific merge or selection policy must be authored or implemented explicitly. Test offline changes, opt-out, quota/file-count exhaustion, rejected writes, account switching, another device and unknown results with the real game before claiming cloud saves are release-ready.
+
+## Rich presence and client utilities
+
+Enable Rich Presence explicitly in Steam Configuration. Create a Presence Definition using Create → Geurts Game Forge → Steam, author the game's exact keys/values, and assign it to a Rich Presence Binding. Connect Publish to a deliberate game-owned state change and Release to its end. Editing an asset publishes nothing. The returned `IForgeRichPresence.Publish` lease owns only those unchanged fields; disposal preserves other writers and accounts. Uncertain cleanup requires a fresh session before more publication.
+
+Use `steam_display` with a valid published localization token for modern friends-list display. The API checks 1–30 distinct fields, keys below 64 UTF-8 bytes, values below 256 bytes and valid text. No location, level, lobby or join semantics are invented. Presence acceptance describes the client cache, not another player's screen. [Valve presence API](https://partner.steamgames.com/doc/api/ISteamFriends#SetRichPresence), [enhanced rich presence](https://partner.steamgames.com/doc/features/enhancedrichpresence).
+
+Enable Client Utilities explicitly, then add Client Utilities Binding. Its normal UnityEvent/Inspector controls read application/language/build/subscription information, a bounded friend list, and a selected DLC's installed observation. They can request a named overlay page or screenshot. Custom code uses the same `IForgePlatformClient`. These observations do not authenticate users or authorize commerce. Requests report dispatch, not rendered-overlay or saved-screenshot success. No messages, invitations, purchases, installs or screenshot uploads are implemented. See the [feature coverage matrix](FeatureCoverage.md) for the complete boundary.
 
 <!-- GEURTS-RELEASE-CONTEXT:BEGIN -->
 ```json
 {
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.3.1",
+  "packageVersion": "0.4.0",
   "dependencies": {
-    "com.geurts.gameforge.god": "0.39.0",
+    "com.geurts.gameforge.god": "0.40.0",
     "com.unity.inputsystem": "1.20.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   }

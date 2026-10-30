@@ -1,6 +1,8 @@
 # Adding your Steamworks app later
 
-**Version:** 0.3.1
+> Candidate 0.4.0: publication and installation are blocked pending current source acceptance. See [the current validation record](AIUsabilityValidation.json). Earlier release results retained in this guide do not certify the candidate.
+
+**Version:** 0.4.0
 
 No Steamworks partner account or game AppID is required to author local gameplay, prepare optional bindings or create unresolved distribution drafts. Keep Steam in Local development with both optional services off until you deliberately configure the real app. The package never substitutes sample 480 as your product.
 
@@ -16,9 +18,9 @@ The remaining external acceptance includes actual Steam-launched initialization 
 ```json
 {
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.3.1",
+  "packageVersion": "0.4.0",
   "dependencies": {
-    "com.geurts.gameforge.god": "0.39.0",
+    "com.geurts.gameforge.god": "0.40.0",
     "com.unity.inputsystem": "1.20.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   }

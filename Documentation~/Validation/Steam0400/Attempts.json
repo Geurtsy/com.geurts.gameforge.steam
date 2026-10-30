@@ -1,0 +1,63 @@
+{
+  "unityVersion": "6000.6.3f1",
+  "observedPackagePins": {
+    "com.unity.test-framework": "1.8.0",
+    "com.unity.modules.imgui": "1.0.0",
+    "com.unity.modules.uielements": "1.0.0",
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.modules.physics2d": "1.0.0",
+    "com.unity.modules.imageconversion": "1.0.0",
+    "com.unity.modules.screencapture": "1.0.0",
+    "com.unity.inputsystem": "1.20.0",
+    "com.unity.ugui": "2.6.0",
+    "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.modules.unitywebrequest": "1.0.0",
+    "com.geurts.gameforge.god": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#1d7fa6fac5cc91574ee71ec7cce2294b212f0181",
+    "com.geurts.gameforge.steam": "https://github.com/Geurtsy/com.geurts.gameforge.steam.git#c8e2e5bd0e0ab50aefc8366a6f75ea06b0a4766f",
+    "com.geurts.gameforge.saveload": "https://github.com/Geurtsy/com.geurts.gameforge.saveload.git#9bb15be5fd448a2fb05aab96586881f73486da8c",
+    "com.rlabrecque.steamworks.net": "https://github.com/rlabrecque/Steamworks.NET.git?path=/com.rlabrecque.steamworks.net#c21a8f0e31c56ae8707130967faf491f7dd7c0d8"
+  },
+  "attempts": [
+    {
+      "name": "EditMode",
+      "log": "EditMode.log",
+      "outcome": "Stopped after existing graphical confirmation tests failed in headless mode; no completed result XML.",
+      "csharpDiagnostics": [],
+      "compilerBuildSuccessObserved": true,
+      "testResultProduced": false,
+      "localOriginalSha256": "e85de37030f955fed06b3f9f4a1b810900baff766116ec783552a252e6ddaca3",
+      "publishedLogSha256": "40c5daba9193495d442cf13ca53975da510971c08eddb41a36f9347f98cd88ba",
+      "redaction": "Local account/session identifiers only; compilation diagnostics retained. Original full log retained in the isolated fixture."
+    },
+    {
+      "name": "Focused",
+      "log": "Focused.log",
+      "outcome": "Compilation succeeded, then no test progress or result XML for over eight minutes; stopped owned process.",
+      "csharpDiagnostics": [],
+      "compilerBuildSuccessObserved": true,
+      "testResultProduced": false,
+      "localOriginalSha256": "43e2c93f816bc0888b0a6d65a82a970275370d8e2e4bc139498b56c75dd780a7",
+      "publishedLogSha256": "9c25398c7363744d9ce1590c1d25dca62952bff1511741223517c1f1ef573473",
+      "redaction": "Local account/session identifiers only; compilation diagnostics retained. Original full log retained in the isolated fixture."
+    },
+    {
+      "name": "Services",
+      "log": "Services.log",
+      "outcome": "Bounded narrower retry repeated post-compilation stall without result XML; stopped owned process.",
+      "csharpDiagnostics": [],
+      "compilerBuildSuccessObserved": true,
+      "testResultProduced": false,
+      "localOriginalSha256": "afacc67e4926512ca48dfaa5b8a3fe52510e522781421946087dc1168b87c861",
+      "publishedLogSha256": "5d662b08d8558e50afaca5cc8c250e1c5d3e8efec4b04f022de29823763ce444",
+      "redaction": "Local account/session identifiers only; compilation diagnostics retained. Original full log retained in the isolated fixture."
+    }
+  ],
+  "finalSourceRetestRequired": true,
+  "notes": [
+    "Final source restores original punctuation and adds cloud participant schema downgrade protection with an unexecuted regression. Exact final source compilation/test acceptance is pending.",
+    "Headless runs cannot certify rendered light/dark/narrow/high-DPI authoring and native input.",
+    "Quantum Console was copied unchanged from private compatibility profile QC-2.6.7-private-Unity6000.6-compat03; its source record has publicationAuthorized=false.",
+    "No partner/native calls, Steam cloud uploads, release promotion or live consumer updates occurred."
+  ]
+}

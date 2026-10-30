@@ -1,5 +1,7 @@
-# Getting started with Steam 0.3.1
-Use Windows x64, Unity 6000.6.3f1 or newer and a matching Mono or IL2CPP Windows x64 scripting backend. Install God 0.39.0 or newer, its licensed Odin Inspector and Quantum Console prerequisites, and validated local Commandments 0.51.0 or newer. This package requires no other Forge peer. Adopt published immutable package sources manually; do not use a moving branch for consumer installation.
+# Getting started with Steam 0.4.0
+
+> Candidate 0.4.0: publication and installation are blocked pending current source acceptance. See [the current validation record](AIUsabilityValidation.json). Earlier release results retained in this guide do not certify the candidate.
+Use Windows x64, Unity 6000.6.3f1 or newer and a matching Mono or IL2CPP Windows x64 scripting backend. Install God 0.40.0 or newer, its licensed Odin Inspector and Quantum Console prerequisites, and validated local Commandments 0.51.0 or newer. This package requires no other Forge peer. Adopt published immutable package sources manually; do not use a moving branch for consumer installation.
 
 1. In Package Manager, add the official project dependency `https://github.com/rlabrecque/Steamworks.NET.git?path=/com.rlabrecque.steamworks.net#c21a8f0e31c56ae8707130967faf491f7dd7c0d8`. This is a project-level Git dependency, never a nested Git dependency in this brick's package.json.
 2. Wait for successful compilation. The vendor import hook may add STEAMWORKS_NET and create a missing project-root steam_appid.txt containing 480. These are vendor development side effects; neither enables Forge's native mode nor identifies your game. Existing files are preserved.
@@ -20,11 +22,11 @@ Import the optional Local Preparation sample through Package Manager for a cache
 {
   "packageId": "com.geurts.gameforge.steam",
   "dependencies": {
-    "com.geurts.gameforge.god": "0.39.0",
+    "com.geurts.gameforge.god": "0.40.0",
     "com.unity.inputsystem": "1.20.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   },
-  "packageVersion": "0.3.1"
+  "packageVersion": "0.4.0"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

@@ -22,11 +22,12 @@
     "Documentation~/OptionalServices.md",
     "Documentation~/Distribution.md",
     "Documentation~/SteamworksOnboarding.md",
-    "Documentation~/SteamReadiness.md"
+    "Documentation~/SteamReadiness.md",
+    "Documentation~/FeatureCoverage.md"
   ],
-  "packageVersion": "0.3.1",
+  "packageVersion": "0.4.0",
   "schemaVersion": "1.0.0",
-  "previousVersion": "0.3.0",
+  "previousVersion": "0.3.1",
   "packageId": "com.geurts.gameforge.steam",
   "integrationRecipes": [
     {

@@ -28,6 +28,10 @@ namespace Geurts.GameForge.Steam
         public bool enableAchievements;
         [ForgeSection("Optional services"), BoxGroup("Optional services/Values", false), Tooltip("Use explicit Remote Storage transfers. Do not also configure Auto-Cloud over the same files. Local saves and God settings are never uploaded automatically.")]
         public bool enableRemoteStorage;
+        [ForgeSection("Optional services"), BoxGroup("Optional services/Values", false), Tooltip("Enable explicit authored rich-presence publications. Nothing is published automatically; game states and localization tokens remain game-owned.")]
+        public bool enableRichPresence;
+        [ForgeSection("Optional services"), BoxGroup("Optional services/Values", false), Tooltip("Enable bounded friends/app/DLC observations and explicit overlay/screenshot controls. No chat, purchase, content installation or upload is performed.")]
+        public bool enableClientUtilities;
         [ForgeSection("Optional services"), BoxGroup("Optional services/Values", false), Tooltip("Stable lower_snake_case game namespace, at most 48 characters. Changing it does not migrate another namespace or account.")]
         public string cloudNamespace = "game_save";
         [ForgeSection("Optional services"), BoxGroup("Optional services/Values", false), Tooltip("Maximum complete cloud payload per operation, 1 byte to 16 MiB. Actual Steam quota may be smaller.")]

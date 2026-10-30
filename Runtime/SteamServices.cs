@@ -96,7 +96,7 @@ namespace Geurts.GameForge.Steam
     }
 
     /// <summary>Account-bound optional services. Local mode never resolves the adapter or loads a native DLL.</summary>
-    internal sealed class SteamServices : IForgeAchievements, IForgeCloudStorage, IDisposable
+    internal sealed class SteamServices : IForgeAchievements, IForgeAccountCloudStorage, IDisposable
     {
         private readonly Func<ISteamServicesBackend> _backend;
         private readonly SteamConfiguration _configuration;
@@ -191,11 +191,41 @@ namespace Geurts.GameForge.Steam
             name = _configuration.cloudNamespace + "__" + fileId + ".gfg";
             return null;
         }
+        /// <summary>Observes the actual current cloud account without enabling a service or starting Steam.</summary>
+        public ForgePlatformValue<ForgePlatformIdentity> GetCloudAccount()
+        {
+            var issue = Cloud("account_probe", out _, out string account, out _, out _);
+            return new ForgePlatformValue<ForgePlatformIdentity>(issue ?? Result(FORGE_PLATFORM_OPERATION.SUCCEEDED, "Current account and cloud opt-in observed; no transfer requested."),
+                issue == null ? new ForgePlatformIdentity("steam", account) : null);
+        }
+        /// <summary>Reads for exactly the account the caller approved; cached persona names are not used as identity.</summary>
+        public Task<ForgeCloudRead> ReadForAccountAsync(string fileId, ForgePlatformIdentity account, CancellationToken cancellation = default)
+        {
+            var issue = ApprovedAccount(account);
+            return issue == null ? ReadForAccount(fileId, account, cancellation) : Task.FromResult(new ForgeCloudRead(issue));
+        }
+        /// <summary>Binds create-only and replacement writes to approved identity before entering the guarded operation.</summary>
+        public Task<ForgePlatformResult> WriteForAccountAsync(string fileId, byte[] bytes, ForgePlatformIdentity account, ForgeCloudRevision expected = null, CancellationToken cancellation = default)
+        {
+            var issue = ApprovedAccount(account);
+            return issue == null ? WriteForAccount(fileId, bytes, expected, account, cancellation) : Task.FromResult(issue);
+        }
+        /// <summary>Rechecks native account immediately on the same main thread used for dispatch.</summary>
+        private ForgePlatformResult ApprovedAccount(ForgePlatformIdentity approved)
+        {
+            var current = GetCloudAccount();
+            if (!current.Result.Succeeded) return current.Result;
+            return approved == null || approved.ProviderId != "steam" || approved.UserId != current.Value.UserId
+                ? Result(FORGE_PLATFORM_OPERATION.ACCOUNT_CHANGED, "Cloud account differs from explicit opt-in. Disable, review the new account and enable again; no transfer occurred.") : null;
+        }
         /// <inheritdoc/>
-        public async Task<ForgeCloudRead> ReadAsync(string fileId, CancellationToken cancellation = default)
+        public Task<ForgeCloudRead> ReadAsync(string fileId, CancellationToken cancellation = default) => ReadForAccount(fileId, null, cancellation);
+        /// <summary>Freezes the approved account at the same native observation that starts the read.</summary>
+        private async Task<ForgeCloudRead> ReadForAccount(string fileId, ForgePlatformIdentity approved, CancellationToken cancellation)
         {
             var issue = Cloud(fileId, out var backend, out string account, out string name, out _);
             if (issue != null) return new ForgeCloudRead(issue);
+            if (approved != null && (approved.ProviderId != "steam" || approved.UserId != account)) return new ForgeCloudRead(Result(FORGE_PLATFORM_OPERATION.ACCOUNT_CHANGED, "Account changed before cloud read dispatch."));
             if (cancellation.IsCancellationRequested) return new ForgeCloudRead(Result(FORGE_PLATFORM_OPERATION.CANCELLED, "Cancelled before cloud dispatch."));
             if (_cloudBusy) return new ForgeCloudRead(Result(FORGE_PLATFORM_OPERATION.BUSY, "An owned cloud operation is pending."));
             _cloudBusy = true;
@@ -218,10 +248,14 @@ namespace Geurts.GameForge.Steam
                 new ForgeCloudRevision("steam", account, name, after.Timestamp, after.Length, Hash(completion.Bytes)));
         }
         /// <inheritdoc/>
-        public async Task<ForgePlatformResult> WriteAsync(string fileId, byte[] bytes, ForgeCloudRevision expected = null, CancellationToken cancellation = default)
+        public Task<ForgePlatformResult> WriteAsync(string fileId, byte[] bytes, ForgeCloudRevision expected = null, CancellationToken cancellation = default)
+            => WriteForAccount(fileId, bytes, expected, null, cancellation);
+        /// <summary>Retains the approved account throughout review, quota recheck, dispatch and callback completion.</summary>
+        private async Task<ForgePlatformResult> WriteForAccount(string fileId, byte[] bytes, ForgeCloudRevision expected, ForgePlatformIdentity approved, CancellationToken cancellation)
         {
             var issue = Cloud(fileId, out var backend, out string account, out string name, out ulong quota);
             if (issue != null) return issue;
+            if (approved != null && (approved.ProviderId != "steam" || approved.UserId != account)) return Result(FORGE_PLATFORM_OPERATION.ACCOUNT_CHANGED, "Account changed before cloud write review.");
             if (bytes == null || bytes.Length > _configuration.maxCloudBytes) return Result(FORGE_PLATFORM_OPERATION.INVALID_REQUEST, "Supply a complete payload within the authored byte limit.");
             if (cancellation.IsCancellationRequested) return Result(FORGE_PLATFORM_OPERATION.CANCELLED, "Cancelled before cloud dispatch.");
             if (_cloudBusy || _cloudUncertain) return Result(FORGE_PLATFORM_OPERATION.BUSY, "Cloud I/O is pending or a prior write is uncertain. Reconcile in a fresh Steam session.");
