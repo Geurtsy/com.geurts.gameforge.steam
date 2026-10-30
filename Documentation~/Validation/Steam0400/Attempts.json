@@ -55,7 +55,7 @@
   ],
   "finalSourceRetestRequired": true,
   "notes": [
-    "Final changes restore original Unicode punctuation in three UI/status source files; the exact final source still needs completed compilation/test acceptance.",
+    "Final source restores original punctuation and adds cloud participant schema downgrade protection with an unexecuted regression. Exact final source compilation/test acceptance is pending.",
     "Headless runs cannot certify rendered light/dark/narrow/high-DPI authoring and native input.",
     "Quantum Console was copied unchanged from private compatibility profile QC-2.6.7-private-Unity6000.6-compat03; its source record has publicationAuthorized=false.",
     "No partner/native calls, Steam cloud uploads, release promotion or live consumer updates occurred."

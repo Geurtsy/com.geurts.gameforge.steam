@@ -2,9 +2,9 @@
 
 God 0.40.0, Steam 0.4.0 and Save and Load 0.5.0 are remote candidates, not released packages. Publication is blocked. Preserve the current catalogue pins and consumer installations.
 
-Implemented source includes account-bound cloud consent, explicit rich presence/client utilities and local-first reviewed slot upload/import. Controlled tests cover no-transfer opt-in, stale local/remote copies, account changes, cancellation, corruption, commit-time local races, backup/no-gameplay-restore and uncertain writes. Those tests compiled in the observed candidates but did not yield completed run results; they are not reported as passing.
+Implemented source includes account-bound cloud consent, explicit rich presence/client utilities and local-first reviewed slot upload/import. Controlled tests cover no-transfer opt-in, stale local/remote copies, account changes, cancellation, corruption, commit-time local races, backup/no-gameplay-restore and uncertain writes. That initial test set compiled in the observed candidates but did not yield completed run results. Final source also adds an unexecuted regression rejecting cloud participant schema downgrades. No current test pass is claimed.
 
-The complete attempt logs and exact dependency pins are in Attempts.json. The first run reached existing graphical confirmation tests that failed in headless mode. The two narrower runs recorded compiler build success with no C# warning/error diagnostic, then stalled before producing result XML. Each owned process was stopped; no run is left executing. The final punctuation repairs require an exact-source rerun.
+The complete attempt logs and exact dependency pins are in Attempts.json. The first run reached existing graphical confirmation tests that failed in headless mode. The two narrower runs recorded compiler build success with no C# warning/error diagnostic, then stalled before producing result XML. Each owned process was stopped; no run is left executing. Final punctuation repairs and cloud schema-downgrade protection require an exact-source compilation/test rerun.
 
 Required remaining checks:
 
