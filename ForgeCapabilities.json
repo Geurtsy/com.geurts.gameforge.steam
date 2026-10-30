@@ -196,7 +196,7 @@
   ],
   "validation": {
     "unityVersion": "6000.6.3f1",
-    "scope": "Candidate validation pending for this release. Earlier release evidence is historical, not evidence for the changed source.",
+    "scope": "Candidate only: see source-bound acceptance record. Compilation observations are retained, but tests did not complete; publication is blocked.",
     "unverified": [
       "Real game AppID/account entitlement, Steam launch/init/identity/callback/shutdown and rendered overlay input.",
       "Published achievement/stat definitions and actual server acknowledgement.",

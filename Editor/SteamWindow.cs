@@ -33,7 +33,7 @@ namespace Geurts.GameForge.Steam.Editor
             DisposeSections(); rootVisualElement.Clear(); ForgeEditorTheme.ApplyToolkit(rootVisualElement);
             rootVisualElement.style.paddingLeft = rootVisualElement.style.paddingRight = 12; rootVisualElement.style.paddingTop = 12;
             var title = new Label("Steam preparation"); title.style.fontSize = 22; title.style.marginBottom = 8; rootVisualElement.Add(title);
-            rootVisualElement.Add(Text("Windows x64 â€¢ Steam services are off by default â€¢ Partner account and AppID can be added later"));
+            rootVisualElement.Add(Text("Windows x64 • Steam services are off by default • Partner account and AppID can be added later"));
             _validation ??= new ForgeAuthoringValidation(EvaluateAuthoring);
             var tabs = new VisualElement(); tabs.style.flexDirection = FlexDirection.Row; tabs.style.flexWrap = Wrap.Wrap; tabs.style.marginTop = 16;
             foreach (string label in new[] { "Overview", "Configuration", "Services", "Distribution", "Validation", "Help" })
@@ -75,7 +75,7 @@ namespace Geurts.GameForge.Steam.Editor
                 section.Controls.Add(new IMGUIContainer(DrawInspector));
                 _save = new Button(Save) { text = "Review and save configuration", name = "steam_save_configuration" }; section.Controls.Add(_save);
                 _saveReason = Text(""); section.Controls.Add(_saveReason);
-                section.Controls.Add(new Button(Reload) { text = "Reload saved configurationâ€¦" }); RefreshGate();
+                section.Controls.Add(new Button(Reload) { text = "Reload saved configuration…" }); RefreshGate();
             }
             else if (_tab == "Validation")
             {
