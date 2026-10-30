@@ -17,11 +17,11 @@ If configuration cannot load, preserve the file and correct it explicitly. If th
 {
   "packageId": "com.geurts.gameforge.steam",
   "dependencies": {
-    "com.geurts.gameforge.god": "0.39.0",
+    "com.geurts.gameforge.god": "0.40.0",
     "com.unity.inputsystem": "1.20.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   },
-  "packageVersion": "0.3.1"
+  "packageVersion": "0.4.0"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

@@ -16,7 +16,7 @@ namespace Geurts.GameForge.Steam.Backend
         /// <returns>The adapter, to be started and disposed by one Forge session.</returns>
         public ISteamBackend Create() => new SteamworksBackend();
     }
-    internal sealed class SteamworksBackend : ISteamBackend, ISteamServicesBackend, ISteamLaunchBackend
+    internal sealed partial class SteamworksBackend : ISteamBackend, ISteamServicesBackend, ISteamLaunchBackend
     {
         private readonly List<IDisposable> _callbacks = new List<IDisposable>();
         private bool _owned, _disposed;

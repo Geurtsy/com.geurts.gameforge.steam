@@ -18,6 +18,7 @@ namespace Geurts.GameForge.Steam
         private readonly Func<bool> _isEditor;
         private readonly Action _quit;
         private SteamServices _services;
+        private SteamClientServices _clientServices;
         private ISteamBackend _backend;
         private IDisposable _guard;
         private GameObject _host;
@@ -36,11 +37,13 @@ namespace Geurts.GameForge.Steam
         internal void Start(SteamConfiguration configuration, bool runtime, string configurationError = null)
         {
             if (_started) throw new InvalidOperationException("The session has already started."); _started = true;
-            if (_context.TryGet<IForgePlatformStatus>(out _) || _context.TryGet<IForgePlatformIdentity>(out _) || _context.TryGet<IForgeAchievements>(out _) || _context.TryGet<IForgeCloudStorage>(out _))
+            if (_context.TryGet<IForgePlatformStatus>(out _) || _context.TryGet<IForgePlatformIdentity>(out _) || _context.TryGet<IForgeAchievements>(out _) || _context.TryGet<IForgeCloudStorage>(out _) || _context.TryGet<IForgeAccountCloudStorage>(out _) || _context.TryGet<IForgeRichPresence>(out _) || _context.TryGet<IForgePlatformClient>(out _))
                 throw new InvalidOperationException("A platform provider already owns the neutral contracts. Stop the conflicting owner explicitly.");
             _context.Provide<IForgePlatformStatus>(this); _context.Provide<IForgePlatformIdentity>(this);
             _services = new SteamServices(configuration, () => _pumping && !_stopped ? _backend as ISteamServicesBackend : null);
-            _context.Provide<IForgeAchievements>(_services); _context.Provide<IForgeCloudStorage>(_services);
+            _context.Provide<IForgeAchievements>(_services); _context.Provide<IForgeCloudStorage>(_services); _context.Provide<IForgeAccountCloudStorage>(_services);
+            _clientServices = new SteamClientServices(configuration, () => _pumping && !_stopped ? _backend as ISteamClientBackend : null);
+            _context.Provide<IForgeRichPresence>(_clientServices); _context.Provide<IForgePlatformClient>(_clientServices);
             string finding = configurationError ?? configuration?.Validate() ?? "Steam configuration is unavailable.";
             if (!string.IsNullOrEmpty(finding)) { State(FORGE_PLATFORM_AVAILABILITY.FAILED, finding); return; }
             if (!runtime || configuration.mode == STEAM_EXECUTION_MODE.LOCAL_DEVELOPMENT)
@@ -112,6 +115,7 @@ namespace Geurts.GameForge.Steam
             if (_overlay != FORGE_PLATFORM_FACT.UNKNOWN) _context.Publish(new ForgePlatformOverlayChanged("steam", FORGE_PLATFORM_FACT.UNKNOWN));
             _overlay = FORGE_PLATFORM_FACT.UNKNOWN;
             var failures = new List<Exception>();
+            try { _clientServices?.Dispose(); } catch (Exception error) { failures.Add(error); }
             try { _services?.Dispose(); } catch (Exception error) { failures.Add(error); }
             if (_backend != null)
             {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 — 2026-10-30
+
+- Add opt-in authored rich presence, bounded friends/application/DLC observations, overlay and screenshot controls, and account-bound cloud operations on the existing owned session.
+- God 0.40.0 neutral capability minimum; no mandatory peer dependency.
+- Candidate acceptance is recorded separately; native Steam and server synchronization remain unverified.
+
 ## 0.3.1 - 2026-10-23
 
 - Publish marker/assembly setup and exact isolated configuration-test steps.
@@ -7,12 +13,12 @@
 - Publish reproducible disposable recipe setup and workflow test instructions.
 - Add concise task-based reading routes and preserve current installation, consent and compatibility boundaries.
 
-## 0.3.0 — 2026-10-13
+## 0.3.0 â€” 2026-10-13
 - Windows x64 preparation accepts Mono and IL2CPP through the shared configuration, build and artifact gates, with an explicit match between saved Steam configuration and the selected Build Profile.
 - Customer receipts record the actual selected backend and current package version; unsupported labels and prior-version receipts remain rejected.
 - Retains local mode by default and separate native/account/service/depot acceptance.
 
-## 0.2.0 — 2026-10-12
+## 0.2.0 â€” 2026-10-12
 
 - Add guarded customer-player launch and optional pre-init Steam restart, rejecting customer-mode Editor Play and sample AppID 480.
 - Add explicit achievement/stat bindings with server-storage acknowledgement, and bounded account-qualified Remote Storage reads/writes with create-only or reviewed replacement, quota checks and truthful uncertain outcomes.
@@ -22,7 +28,7 @@
 - Validate 56 Steam Editor tests plus one literal integration recipe, three PlayMode passes with one optional Diagnostics skip, and 11 Windows local player checks. Native desktop evidence is separately scoped in AIUsabilityValidation.json.
 - Real Steam account/AppID, launch/overlay, achievement-server/cloud synchronization, customer artifacts and depot installation acceptance remain unverified. Cloud transfers use explicit game payloads; automatic Save and Load slot synchronization is outside this release.
 
-## 0.1.2 — 2026-10-11
+## 0.1.2 â€” 2026-10-11
 
 - Validate saved Steam configuration before use or writes without activating native Steam.
 - Complete missing public API contracts, serialized field guidance and safe internal naming conventions.
