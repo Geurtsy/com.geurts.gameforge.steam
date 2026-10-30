@@ -1,5 +1,7 @@
 # SteamPipe preparation and customer artifact gate
 
+> Candidate 0.4.0: publication and installation are blocked pending current source acceptance. See [the current validation record](AIUsabilityValidation.json). Earlier release results retained in this guide do not certify the candidate.
+
 **Version:** 0.4.0
 
 This release prepares preview-only drafts. It does not log in, run steamcmd, upload content, create Steamworks objects or set a branch live. Real Steam distribution remains unverified until a partner account, game AppID, depot and actual test installation exist.

@@ -1,5 +1,7 @@
 # Steam feature coverage
 
+> Candidate 0.4.0: publication and installation are blocked pending current source acceptance. See [the current validation record](AIUsabilityValidation.json). Earlier release results retained in this guide do not certify the candidate.
+
 **Version:** 0.4.0
 
 Audit date: 30 October 2026. This is a candidate implementation inventory, not a claim of full Steamworks support or released availability. The authoritative catalogue remains the installation source. Native Steam account, rendered client and server/device acceptance remain unverified.

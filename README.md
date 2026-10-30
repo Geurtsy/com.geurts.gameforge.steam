@@ -1,5 +1,7 @@
 ## Windows x64 Steam preparation
 
+> Candidate 0.4.0: publication and installation are blocked pending current source acceptance. See [the current validation record](Documentation~/AIUsabilityValidation.json). Earlier release results retained in this guide do not certify the candidate.
+
 Release 0.4.0 adds explicit rich presence, bounded client/friend/DLC observations, overlay and screenshot requests, and account-bound cloud consent on the existing Windows x64 session. Customer launch, explicit achievement/stat actions, bounded account-qualified Remote Storage and preview-only SteamPipe drafts remain available. Keep local development while no Steamworks partner account or AppID exists. Real Steam launch, overlay, server/cloud and depot acceptance remain unverified.
 
 Inspect the [feature coverage matrix](Documentation~/FeatureCoverage.md). Start with [onboarding later](Documentation~/SteamworksOnboarding.md), [optional services](Documentation~/OptionalServices.md) and [distribution preparation](Documentation~/Distribution.md). Cloud transfers operate on explicit game data; this release does not automatically synchronize Save and Load slots.

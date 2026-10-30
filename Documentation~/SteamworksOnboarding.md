@@ -1,5 +1,7 @@
 # Adding your Steamworks app later
 
+> Candidate 0.4.0: publication and installation are blocked pending current source acceptance. See [the current validation record](AIUsabilityValidation.json). Earlier release results retained in this guide do not certify the candidate.
+
 **Version:** 0.4.0
 
 No Steamworks partner account or game AppID is required to author local gameplay, prepare optional bindings or create unresolved distribution drafts. Keep Steam in Local development with both optional services off until you deliberately configure the real app. The package never substitutes sample 480 as your product.

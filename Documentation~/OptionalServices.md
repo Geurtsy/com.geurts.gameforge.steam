@@ -1,5 +1,7 @@
 # Explicit achievements, stats and cloud data
 
+> Candidate 0.4.0: publication and installation are blocked pending current source acceptance. See [the current validation record](AIUsabilityValidation.json). Earlier release results retained in this guide do not certify the candidate.
+
 **Version:** 0.4.0
 
 These optional services are implemented behind the pinned Steamworks.NET adapter. Every service switch is off by default. Managed tests and local builds do not establish real-account, achievement-server or cloud synchronization acceptance.

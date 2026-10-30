@@ -1,9 +1,11 @@
 # Steam compatibility and evidence
 
+> Candidate 0.4.0: publication and installation are blocked pending current source acceptance. See [the current validation record](AIUsabilityValidation.json). Earlier release results retained in this guide do not certify the candidate.
+
 | Boundary | Selected profile |
 |---|---|
 | Unity | 6000.6.3f1, C# 9 / .NET Standard 2.1 |
-| Runtime | Windows x64, Mono or IL2CPP; High managed stripping local acceptance; other platforms and real native Steam acceptance unverified |
+| Runtime | Windows x64, Mono or IL2CPP implementation; current candidate High-stripping/player acceptance pending; other platforms and real native Steam acceptance unverified |
 | Wrapper | Steamworks.NET 2025.164.1, SDK 1.64 |
 | Source | c21a8f0e31c56ae8707130967faf491f7dd7c0d8, official rlabrecque/Steamworks.NET UPM subdirectory |
 | Native asset | Plugins/steam_api64.dll, PE AMD64, 317080 bytes |
