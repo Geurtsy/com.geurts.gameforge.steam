@@ -122,19 +122,22 @@ namespace Geurts.GameForge.Steam.Editor.Tests
                 () => throw new InvalidOperationException("Duplicate guard")), "com.geurts.gameforge.nextsharedtest");
             // Remove the prior provider's capability through its ordinary owner context before replacement.
             _registry.SetEnabled(shared.Id, false); _registry.Register(next); next.Session.Start(Native(), true);
-            nativeOwner.Dispose(); next.Session.Tick();
+            source.OnDispose = () => Assert.That(next.Session.Snapshot.NativeSessionReady, Is.False, "Cached readiness must clear before SDK shutdown.");
+            nativeOwner.Dispose();
             Assert.That(next.Session.Snapshot.Availability, Is.EqualTo(FORGE_PLATFORM_AVAILABILITY.FAILED));
             Assert.That(next.Session.TryGetIdentity(out _), Is.False); Assert.That(source.Disposes, Is.EqualTo(1));
+            next.Session.Tick();
         }
         /// <summary>Managed source used to test module cooperation without an SDK.</summary>
         private sealed class SharedSource : IForgeNativeSessionSource
         {
             internal int Pumps, Disposes;
+            internal Action OnDispose;
             public ForgeNativeSessionContext Context { get; } = new ForgeNativeSessionContext("steam", "480", "77", true);
             /// <summary>Records one shared dispatch.</summary>
             public void Pump() { Pumps++; }
             /// <summary>Records final native-owner shutdown.</summary>
-            public void Dispose() { Disposes++; }
+            public void Dispose() { Disposes++; OnDispose?.Invoke(); }
         }
         /// <summary>Exercises the real SteamSession's shared-backend boundary using a managed lease.</summary>
         private sealed class SharedBackend : ISteamBackend, ISteamSharedNativeBackend
@@ -142,14 +145,17 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             private readonly ForgeNativeSessionLease _lease;
             public event Action<SteamObservation> ObservationChanged { add { } remove { } }
             public event Action<bool> OverlayChanged { add { } remove { } }
+            public event Action<string> NativeSessionWithdrawn;
             /// <summary>Captures an already shared test context.</summary>
-            internal SharedBackend(ForgeNativeSessionLease lease) { _lease = lease; }
+            internal SharedBackend(ForgeNativeSessionLease lease) { _lease = lease; _lease.Invalidated += Withdrawn; }
+            /// <summary>Forwards cached invalidation before the native driver is released.</summary>
+            private void Withdrawn() { NativeSessionWithdrawn?.Invoke(_lease.Reason); }
             /// <summary>Returns cached identity without native initialization.</summary>
             public SteamObservation Start(uint expectedAppId) => new SteamObservation(new ForgePlatformIdentity("steam", _lease.Context.AccountId), true, false);
             /// <summary>Uses the real managed callback arbitration.</summary>
             public void Pump() { _lease.Pump(Time.frameCount); }
             /// <summary>Releases only the consumer lease.</summary>
-            public void Dispose() { _lease.Dispose(); }
+            public void Dispose() { _lease.Invalidated -= Withdrawn; _lease.Dispose(); }
         }
         private sealed class Token : IDisposable { private readonly Action _dispose; internal Token(Action dispose) { _dispose = dispose; } public void Dispose() => _dispose(); }
         private sealed class Harness : IBrick

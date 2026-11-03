@@ -25,6 +25,7 @@ namespace Geurts.GameForge.Steam.Backend
         private ForgeNativeSessionLease _lease;
         public event Action<SteamObservation> ObservationChanged;
         public event Action<bool> OverlayChanged;
+        public event Action<string> NativeSessionWithdrawn;
         /// <summary>Initializes in the selected development/customer context and retains owned callbacks after success.</summary>
         /// <param name="expectedAppId">Expected explicit development or real customer AppID.</param>
         /// <returns>The actual native observations.</returns>
@@ -170,7 +171,12 @@ namespace Geurts.GameForge.Steam.Backend
             /// <summary>Retains the owning adapter until withdrawal.</summary>
             internal CallbackLifetime(SteamworksBackend backend) { _backend = backend; }
             /// <summary>Detaches every SDK registration before the native owner shuts down.</summary>
-            public void Dispose() { var backend = _backend; _backend = null; backend?.CloseCallbacks(); }
+            public void Dispose()
+            {
+                var backend = _backend; _backend = null; if (backend == null) return;
+                try { backend.CloseCallbacks(); }
+                finally { backend.NativeSessionWithdrawn?.Invoke(backend._lease?.Reason ?? "The shared native owner stopped."); }
+            }
         }
     }
 }
