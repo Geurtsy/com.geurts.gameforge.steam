@@ -75,7 +75,7 @@ namespace Geurts.GameForge.Steam
         {
             if (!_pumping || _stopped) return;
             try { _backend.Pump(); _services?.Tick(); }
-            catch (Exception error) { Cleanup(); State(FORGE_PLATFORM_AVAILABILITY.FAILED, "Steam callback pump failed: " + error.Message + ". A fresh process is required for another test." + (CleanupFailure == null ? "" : " Cleanup: " + CleanupFailure)); if (ForgeLog.CaptureAvailable) ForgeLog.Exception(error, null, "Steam"); }
+            catch (Exception error) { if (_stopped) return; Cleanup(); State(FORGE_PLATFORM_AVAILABILITY.FAILED, "Steam callback pump failed: " + error.Message + ". A fresh process is required for another test." + (CleanupFailure == null ? "" : " Cleanup: " + CleanupFailure)); if (ForgeLog.CaptureAvailable) ForgeLog.Exception(error, null, "Steam"); }
         }
         /// <summary>Clears cached identity and cancels service work synchronously with native-owner withdrawal.</summary>
         private void NativeWithdrawn(string reason)

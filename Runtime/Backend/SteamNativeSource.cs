@@ -17,12 +17,18 @@ namespace Geurts.GameForge.Steam.Backend
         /// <summary>Initializes once after its shared ownership reservation has succeeded.</summary>
         internal void Start(uint appId)
         {
-            _guard = SteamProcessGuard.Acquire();
+            Prepare();
             if (!Packsize.Test()) throw new InvalidOperationException("Steamworks.NET managed packing is incompatible with this process.");
             var result = SteamAPI.InitEx(out string error);
             if (result != ESteamAPIInitResult.k_ESteamAPIInitResult_OK) throw new InvalidOperationException("Steam initialization failed (" + result + "): " + error);
             _initialized = true; Observe();
             if (Context.ApplicationId != appId.ToString(CultureInfo.InvariantCulture)) throw new InvalidOperationException("Observed Steam AppID differs from the configured launch context.");
+        }
+        /// <summary>Acquires the native-attempt guard after reservation, before customer restart or initialization.</summary>
+        internal void Prepare()
+        {
+            if (_disposed || _initialized) throw new InvalidOperationException("The native driver cannot begin another launch attempt.");
+            _guard ??= SteamProcessGuard.Acquire();
         }
         /// <summary>Refreshes cached native facts for managed sharing.</summary>
         private void Observe()

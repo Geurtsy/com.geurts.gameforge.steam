@@ -61,6 +61,14 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             Assert.That(_backend.Pumps, Is.EqualTo(1)); Assert.That(_backend.Disposes, Is.EqualTo(1)); Assert.That(_owner.Session.TryGetIdentity(out _), Is.False);
             _owner.Session.Stop(); _owner.Session.Stop(); Assert.That(_backend.Disposes, Is.EqualTo(1));
         }
+        /// <summary>Preserves an explicit stop when a callback unwinds through its now-invalid native lease.</summary>
+        [Test] public void ExplicitStopDuringPumpKeepsStoppedStatus()
+        {
+            _backend.DuringPump = () => { _owner.Session.Stop(); throw new InvalidOperationException("Stopped callback unwound"); };
+            _owner.Session.Start(Native(), true); _owner.Session.Tick();
+            Assert.That(_owner.Session.Snapshot.Availability, Is.EqualTo(FORGE_PLATFORM_AVAILABILITY.STOPPED));
+            Assert.That(_owner.Session.TryGetIdentity(out _), Is.False); Assert.That(_backend.Disposes, Is.EqualTo(1)); Assert.That(_released, Is.EqualTo(1));
+        }
         /// <summary>Verifies the named lifecycle contract using isolated owned resources.</summary>
         [Test] public void LateCallbacksAfterFailureCannotResurrectCachedReadiness()
         {
@@ -175,9 +183,10 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             event Action<SteamObservation> ISteamBackend.ObservationChanged { add => ObservationChanged += value; remove => ObservationChanged -= value; }
             public event Action<bool> OverlayChanged;
             internal Exception StartFailure, PumpFailure, DisposeFailure;
+            internal Action DuringPump;
             internal int Pumps, Disposes;
             public SteamObservation Start(uint expectedAppId) { if (StartFailure != null) throw StartFailure; return Initial; }
-            public void Pump() { Pumps++; if (PumpFailure != null) throw PumpFailure; }
+            public void Pump() { Pumps++; DuringPump?.Invoke(); if (PumpFailure != null) throw PumpFailure; }
             public void Dispose() { Disposes++; if (DisposeFailure != null) throw DisposeFailure; }
             internal void Observe(SteamObservation observation) => ObservationChanged?.Invoke(observation);
             internal void Overlay(bool active) => OverlayChanged?.Invoke(active);

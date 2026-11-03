@@ -23,6 +23,7 @@ namespace Geurts.GameForge.Steam.Backend
         private float _nextObservation;
         private uint _appId;
         private ForgeNativeSessionLease _lease;
+        private SteamNativeSource _pendingSource;
         public event Action<SteamObservation> ObservationChanged;
         public event Action<bool> OverlayChanged;
         public event Action<string> NativeSessionWithdrawn;
@@ -40,13 +41,17 @@ namespace Geurts.GameForge.Steam.Backend
 #endif
             if (expectedAppId == 0) throw new InvalidOperationException("An explicit Steam AppID is required.");
             var registry = ForgeNativeSessions.RequireRegistry();
-            if (!registry.TryAcquire("steam", expectedAppId.ToString(CultureInfo.InvariantCulture), out _lease))
+            if (_lease == null && !registry.TryAcquire("steam", expectedAppId.ToString(CultureInfo.InvariantCulture), out _lease))
             {
-                var source = new SteamNativeSource();
-                _lease = registry.Reserve("com.geurts.gameforge.steam", "steam", expectedAppId.ToString(CultureInfo.InvariantCulture), source);
-                try { source.Start(expectedAppId); _lease.Activate(); }
+                _pendingSource = new SteamNativeSource();
+                _lease = registry.Reserve("com.geurts.gameforge.steam", "steam", expectedAppId.ToString(CultureInfo.InvariantCulture), _pendingSource);
+            }
+            if (_pendingSource != null)
+            {
+                try { _pendingSource.Start(expectedAppId); _lease.Activate(); _pendingSource = null; }
                 catch { _lease.Dispose(); _lease = null; throw; }
             }
+            if (!_lease.Available || _lease.Context.ApplicationId != expectedAppId.ToString(CultureInfo.InvariantCulture)) throw new InvalidOperationException("The reserved native launch context is no longer available or differs from the requested AppID.");
             _owned = true; _appId = expectedAppId;
             _lease.Own(new CallbackLifetime(this));
             _callbacks.Add(Callback<GameOverlayActivated_t>.Create(value => OverlayChanged?.Invoke(value.m_bActive != 0)));
@@ -64,9 +69,12 @@ namespace Geurts.GameForge.Steam.Backend
         private void Refresh() { if (_owned && !_disposed) ObservationChanged?.Invoke(Read()); }
         public bool RestartIfNecessary(uint appId)
         {
-            if (_owned || _disposed || UnityEngine.Application.isEditor || appId == 0 || appId == 480) throw new InvalidOperationException("Customer restart requires an inactive standalone adapter and a real game AppID.");
-            if (ForgeNativeSessions.RequireRegistry().TryAcquire("steam", appId.ToString(CultureInfo.InvariantCulture), out var existing))
-            { existing.Dispose(); return false; }
+            if (_owned || _disposed || _lease != null || UnityEngine.Application.isEditor || appId == 0 || appId == 480) throw new InvalidOperationException("Customer restart requires an inactive standalone adapter and a real game AppID.");
+            var registry = ForgeNativeSessions.RequireRegistry();
+            if (registry.TryAcquire("steam", appId.ToString(CultureInfo.InvariantCulture), out _lease)) return false;
+            _pendingSource = new SteamNativeSource();
+            _lease = registry.Reserve("com.geurts.gameforge.steam", "steam", appId.ToString(CultureInfo.InvariantCulture), _pendingSource);
+            _pendingSource.Prepare();
             return SteamAPI.RestartAppIfNecessary(new AppId_t(appId));
         }
         private void RequireSession() { if (!_owned || _disposed || _lease?.Available != true) throw new InvalidOperationException(_lease?.Reason ?? "This adapter has no active native lease."); }
@@ -153,7 +161,7 @@ namespace Geurts.GameForge.Steam.Backend
             var failures = new List<Exception>();
             try { CloseCallbacks(); } catch (Exception error) { failures.Add(error); }
             try { _lease?.Dispose(); } catch (Exception error) { failures.Add(error); }
-            _lease = null; _owned = false;
+            _lease = null; _pendingSource = null; _owned = false;
             if (failures.Count > 0) throw new AggregateException("Steam callback/native cleanup failed.", failures);
         }
         /// <summary>Releases registrations while native Steam is still alive, including provider withdrawal.</summary>
