@@ -113,13 +113,13 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             using var nativeOwner = nativeRegistry.Reserve("com.geurts.gameforge.multiplayer", "steam", "480", source); nativeOwner.Activate();
             nativeRegistry.TryAcquire("steam", "480", out var borrowed);
             var shared = new Harness(context => new SteamSession(context, () => new SharedBackend(borrowed), () => null,
-                () => throw new InvalidOperationException("A borrower must not acquire another native guard.")), "com.geurts.gameforge.shared_test");
+                () => throw new InvalidOperationException("A borrower must not acquire another native guard.")), "com.geurts.gameforge.sharedtest");
             _registry.Register(shared); shared.Session.Start(Native(), true); shared.Session.Tick(); nativeOwner.Pump(Time.frameCount);
             Assert.That(shared.Session.Snapshot.NativeSessionReady, Is.True); Assert.That(source.Pumps, Is.EqualTo(1));
             shared.Session.Stop(); Assert.That(source.Disposes, Is.Zero); Assert.That(nativeOwner.Available, Is.True);
             nativeRegistry.TryAcquire("steam", "480", out var nextBorrowed);
             var next = new Harness(context => new SteamSession(context, () => new SharedBackend(nextBorrowed), () => null,
-                () => throw new InvalidOperationException("Duplicate guard")), "com.geurts.gameforge.next_shared_test");
+                () => throw new InvalidOperationException("Duplicate guard")), "com.geurts.gameforge.nextsharedtest");
             // Remove the prior provider's capability through its ordinary owner context before replacement.
             _registry.SetEnabled(shared.Id, false); _registry.Register(next); next.Session.Start(Native(), true);
             nativeOwner.Dispose(); next.Session.Tick();
