@@ -105,6 +105,52 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             Assert.That(_registry.TryGet<IForgePlatformStatus>(out var status), Is.True); Assert.That(status, Is.SameAs(_owner.Session));
         }
         private static SteamConfiguration Native() => new SteamConfiguration { mode = STEAM_EXECUTION_MODE.STEAM_DEVELOPMENT_TEST, developmentAppId = 480 };
+        /// <summary>Checks shared backends skip a second guard and clear platform identity after owner withdrawal.</summary>
+        [Test]
+        public void SharedNativeConsumerPreservesOwnerAndReportsWithdrawal()
+        {
+            using var nativeRegistry = new ForgeNativeSessionRegistry(); var source = new SharedSource();
+            using var nativeOwner = nativeRegistry.Reserve("com.geurts.gameforge.multiplayer", "steam", "480", source); nativeOwner.Activate();
+            nativeRegistry.TryAcquire("steam", "480", out var borrowed);
+            var shared = new Harness(context => new SteamSession(context, () => new SharedBackend(borrowed), () => null,
+                () => throw new InvalidOperationException("A borrower must not acquire another native guard.")), "com.geurts.gameforge.shared_test");
+            _registry.Register(shared); shared.Session.Start(Native(), true); shared.Session.Tick(); nativeOwner.Pump(Time.frameCount);
+            Assert.That(shared.Session.Snapshot.NativeSessionReady, Is.True); Assert.That(source.Pumps, Is.EqualTo(1));
+            shared.Session.Stop(); Assert.That(source.Disposes, Is.Zero); Assert.That(nativeOwner.Available, Is.True);
+            nativeRegistry.TryAcquire("steam", "480", out var nextBorrowed);
+            var next = new Harness(context => new SteamSession(context, () => new SharedBackend(nextBorrowed), () => null,
+                () => throw new InvalidOperationException("Duplicate guard")), "com.geurts.gameforge.next_shared_test");
+            // Remove the prior provider's capability through its ordinary owner context before replacement.
+            _registry.SetEnabled(shared.Id, false); _registry.Register(next); next.Session.Start(Native(), true);
+            nativeOwner.Dispose(); next.Session.Tick();
+            Assert.That(next.Session.Snapshot.Availability, Is.EqualTo(FORGE_PLATFORM_AVAILABILITY.FAILED));
+            Assert.That(next.Session.TryGetIdentity(out _), Is.False); Assert.That(source.Disposes, Is.EqualTo(1));
+        }
+        /// <summary>Managed source used to test module cooperation without an SDK.</summary>
+        private sealed class SharedSource : IForgeNativeSessionSource
+        {
+            internal int Pumps, Disposes;
+            public ForgeNativeSessionContext Context { get; } = new ForgeNativeSessionContext("steam", "480", "77", true);
+            /// <summary>Records one shared dispatch.</summary>
+            public void Pump() { Pumps++; }
+            /// <summary>Records final native-owner shutdown.</summary>
+            public void Dispose() { Disposes++; }
+        }
+        /// <summary>Exercises the real SteamSession's shared-backend boundary using a managed lease.</summary>
+        private sealed class SharedBackend : ISteamBackend, ISteamSharedNativeBackend
+        {
+            private readonly ForgeNativeSessionLease _lease;
+            public event Action<SteamObservation> ObservationChanged { add { } remove { } }
+            public event Action<bool> OverlayChanged { add { } remove { } }
+            /// <summary>Captures an already shared test context.</summary>
+            internal SharedBackend(ForgeNativeSessionLease lease) { _lease = lease; }
+            /// <summary>Returns cached identity without native initialization.</summary>
+            public SteamObservation Start(uint expectedAppId) => new SteamObservation(new ForgePlatformIdentity("steam", _lease.Context.AccountId), true, false);
+            /// <summary>Uses the real managed callback arbitration.</summary>
+            public void Pump() { _lease.Pump(Time.frameCount); }
+            /// <summary>Releases only the consumer lease.</summary>
+            public void Dispose() { _lease.Dispose(); }
+        }
         private sealed class Token : IDisposable { private readonly Action _dispose; internal Token(Action dispose) { _dispose = dispose; } public void Dispose() => _dispose(); }
         private sealed class Harness : IBrick
         {
