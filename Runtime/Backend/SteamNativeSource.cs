@@ -11,6 +11,8 @@ namespace Geurts.GameForge.Steam.Backend
     {
         private IDisposable _guard;
         private bool _initialized, _disposed;
+        private uint _observedApplication;
+        private ulong _observedAccount;
         public ForgeNativeSessionContext Context { get; private set; }
         /// <summary>Initializes once after its shared ownership reservation has succeeded.</summary>
         internal void Start(uint appId)
@@ -27,7 +29,10 @@ namespace Geurts.GameForge.Steam.Backend
         {
             var id = SteamUser.GetSteamID();
             if (!id.IsValid()) throw new InvalidOperationException("Steam returned no valid account identity.");
-            Context = new ForgeNativeSessionContext("steam", SteamUtils.GetAppID().m_AppId.ToString(CultureInfo.InvariantCulture), id.m_SteamID.ToString(CultureInfo.InvariantCulture), SteamUser.BLoggedOn());
+            uint application = SteamUtils.GetAppID().m_AppId; bool connected = SteamUser.BLoggedOn();
+            if (Context != null && _observedApplication == application && _observedAccount == id.m_SteamID && Context.Connected == connected) return;
+            _observedApplication = application; _observedAccount = id.m_SteamID;
+            Context = new ForgeNativeSessionContext("steam", application.ToString(CultureInfo.InvariantCulture), id.m_SteamID.ToString(CultureInfo.InvariantCulture), connected);
         }
         /// <summary>Runs the single native callback pump and updates identity evidence.</summary>
         public void Pump()
