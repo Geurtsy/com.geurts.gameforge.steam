@@ -32,9 +32,9 @@ namespace Geurts.GameForge.Steam.Backend
         {
             if (_owned || _disposed) throw new InvalidOperationException("This adapter cannot be started twice.");
 #if UNITY_EDITOR
-            var source = UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(SteamAPI).Assembly);
+            var wrapper = UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(SteamAPI).Assembly);
             if (UnityEditor.EditorApplication.isCompiling || UnityEditor.EditorApplication.isUpdating || UnityEditor.EditorUtility.scriptCompilationFailed ||
-                source?.source != UnityEditor.PackageManager.PackageSource.Git || source.git?.hash != SteamCompatibility.Commit || source.version != SteamCompatibility.Version)
+                wrapper?.source != UnityEditor.PackageManager.PackageSource.Git || wrapper.git?.hash != SteamCompatibility.Commit || wrapper.version != SteamCompatibility.Version)
                 throw new InvalidOperationException("The current Editor wrapper source/compilation differs from the tested pin. Reconcile and inspect local preparation before a fresh native test.");
 #endif
             if (expectedAppId == 0) throw new InvalidOperationException("An explicit Steam AppID is required.");
