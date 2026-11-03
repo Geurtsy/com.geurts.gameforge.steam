@@ -1,14 +1,14 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.3.1",
+  "packageVersion": "0.4.0",
   "maturity": "pre_release",
   "prerequisites": [
     {
       "id": "com.geurts.gameforge.god",
       "detail": "Exact minimum declared by package.json.",
       "kind": "package",
-      "minimumVersion": "0.39.0",
+      "minimumVersion": "0.43.0",
       "required": true
     },
     {
@@ -137,6 +137,17 @@
         "local_template_and_artifact_policy_tests",
         "native_desktop_check",
         "actual_steam_depot_installation_and_release_unverified"
+      ]
+    },
+    {
+      "id": "shared_native_lifetime",
+      "description": "Managed revocable native-session leases, single-frame pump arbitration and dependent-first shutdown; native Steam acceptance remains unverified.",
+      "implemented": true,
+      "maturity": "pre_release",
+      "provider": "runtime",
+      "operations": [],
+      "validation": [
+        "appid_free_shared_lifetime_tests_pending"
       ]
     }
   ],

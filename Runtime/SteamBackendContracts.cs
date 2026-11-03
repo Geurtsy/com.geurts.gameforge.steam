@@ -29,6 +29,8 @@ namespace Geurts.GameForge.Steam
         /// <summary>Pumps callbacks on the owning main-thread host after successful startup.</summary>
         void Pump();
     }
+    /// <summary>Marks adapters which arbitrate native ownership through God's shared registry before acquiring a process guard.</summary>
+    public interface ISteamSharedNativeBackend { }
     /// <summary>Factory implemented in the optional, version-constrained vendor assembly.</summary>
     public interface ISteamBackendFactory
     {

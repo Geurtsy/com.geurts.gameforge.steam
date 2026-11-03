@@ -51,8 +51,8 @@ namespace Geurts.GameForge.Steam
             try
             {
                 _host = _createHost();
-                _guard = _acquireGuard();
                 _backend = _createBackend() ?? throw new InvalidOperationException("Steam backend factory supplied no adapter. Restore the tested conditional backend; local development remains available.");
+                if (!(_backend is ISteamSharedNativeBackend)) _guard = _acquireGuard();
                 if (customer && configuration.restartViaSteam)
                 {
                     if (!(_backend is ISteamLaunchBackend launch)) throw new InvalidOperationException("The selected backend does not implement the explicit customer restart policy.");

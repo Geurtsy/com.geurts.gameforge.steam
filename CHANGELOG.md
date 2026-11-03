@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 — 2026-11-04
+
+- Add vendor-neutral shared native ownership, revocable consumers, frame-deduplicated callbacks and dependent-first shutdown.
+- Preserve AppID-free local development. Native Steam, accounts/devices and rendered overlay remain unverified.
+
+
 ## 0.3.1 - 2026-10-23
 
 - Publish marker/assembly setup and exact isolated configuration-test steps.
