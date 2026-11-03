@@ -51,14 +51,15 @@ namespace Geurts.GameForge.Steam
             try
             {
                 _host = _createHost();
-                _guard = _acquireGuard();
                 _backend = _createBackend() ?? throw new InvalidOperationException("Steam backend factory supplied no adapter. Restore the tested conditional backend; local development remains available.");
+                if (!(_backend is ISteamSharedNativeBackend)) _guard = _acquireGuard();
                 if (customer && configuration.restartViaSteam)
                 {
                     if (!(_backend is ISteamLaunchBackend launch)) throw new InvalidOperationException("The selected backend does not implement the explicit customer restart policy.");
                     if (launch.RestartIfNecessary(configuration.customerAppId)) { Cleanup(); State(FORGE_PLATFORM_AVAILABILITY.STOPPED, "Steam requested customer relaunch. This process is quitting without native initialization."); _quit(); return; }
                 }
                 _acceptObservations = true;
+                if (_backend is ISteamSharedNativeBackend shared) shared.NativeSessionWithdrawn += NativeWithdrawn;
                 _backend.ObservationChanged += Observe; _backend.OverlayChanged += Overlay;
                 var observation = _backend.Start(customer ? configuration.customerAppId : configuration.developmentAppId);
                 _pumping = true; Observe(observation);
@@ -74,7 +75,13 @@ namespace Geurts.GameForge.Steam
         {
             if (!_pumping || _stopped) return;
             try { _backend.Pump(); _services?.Tick(); }
-            catch (Exception error) { Cleanup(); State(FORGE_PLATFORM_AVAILABILITY.FAILED, "Steam callback pump failed: " + error.Message + ". A fresh process is required for another test." + (CleanupFailure == null ? "" : " Cleanup: " + CleanupFailure)); if (ForgeLog.CaptureAvailable) ForgeLog.Exception(error, null, "Steam"); }
+            catch (Exception error) { if (_stopped) return; Cleanup(); State(FORGE_PLATFORM_AVAILABILITY.FAILED, "Steam callback pump failed: " + error.Message + ". A fresh process is required for another test." + (CleanupFailure == null ? "" : " Cleanup: " + CleanupFailure)); if (ForgeLog.CaptureAvailable) ForgeLog.Exception(error, null, "Steam"); }
+        }
+        /// <summary>Clears cached identity and cancels service work synchronously with native-owner withdrawal.</summary>
+        private void NativeWithdrawn(string reason)
+        {
+            if (_stopped || !_acceptObservations) return;
+            Cleanup(); State(FORGE_PLATFORM_AVAILABILITY.FAILED, reason + (CleanupFailure == null ? "" : " Cleanup: " + CleanupFailure));
         }
         private void Observe(SteamObservation value)
         {
@@ -116,6 +123,7 @@ namespace Geurts.GameForge.Steam
             if (_backend != null)
             {
                 var backend = _backend; _backend = null;
+                try { if (backend is ISteamSharedNativeBackend shared) shared.NativeSessionWithdrawn -= NativeWithdrawn; } catch (Exception error) { failures.Add(error); }
                 try { backend.ObservationChanged -= Observe; backend.OverlayChanged -= Overlay; } catch (Exception error) { failures.Add(error); }
                 try { backend.Dispose(); } catch (Exception error) { failures.Add(error); }
             }

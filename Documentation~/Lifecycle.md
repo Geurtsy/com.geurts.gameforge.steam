@@ -1,10 +1,10 @@
 # Steam lifecycle and recovery
 
-God discovers SteamBrick through its ordinary attributed-brick lifecycle. Editor authoring registers passive cached status. Local development creates no adapter, callback host or native-attempt guard. Explicit native mode first verifies unambiguous retained SCN_BigBang ownership, acquires one process attempt, creates the conditional adapter and attempts initialization once. Actual initialized App ID must match saved developer intent.
+God discovers SteamBrick through its ordinary attributed-brick lifecycle. Editor authoring registers passive cached status. Local development creates no adapter, callback host or native-attempt guard. Explicit native mode verifies unambiguous retained SCN_BigBang ownership and asks God's vendor-neutral native registry for the exact configured AppID. A matching Multiplayer-owned session is borrowed. Otherwise Steam reserves ownership before acquiring the process guard and initializing its module-owned driver. Actual initialized AppID must match saved intent. Neither brick requires the other.
 
 After successful initialization, an owned CTRL_Steam_Runtime remains in SCN_BigBang. Update pumps callbacks independently of simulation time scale, with bounded connectivity/persona refresh. Identity is provider-qualified and lossless text. Native initialized, client connected, identity available, overlay supported and overlay active are independent observations. SDK overlay support is not rendering acceptance. Status/identity inspection and health checks read cached state and never retry native startup.
 
-Partial failures detach every acquired callback, dispose the adapter, destroy the owned host and release guard handles. Shutdown is called only after this adapter acquired a successful session. Stop is idempotent, clears cached identity and invalidates overlay state. Cleanup errors are retained even when Diagnostics is absent; cleanup continues across owned resources. God removes capabilities/subscriptions when the owner stops. A callback pump failure prevents further pumping and requires a fresh process.
+Both modules pump through the same lease with Time.frameCount; God dispatches the native source at most once per frame. Consumer release detaches its callbacks without shutting down another owner's session. Owner withdrawal or account/application change invalidates every lease and closes all registered lobbies/transports/callbacks before SDK shutdown. Shutdown requested inside a callback waits until the callback pump returns. The backend immediately notifies SteamSession to clear cached identity/overlay and cancel service work, without waiting for another tick. Failures retain cleanup details. The process guard still blocks unsafe same-process reinitialization. A module must register all native-dependent resources with its lease.
 
 An attempt marker in the OS temporary directory survives managed reload so an unproven same-process native retry is refused. Scene/domain reload combinations never authorize automatic reacquisition. Start a fresh Editor/player process before another deliberate native test. Existing SteamManager or conflicting imports must be reconciled manually; Forge never shuts down foreign integrations. Do not delete an active process marker to force retry.
 
@@ -17,11 +17,11 @@ If configuration cannot load, preserve the file and correct it explicitly. If th
 {
   "packageId": "com.geurts.gameforge.steam",
   "dependencies": {
-    "com.geurts.gameforge.god": "0.39.0",
+    "com.geurts.gameforge.god": "0.43.0",
     "com.unity.inputsystem": "1.20.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   },
-  "packageVersion": "0.3.1"
+  "packageVersion": "0.4.0"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

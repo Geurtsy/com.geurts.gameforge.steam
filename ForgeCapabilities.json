@@ -1,14 +1,14 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.3.1",
+  "packageVersion": "0.4.0",
   "maturity": "pre_release",
   "prerequisites": [
     {
       "id": "com.geurts.gameforge.god",
       "detail": "Exact minimum declared by package.json.",
       "kind": "package",
-      "minimumVersion": "0.39.0",
+      "minimumVersion": "0.43.0",
       "required": true
     },
     {
@@ -138,6 +138,17 @@
         "native_desktop_check",
         "actual_steam_depot_installation_and_release_unverified"
       ]
+    },
+    {
+      "id": "shared_native_lifetime",
+      "description": "Managed revocable native-session leases, single-frame pump arbitration and dependent-first shutdown; native Steam acceptance remains unverified.",
+      "implemented": true,
+      "maturity": "pre_release",
+      "provider": "runtime",
+      "operations": [],
+      "validation": [
+        "appid_free_managed_lifetime_protocol_and_loopback_tests_passed"
+      ]
     }
   ],
   "operations": [
@@ -172,14 +183,16 @@
   ],
   "validation": {
     "unityVersion": "6000.6.3f1",
-    "scope": "Source-bound owning Editor/recipe checks and shared Windows x64 High-stripped Mono/IL2CPP lifecycle/persistence acceptance on Unity 6000.6.3f1 and 6000.6.5f1. Full account/device/native acceptance retains explicit limits.",
+    "scope": "AppID-free managed lifecycle/protocol, real loopback sockets and generated bootstrap reload tests. Publication readiness is limited to these source changes; no native Steam, player-build or distribution acceptance. Owning tests passed: 67. Full cohort: {'edit': {'total': 612, 'passed': 612, 'failed': 0, 'skipped': 0}, 'play': {'total': 8, 'passed': 8, 'failed': 0, 'skipped': 0}}",
     "unverified": [
       "Real game AppID/account entitlement, Steam launch/init/identity/callback/shutdown and rendered overlay input.",
       "Published achievement/stat definitions and actual server acknowledgement.",
       "Actual Remote Storage quotas, offline/cloud conflicts, account switching, another device and game-owned restoration.",
       "Real customer player artifact, SteamPipe upload, depot installation, private branch and clean-machine acceptance.",
       "Automatic Save and Load slot synchronization, matchmaking and non-Windows platforms.",
-      "Physical input hardware and docking; normal desktop inputs were injected, and 150% evidence covers rendering only."
+      "Physical input hardware and docking; normal desktop inputs were injected, and 150% evidence covers rendering only.",
+      "Real Steam initialization, both native owner orders, callback shutdown, P2P/lobby/invites, separate accounts/devices, overlay and distribution.",
+      "Player builds, stripping, IL2CPP and non-Windows acceptance for these changed sources."
     ]
   }
 }
