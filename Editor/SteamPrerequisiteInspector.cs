@@ -11,7 +11,7 @@ using PackageInfo = UnityEditor.PackageManager.PackageInfo;
 
 namespace Geurts.GameForge.Steam.Editor
 {
-    /// <summary>Passive local admission for the exact tested wrapper; never invokes vendor or native methods.</summary>
+    /// <summary>Passive local admission for the original official or exact centrally admitted maintained wrapper; never invokes vendor or native methods.</summary>
     internal static class SteamPrerequisiteInspector
     {
         internal const string Id = "com.rlabrecque.steamworks.net", Version = "2025.164.1";
@@ -28,9 +28,11 @@ namespace Geurts.GameForge.Steam.Editor
             {
                 var package = PackageInfo.GetAllRegisteredPackages().SingleOrDefault(item => item.name == Id);
                 if (package == null) { detail = "Missing Steamworks.NET. Add the tested immutable source through Package Manager. No Steam client or App ID is required."; return false; }
-                if (package.version != Version || package.source != UnityEditor.PackageManager.PackageSource.Git || package.git?.hash != Commit ||
-                    !(package.packageId ?? "").StartsWith(Id + "@" + Repository + "#", StringComparison.Ordinal))
-                { detail = "Unsupported Steamworks.NET source/version. Preserve the current installation; deliberately reconcile it through Package Manager with the tested " + Version + " Git pin. Forge will not replace it."; return false; }
+                bool official = package.version == Version && package.source == UnityEditor.PackageManager.PackageSource.Git && package.git?.hash == Commit &&
+                    (package.packageId ?? "").StartsWith(Id + "@" + Repository + "#", StringComparison.Ordinal);
+                if (!official && (package.version != "2025.164.2-geurts.1" || package.source != UnityEditor.PackageManager.PackageSource.Git ||
+                    string.IsNullOrEmpty(package.git?.hash) || !MaintainedSourceAdmitted(package.resolvedPath, out detail)))
+                { detail = "Unsupported Steamworks.NET source/version or maintained-profile admission. Preserve the installation; use the original official pin or Compatibility's exact reviewed Windows x64 prepared source. Forge will not replace it."; return false; }
                 string nativePath = "Packages/" + Id + "/Plugins/steam_api64.dll";
                 var copies = paths.Where(path => string.Equals(Path.GetFileName(path), "steam_api64.dll", StringComparison.OrdinalIgnoreCase)).ToArray();
                 string root = Path.GetDirectoryName(UnityEngine.Application.dataPath);
@@ -52,11 +54,31 @@ namespace Geurts.GameForge.Steam.Editor
                 { detail = "Unknown Steam managed participation. Finish imports and successful current compilation, then check prerequisites again."; return false; }
                 var assembly = assemblies[0];
                 if (!HasApi(assembly)) { detail = "Incompatible Steamworks.NET managed API. Restore the tested source and compile successfully."; return false; }
-                detail = "Available locally: Steamworks.NET " + Version + ", SDK 1.64, official Git pin, current managed APIs and Windows x64 native-plugin metadata. Compilation is checked separately; native session, account and overlay are not checked.";
+                detail = "Available locally: Steamworks.NET " + package.version + ", SDK 1.64, " + (official ? "official Git pin" : "Compatibility-admitted maintained Git source") + ", current managed APIs and Windows x64 native-plugin metadata. Compilation is checked separately; native session, account and overlay are not checked.";
                 if (File.Exists(Path.Combine(root, "steam_appid.txt"))) detail += " A development steam_appid.txt exists; it does not enable Steam or identify your game.";
                 return true;
             }
             catch (Exception error) { detail = "Unknown Steam prerequisite evidence: " + error.Message + ". Restore readable package/import metadata and recheck."; return false; }
+        }
+
+        /// <summary>Delegates maintained-source and native target admission to its independent owner; vendor code is never executed.</summary>
+        private static bool MaintainedSourceAdmitted(string sourceRoot, out string detail)
+        {
+            const string profile = "steamworks_net_2025_164_1_unity66_windows_x64";
+            var assemblies = UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies().Where(item => item.GetName().Name == "Geurts.GameForge.Compatibility.Editor").ToArray();
+            var owner = assemblies.Length == 1 ? assemblies[0].GetType("Geurts.GameForge.Compatibility.Editor.CompatibilityPreflight", false) : null;
+            var targetMethod = owner?.GetMethod("InspectNativeRequirements", BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(string) }, null);
+            var validateMethod = owner?.GetMethod("Validate", BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(string), typeof(string) }, null);
+            if (targetMethod == null || validateMethod == null)
+            { detail = "The maintained wrapper requires the current independent Compatibility profile. Prepare and validate it explicitly; the original official pin remains separately supported."; return false; }
+            object target = targetMethod.Invoke(null, new object[] { profile });
+            if (!(target?.GetType().GetProperty("Satisfied")?.GetValue(target) is bool supported) || !supported)
+            { detail = "The maintained wrapper requires Compatibility's verified Windows x64 target and 64-bit Windows Editor."; return false; }
+            object result = validateMethod.Invoke(null, new object[] { profile, sourceRoot });
+            if (!(result?.GetType().GetProperty("Admitted")?.GetValue(result) is bool admitted) || !admitted ||
+                !(result.GetType().GetProperty("AlreadyCompatible")?.GetValue(result) is bool prepared) || !prepared)
+            { detail = "Compatibility did not admit this exact prepared wrapper source. Preserve it and use the central explicit Validate/Prepare flow."; return false; }
+            detail = "Compatibility admitted the exact maintained wrapper source and Windows x64 target."; return true;
         }
 
         internal static bool HasApi(System.Reflection.Assembly assembly)

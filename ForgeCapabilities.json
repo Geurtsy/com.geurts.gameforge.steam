@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.4.0",
+  "packageVersion": "0.4.1",
   "maturity": "pre_release",
   "prerequisites": [
     {
@@ -27,7 +27,7 @@
     },
     {
       "id": "steamworks_net",
-      "detail": "Exact official project Git pin required for prerequisite readiness/native tests; passive local facade compiles without it.",
+      "detail": "Original official 2025.164.1 pin, or exact 2025.164.2-geurts.1 maintained Windows x64 source admitted by independent Compatibility. No implicit vendor replacement; passive facade remains independent.",
       "kind": "external_integration",
       "minimumVersion": "2025.164.1",
       "required": false

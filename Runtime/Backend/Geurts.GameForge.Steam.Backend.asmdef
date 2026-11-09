@@ -1,11 +1,32 @@
 {
   "name": "Geurts.GameForge.Steam.Backend",
   "rootNamespace": "Geurts.GameForge.Steam.Backend",
-  "references": ["Geurts.GameForge.Steam", "Geurts.GameForge.God", "com.rlabrecque.steamworks.net"],
-  "includePlatforms": ["Editor", "WindowsStandalone64"],
+  "references": [
+    "Geurts.GameForge.Steam",
+    "Geurts.GameForge.God",
+    "com.rlabrecque.steamworks.net"
+  ],
+  "includePlatforms": [
+    "Editor",
+    "WindowsStandalone64"
+  ],
   "overrideReferences": true,
   "precompiledReferences": [],
   "autoReferenced": true,
-  "defineConstraints": ["GEURTS_STEAMWORKS_PINNED", "!DISABLESTEAMWORKS"],
-  "versionDefines": [{"name":"com.rlabrecque.steamworks.net","expression":"[2025.164.1]","define":"GEURTS_STEAMWORKS_PINNED"}]
+  "defineConstraints": [
+    "GEURTS_STEAMWORKS_PINNED || GEURTS_STEAMWORKS_GEURTS_UNITY66",
+    "!DISABLESTEAMWORKS"
+  ],
+  "versionDefines": [
+    {
+      "name": "com.rlabrecque.steamworks.net",
+      "expression": "[2025.164.1]",
+      "define": "GEURTS_STEAMWORKS_PINNED"
+    },
+    {
+      "name": "com.rlabrecque.steamworks.net",
+      "expression": "[2025.164.2-geurts.1]",
+      "define": "GEURTS_STEAMWORKS_GEURTS_UNITY66"
+    }
+  ]
 }
