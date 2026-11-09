@@ -5,16 +5,84 @@
   "documentationAuthorityCommit": "da5b8192370eefc288aaf95a30e8c07870709aa8",
   "unityVersion": "6000.6.3f1",
   "publicationReady": false,
-  "passed": 0,
+  "passed": 36,
   "failed": 0,
   "skipped": 0,
-  "examplesCompiled": false,
-  "integrationRecipes": [],
+  "examplesCompiled": true,
+  "integrationRecipes": [
+    {
+      "source": "Tools~/Examples/GameIntegrationRecipe.cs",
+      "compiled": true,
+      "failed": 0,
+      "skipped": 0,
+      "passedTests": [
+        "Geurts.GameForge.Examples.Tests.SteamIntegrationRecipeTests.LocalConfigurationRequiresUnchangedReviewedEvidence"
+      ]
+    }
+  ],
   "remainingGates": [
-    "Exact original and maintained real native assembly-presence/source-admission checks",
-    "Source-matched compiler and owner behavior acceptance",
-    "Required Core appearance acceptance and immutable publication for maintained cohort (physically stopped; no UI retry)"
+    "Corrected strict compiler-policy qualification with all current inputs; full-game graph must retain backend",
+    "Required Core appearance acceptance and immutable publication remain held after physical stop; no UI retry",
+    "Complete owning release acceptance and immutable source delivery; no native service certification is claimed"
   ],
   "previousEvidence": "History/AIUsabilityValidation-0.4.0.json",
-  "sourceFingerprint": "dd016977a2244b3897319fdb0656302e924f5c549c2c9c435db3dba985506061"
+  "sourceFingerprint": "dd016977a2244b3897319fdb0656302e924f5c549c2c9c435db3dba985506061",
+  "passedTests": [
+    "Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests.CustomerEditorPlayNeverRestartsOrInitializes",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests.CustomerRestartIsAnExplicitOptIn",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests.RealIdentityIsRequiredAndLegacyDeferredSettingsStayInvalid",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests.RestartFalsePrecedesInitAndUsesTheCustomerIdentity",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests.RestartTrueQuitsWithoutInitializationOrOwnedNativeShutdown",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.BindingValidationAndUtf8InputsArePassive",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.CachedAchievementAndTypedStatsNeedExplicitAcknowledgement",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.CancellationBeforeDispatchAndAfterDispatchHaveDifferentEvidence",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.CloudBusyTimeoutAndLateCallbackDoNotClaimUndoOrSuccess",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.CloudScopeOptInLimitsQuotaAndOfflineStateRefuseDispatch",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.FailedStoreDoesNotCertifyAchievements",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.InvalidApiAndNonfiniteValuesPreserveTheCache",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.LocalModeAndDisabledServicesNeverResolveAnAdapter",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.NativeIoFailureRetainsUncertaintyAndBlocksCloudRetry",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.NewCloudFileIsScopedCopiedAndAcknowledgesOnlyTheCache",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.NewOnlyPreservesExistingDataAndReplacementRequiresContentReview",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.OversizedRemoteFilesArePreservedWithoutReading",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.ReadAccountAndMetadataChangesDiscardReturnedData",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.ReviewedReplacementChecksAccountAndExactFile",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.ShutdownCompletesOwnedReadsAndWritesWithoutNativeUndoClaims",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.StatsAccountChangeDoesNotAcknowledgeAnotherAccount",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.StatsTimeoutBlocksRetryAndIgnoresLateAcknowledgement",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.CleanupFailureIsRetainedWhileOtherOwnedResourcesAreReleased",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.DisconnectAndPersonaChangesRemainSeparateFromInitializedSession",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.DuplicateProviderCannotAcquireAnotherBackendOrReplaceExistingCapabilities",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.EditorAuthoringStaysPassiveEvenWithSavedNativeTestDefaults",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.ExplicitStopDuringPumpKeepsStoppedStatus",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.FailedInitializationDisposesPartialAdapterAndNeverPumps",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.LateCallbacksAfterFailureCannotResurrectCachedReadiness",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.LocalModeNeverCreatesBackendHostOrNativeGuard",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.OverlayNotificationsAreDeduplicatedAndResetOnStop",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.PumpFailureClearsActiveOverlayForInputConsumers",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.PumpFailureStopsAndDisposesOnceAndClearsIdentity",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.RemovingOwnerRemovesNeutralCapabilitiesForOptionalConsumers",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.SharedNativeConsumerPreservesOwnerAndReportsWithdrawal",
+    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.UnsupportedConfigurationFailsWithoutNativeAcquisition"
+  ],
+  "recordedUtc": "2026-11-09T13:14:24.528721+00:00",
+  "nativeBackendAdmission": {
+    "original": "Validation/Steam041/original.json",
+    "maintained": "Validation/Steam041/maintained.json",
+    "checksPerVersion": 10,
+    "nativeSteamDllLoaded": false,
+    "sourceSelection": "Officialc21a8f0 + maintained236dc2e; Core7d43f68, Steamdc81c11, BigBang98eee82; current product C# and backend asmdef identical.",
+    "profileScope": "Core admits the exact registered profile files and inventories other members; no whole-vendor source certification or native session acceptance."
+  },
+  "currentBehaviorResults": {
+    "path": "Validation/Steam041/behavior-results.xml",
+    "total": 46,
+    "passed": 46,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "Headless injected Steam lifecycle/services/customer launch, BigBang passive prerequisite/controller tests, actual saved-local-default recipe. No EditorWindow.Show or native Steam call."
+  },
+  "compilerQualification": {
+    "status": "Pending corrected copied-response diagnostic policy and final actual-game closure; prior warn4 replay retained native immutable ruleset diagnostic suppressions. Do not interpret those prior results as fully analyzer-unsuppressed."
+  }
 }

@@ -13,6 +13,14 @@ function Resolve-Owned([string]$Relative) {
 $package = Read-Json 'package.json'
 $capability = Read-Json 'ForgeCapabilities.json'
 $documents = Read-Json 'ReleaseDocumentation.json'
+
+# A maintained wrapper must keep the backend in the actual graph without widening source admission.
+$backend = Read-Json 'Runtime/Backend/Geurts.GameForge.Steam.Backend.asmdef'
+Require ($backend.name -ceq 'Geurts.GameForge.Steam.Backend') 'Steam backend identity changed.'
+Require (@($backend.versionDefines).Count -eq 2 -and $backend.versionDefines[0].name -ceq 'com.rlabrecque.steamworks.net' -and $backend.versionDefines[0].expression -ceq '[2025.164.1]' -and $backend.versionDefines[0].define -ceq 'GEURTS_STEAMWORKS_PINNED' -and $backend.versionDefines[1].name -ceq 'com.rlabrecque.steamworks.net' -and $backend.versionDefines[1].expression -ceq '[2025.164.2-geurts.1]' -and $backend.versionDefines[1].define -ceq 'GEURTS_STEAMWORKS_GEURTS_UNITY66') 'Backend must admit only the two reviewed exact wrapper versions.'
+Require (@($backend.defineConstraints).Count -eq 2 -and $backend.defineConstraints[0] -ceq 'GEURTS_STEAMWORKS_PINNED || GEURTS_STEAMWORKS_GEURTS_UNITY66' -and $backend.defineConstraints[1] -ceq '!DISABLESTEAMWORKS') 'Backend version/explicit vendor-disable constraints changed.'
+Require (@($backend.includePlatforms).Count -eq 2 -and $backend.includePlatforms[0] -ceq 'Editor' -and $backend.includePlatforms[1] -ceq 'WindowsStandalone64') 'Backend native platform scope changed.'
+
 Require ($capability.schemaVersion -eq '1.0.0' -and $documents.schemaVersion -eq '1.0.0') 'Unsupported release metadata schema.'
 Require ($capability.packageId -eq $package.name -and $documents.packageId -eq $package.name) 'Release package identity mismatch.'
 Require ($capability.packageVersion -eq $package.version -and $documents.packageVersion -eq $package.version) 'Stale release capability/documentation version.'

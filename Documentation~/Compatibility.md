@@ -4,7 +4,7 @@
 |---|---|
 | Unity | 6000.6.3f1; the maintained warning-repair cohort uses Compatibility's coherent .NET Framework profile |
 | Runtime | Windows x64, Mono or IL2CPP; High managed stripping local acceptance; other platforms and real native Steam acceptance unverified |
-| Wrapper | Steamworks.NET 2025.164.1, SDK 1.64 |
+| Wrapper | Original official Steamworks.NET 2025.164.1, or exact centrally admitted maintained 2025.164.2-geurts.1; unchanged SDK 1.64 |
 | Source | c21a8f0e31c56ae8707130967faf491f7dd7c0d8, official rlabrecque/Steamworks.NET UPM subdirectory |
 | Native asset | Plugins/steam_api64.dll, PE AMD64, 317080 bytes |
 | Native SHA-256 | eb17909a76668cf9ae0b92a618a34a50f6c73d3a6787cb4dd8ce36a8b10bfb75 |
