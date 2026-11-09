@@ -1,12 +1,12 @@
 # Explicit achievements, stats and cloud data
 
-**Version:** 0.4.0
+**Version:** 0.4.1
 
 These optional services are implemented behind the pinned Steamworks.NET adapter. Both switches are off by default. Managed tests and local builds do not establish real-account, achievement-server or cloud synchronization acceptance.
 
 ## Help and no-code use
 
-Keep Local development while no Steamworks partner account or AppID exists. Author components with Add Component → Geurts Game Forge → Steam. Configure a deliberate native session and enable the relevant service later, after your game exists in Steamworks. The same validation and services serve authored actions and public APIs.
+Keep Local development while no Steamworks partner account or AppID exists. Author components with Add Component ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ Geurts Game Forge ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ Steam. Configure a deliberate native session and enable the relevant service later, after your game exists in Steamworks. The same validation and services serve authored actions and public APIs.
 
 `SteamAchievementBinding` uses the exact published achievement API name. Connect a game UnityEvent to `UnlockAndCommit`. Its result event reports cache rejection, unavailable session, busy storage, server rejection, timeout or account change. Acknowledged fires only after the matching stats-storage callback succeeds and while the component remains enabled. It does not create achievements in Steamworks.
 
@@ -38,7 +38,7 @@ Preserve local/remote copies on conflict. Re-read before deliberate replacement.
 ```json
 {
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.4.0",
+  "packageVersion": "0.4.1",
   "dependencies": {
     "com.geurts.gameforge.god": "0.43.0",
     "com.unity.inputsystem": "1.20.0",

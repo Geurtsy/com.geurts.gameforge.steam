@@ -1,6 +1,12 @@
 # Changelog
 
-## 0.4.0 — 2026-11-04
+## 0.4.1 — 2026-11-09
+
+- Keep the backend present for the original official Steamworks.NET 2025.164.1 and the exact reviewed maintained 2025.164.2-geurts.1 source.
+- Require fresh central prepared-source and Windows x64 admission for the maintained path; preserve native-off defaults, SDK constants, binaries and all other version refusals.
+- Keep source compilation, native service acceptance and explicit installation separate.
+
+## 0.4.0 â€” 2026-11-04
 
 - Add vendor-neutral shared native ownership, revocable consumers, frame-deduplicated callbacks and dependent-first shutdown.
 - Preserve AppID-free local development. Native Steam, accounts/devices and rendered overlay remain unverified.
@@ -13,12 +19,12 @@
 - Publish reproducible disposable recipe setup and workflow test instructions.
 - Add concise task-based reading routes and preserve current installation, consent and compatibility boundaries.
 
-## 0.3.0 — 2026-10-13
+## 0.3.0 â€” 2026-10-13
 - Windows x64 preparation accepts Mono and IL2CPP through the shared configuration, build and artifact gates, with an explicit match between saved Steam configuration and the selected Build Profile.
 - Customer receipts record the actual selected backend and current package version; unsupported labels and prior-version receipts remain rejected.
 - Retains local mode by default and separate native/account/service/depot acceptance.
 
-## 0.2.0 — 2026-10-12
+## 0.2.0 â€” 2026-10-12
 
 - Add guarded customer-player launch and optional pre-init Steam restart, rejecting customer-mode Editor Play and sample AppID 480.
 - Add explicit achievement/stat bindings with server-storage acknowledgement, and bounded account-qualified Remote Storage reads/writes with create-only or reviewed replacement, quota checks and truthful uncertain outcomes.
@@ -28,7 +34,7 @@
 - Validate 56 Steam Editor tests plus one literal integration recipe, three PlayMode passes with one optional Diagnostics skip, and 11 Windows local player checks. Native desktop evidence is separately scoped in AIUsabilityValidation.json.
 - Real Steam account/AppID, launch/overlay, achievement-server/cloud synchronization, customer artifacts and depot installation acceptance remain unverified. Cloud transfers use explicit game payloads; automatic Save and Load slot synchronization is outside this release.
 
-## 0.1.2 — 2026-10-11
+## 0.1.2 â€” 2026-10-11
 
 - Validate saved Steam configuration before use or writes without activating native Steam.
 - Complete missing public API contracts, serialized field guidance and safe internal naming conventions.

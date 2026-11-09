@@ -1,12 +1,12 @@
 # SteamPipe preparation and customer artifact gate
 
-**Version:** 0.4.0
+**Version:** 0.4.1
 
 This release prepares preview-only drafts. It does not log in, run steamcmd, upload content, create Steamworks objects or set a branch live. Real Steam distribution remains unverified until a partner account, game AppID, depot and actual test installation exist.
 
 ## Help: prepare before onboarding
 
-Create an asset through Assets → Create → Geurts Game Forge → Steam → Distribution Profile in a game-owned project folder. Use the default DATA_SteamDistribution name or the project's established DATA naming variant. Open Tools → Geurts Game Forge → Steam → Distribution and select that asset. AppID and Windows depot ID may stay zero, and Player Executable may stay empty.
+Create an asset through Assets ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ Create ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ Geurts Game Forge ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ Steam ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ Distribution Profile in a game-owned project folder. Use the default DATA_SteamDistribution name or the project's established DATA naming variant. Open Tools ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ Geurts Game Forge ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ Steam ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ Distribution and select that asset. AppID and Windows depot ID may stay zero, and Player Executable may stay empty.
 
 Choose a fresh lower_snake_case Draft ID. Review current draft and artifacts is passive. Review and create preview draft rechecks the frozen profile/content and creates once under `Builds/SteamPipeDrafts/<draft_id>`. Unassigned values become explicit REPLACE_GAME_APP_ID, REPLACE_WINDOWS_DEPOT_ID and REPLACE_CONTENT_ROOT tokens. Those unresolved templates cannot identify a product. Existing destinations are refused; partially created files are retained with an actionable result for review.
 
@@ -32,7 +32,7 @@ After onboarding, configure your Windows depot, packages/entitlements, launch op
 ```json
 {
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.4.0",
+  "packageVersion": "0.4.1",
   "dependencies": {
     "com.geurts.gameforge.god": "0.43.0",
     "com.unity.inputsystem": "1.20.0",
