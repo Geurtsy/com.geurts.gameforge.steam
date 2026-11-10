@@ -27,9 +27,9 @@
     "Documentation~/SteamworksOnboarding.md",
     "Documentation~/SteamReadiness.md"
   ],
-  "packageVersion": "0.4.1",
+  "packageVersion": "0.4.2",
   "schemaVersion": "1.0.0",
-  "previousVersion": "0.4.0",
+  "previousVersion": "0.4.1",
   "packageId": "com.geurts.gameforge.steam",
   "integrationRecipes": [
     {

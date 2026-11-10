@@ -16,7 +16,7 @@ namespace Geurts.GameForge.Steam
 
         public const string PackageId = "com.geurts.gameforge.steam";
         /// <summary>The immutable package version used by discovery and generated build receipts.</summary>
-        public const string PackageVersion = "0.4.1";
+        public const string PackageVersion = "0.4.2";
         public string Id => PackageId;
         public string DisplayName => "Geurts Game Forge Steam";
         public string Version => PackageVersion;

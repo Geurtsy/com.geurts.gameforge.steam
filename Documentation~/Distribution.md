@@ -1,6 +1,6 @@
 # SteamPipe preparation and customer artifact gate
 
-**Version:** 0.4.1
+**Version:** 0.4.2
 
 This release prepares preview-only drafts. It does not log in, run steamcmd, upload content, create Steamworks objects or set a branch live. Real Steam distribution remains unverified until a partner account, game AppID, depot and actual test installation exist.
 
@@ -32,7 +32,7 @@ After onboarding, configure your Windows depot, packages/entitlements, launch op
 ```json
 {
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.4.1",
+  "packageVersion": "0.4.2",
   "dependencies": {
     "com.geurts.gameforge.god": "0.43.0",
     "com.unity.inputsystem": "1.20.0",
