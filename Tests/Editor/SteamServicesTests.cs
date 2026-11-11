@@ -175,6 +175,18 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             }
             finally { UnityEngine.Object.DestroyImmediate(owner); }
         }
+        /// <summary>Account-pinned APIs reject a changed real account before any new-file read/write, then acknowledge only the selected cache.</summary>
+        [UnityTest] public IEnumerator AccountPinnedCreateRequiresSelectedRealAccount()
+        {
+            IForgeAccountCloudStorage selected = _service; _backend.Account = "other";
+            Assert.That(selected.WriteForAccountAsync("account", "slot", Bytes("one")).Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.ACCOUNT_CHANGED));
+            Assert.That(selected.ReadForAccountAsync("account", "slot").Result.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.ACCOUNT_CHANGED));
+            Assert.That(selected.WriteForAccountAsync("", "slot", Bytes("one")).Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.INVALID_REQUEST));
+            Assert.That(_backend.Reads, Is.Zero); Assert.That(_backend.Writes, Is.Zero);
+            var write = selected.WriteForAccountAsync("other", "slot", Bytes("one"));
+            _backend.Write(new SteamNativeCompletion(true, "cache")); yield return null;
+            Assert.That(write.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.LOCAL_CHANGE)); Assert.That(write.Result.Succeeded, Is.False);
+        }
         private static byte[] Bytes(string value) => Encoding.UTF8.GetBytes(value);
         private sealed class Token : IDisposable { private Action _dispose; internal Token(Action dispose) { _dispose = dispose; } public void Dispose() { var dispose = _dispose; _dispose = null; dispose?.Invoke(); } }
         private sealed class FakeServices : ISteamServicesBackend

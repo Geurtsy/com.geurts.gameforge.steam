@@ -1,6 +1,6 @@
 # Explicit achievements, stats and cloud data
 
-**Version:** 0.4.2
+**Version:** 0.6.0
 
 These optional services are implemented behind the pinned Steamworks.NET adapter. Both switches are off by default. Managed tests and local builds do not establish real-account, achievement-server or cloud synchronization acceptance.
 
@@ -26,11 +26,15 @@ Cancellation is honoured before dispatch, including after a replacement review r
 
 Read and write results refer to Steam's local Remote Storage cache. File writes may synchronize later; they do not certify server upload or another device. Review checks narrow the local overwrite decision but are not atomic across devices or concurrent external writers. Steam/game conflict handling and another-device acceptance remain necessary. [Valve Remote Storage API](https://partner.steamgames.com/doc/api/ISteamRemoteStorage)
 
+## Account-pinned slot integration
+
+`IForgeAccountCloudStorage` is provided alongside the existing `IForgeCloudStorage`. Use `ReadForAccountAsync(expectedUserId, fileId, cancellation)` and `WriteForAccountAsync(expectedUserId, fileId, bytes, expected, cancellation)` for account-selected save transfers. The actual native account must equal the explicit selected ID before dispatch, including create-only writes with no remote revision. Empty IDs are invalid; changed accounts return ACCOUNT_CHANGED without dispatch. Subsequent reads, replacements and callbacks retain the ordinary account/content/quota/cancellation/uncertainty checks. Save and Load consumes this neutral God contract, never Steamworks or Steam concrete types.
+
 ## Local save integration and recovery
 
 Choose one model per file scope: Steam Auto-Cloud for deliberately mapped local game save files, or this explicit Remote Storage API for game-produced bounded payloads. Do not overlap both. Auto-Cloud setup lives in Steamworks and requires your real AppID, deliberate exact save-path mapping, account isolation and quotas. It is not silently configured by this package. [Valve Steam Cloud guide](https://partner.steamgames.com/doc/features/cloud)
 
-Save and Load owns its local envelope, slots, backup, migration and reversible gameplay restoration. Its current API does not export/import complete slot envelopes to cloud. This release supplies a general byte API and authored text transfer, not automatic slot synchronization. A Saved Value text participant can supply game-owned text through authored events, but games must validate their own payload before restoration. Never copy God module settings into cloud, scan persistentDataPath broadly, discard local saves after cloud failure or silently transfer progress between Steam accounts.
+Save and Load owns its local envelope, slots, backup, migration and reversible gameplay restoration. Its optional cloud feature owns complete-slot validation, explicit account/copy review and atomic local import through IForgeAccountCloudStorage. Use that package's CloudSaving guide and the current Catalogue for its supported release. This Steam binding remains a general text transfer and never scans Save and Load files or automatically synchronizes slots. A Saved Value text participant can supply game-owned text through authored events, but games must validate their own payload before restoration. Never copy God module settings into cloud, scan persistentDataPath broadly, discard local saves after cloud failure or silently transfer progress between Steam accounts.
 
 Preserve local/remote copies on conflict. Re-read before deliberate replacement. A game-specific merge or selection policy must be authored or implemented explicitly. Test offline changes, opt-out, quota/file-count exhaustion, rejected writes, account switching, another device and unknown results with the real game before claiming cloud saves are release-ready.
 
@@ -38,9 +42,9 @@ Preserve local/remote copies on conflict. Re-read before deliberate replacement.
 ```json
 {
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.4.2",
+  "packageVersion": "0.6.0",
   "dependencies": {
-    "com.geurts.gameforge.god": "0.43.0",
+    "com.geurts.gameforge.god": "0.45.0",
     "com.unity.inputsystem": "1.20.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   }
