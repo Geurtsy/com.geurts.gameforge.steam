@@ -58,8 +58,7 @@
       "implemented": true,
       "provider": "editor",
       "validation": [
-        "local_editor_and_player_required",
-        "stale_review_and_preservation_required"
+        "See current owning validation record for tested source pins, functional scope and compiler qualification."
       ],
       "id": "local_preparation",
       "maturity": "pre_release"
@@ -70,8 +69,7 @@
       "implemented": true,
       "provider": "runtime",
       "validation": [
-        "injected_lifecycle_only",
-        "real_native_acceptance_outstanding"
+        "See current owning validation record for tested source pins, functional scope and compiler qualification."
       ],
       "id": "platform_session",
       "maturity": "experimental_unverified_native"
@@ -82,8 +80,7 @@
       "implemented": true,
       "provider": "runtime",
       "validation": [
-        "shared_input_lease_tests",
-        "physical_overlay_acceptance_outstanding"
+        "See current owning validation record for tested source pins, functional scope and compiler qualification."
       ],
       "id": "overlay_input",
       "maturity": "pre_release"
@@ -96,8 +93,7 @@
       "provider": "runtime",
       "operations": [],
       "validation": [
-        "injected_restart_ordering_and_editor_refusal",
-        "real_appid_steam_launch_unverified"
+        "See current owning validation record for tested source pins, functional scope and compiler qualification."
       ]
     },
     {
@@ -108,8 +104,7 @@
       "provider": "runtime",
       "operations": [],
       "validation": [
-        "injected_cache_callback_timeout_account_ownership",
-        "published_dashboard_and_real_server_acceptance_unverified"
+        "See current owning validation record for tested source pins, functional scope and compiler qualification."
       ]
     },
     {
@@ -120,8 +115,7 @@
       "provider": "runtime",
       "operations": [],
       "validation": [
-        "injected_scope_quota_copy_conflict_account_timeout_and_stop",
-        "real_cloud_sync_other_device_and_game_restore_unverified"
+        "See current owning validation record for tested source pins, functional scope and compiler qualification."
       ]
     },
     {
@@ -134,9 +128,7 @@
         "create_steam_distribution_draft"
       ],
       "validation": [
-        "local_template_and_artifact_policy_tests",
-        "native_desktop_check",
-        "actual_steam_depot_installation_and_release_unverified"
+        "See current owning validation record for tested source pins, functional scope and compiler qualification."
       ]
     },
     {
@@ -147,7 +139,7 @@
       "provider": "runtime",
       "operations": [],
       "validation": [
-        "appid_free_managed_lifetime_protocol_and_loopback_tests_passed"
+        "See current owning validation record for tested source pins, functional scope and compiler qualification."
       ]
     },
     {
@@ -158,8 +150,7 @@
       "maturity": "implemented; native acceptance unverified",
       "operations": [],
       "validation": [
-        "targeted_compilation",
-        "controlled_provider_account_guard"
+        "See current owning validation record for tested source pins, functional scope and compiler qualification."
       ]
     }
   ],
@@ -195,16 +186,10 @@
   ],
   "validation": {
     "unityVersion": "6000.6.3f1",
-    "scope": "Scoped cloud-contract source compilation and focused controlled Steam account guard; historical acceptance retains its original scope. See current evidence.",
+    "scope": "Recorded focused nonvisual native tests and complete default-diagnostic compiler qualification passed; native Steam remains unverified.",
     "unverified": [
-      "Real game AppID/account entitlement, Steam launch/init/identity/callback/shutdown and rendered overlay input.",
-      "Published achievement/stat definitions and actual server acknowledgement.",
-      "Actual Remote Storage quotas, offline/cloud conflicts, account switching, another device and game-owned restoration.",
-      "Real customer player artifact, SteamPipe upload, depot installation, private branch and clean-machine acceptance.",
-      "Automatic Save and Load slot synchronization, matchmaking and non-Windows platforms.",
-      "Physical input hardware and docking; normal desktop inputs were injected, and 150% evidence covers rendering only.",
-      "Real Steam initialization, both native owner orders, callback shutdown, P2P/lobby/invites, separate accounts/devices, overlay and distribution.",
-      "Player builds, stripping, IL2CPP and non-Windows acceptance for these changed sources."
+      "Real native Steam/FishySteamworks account/AppID/device acceptance, overlay and customer distribution; local/injected tests do not establish them.",
+      "Other scripting backends, platforms, editors or rendering features beyond the recorded source/native compilation and focused workflows."
     ]
   }
 }
