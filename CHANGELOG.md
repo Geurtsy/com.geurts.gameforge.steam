@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+
+- Provide account-pinned cloud reads/new-file/replacement writes for optional Save and Load slot transfer. Reject another actual Steam account before dispatch; preserve existing review, quota, cancellation and unknown-write rules. God minimum 0.45.0. General text binding remains independent of Save and Load.
+- Use focused nonvisual validation. Real Steam server and another-device acceptance remain unverified; consumer updates remain explicit.
+
+
 ## [0.4.2] - 2026-11-11
 
 - Ship Unity-generated `AGENTS.md.meta` so installed Git packages import their AI instructions without immutable-folder errors.
