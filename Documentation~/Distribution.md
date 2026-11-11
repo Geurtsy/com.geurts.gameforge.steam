@@ -41,3 +41,7 @@ After onboarding, configure your Windows depot, packages/entitlements, launch op
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->
+
+## Hash-free artifact validation (0.4.3)
+
+SteamPipe reviews and customer receipts compare file membership, sizes and modification times, not content checksums. Native SDK admission validates the selected package identity/version, PE architecture and plugin settings without a binary digest. Release tooling retains actual tests and zero-warning compiler gates without source/evidence hash equality. File observations are not byte-integrity or native-Steam acceptance evidence.

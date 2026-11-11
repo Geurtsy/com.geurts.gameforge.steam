@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Security.Cryptography;
 using System.Text;
 using Geurts.GameForge.God;
 using Geurts.GameForge.God.Editor;
@@ -90,7 +89,7 @@ namespace Geurts.GameForge.Steam.Editor
             foreach (string path in new[] { SettingsPath, Path.Combine(ProjectRoot, "Packages/manifest.json"), Path.Combine(ProjectRoot, "Packages/packages-lock.json"), Path.Combine(ProjectRoot, "ProjectSettings/ProjectSettings.asset") })
                 evidence.Append('\n').Append(path).Append(':').Append(File.Exists(path) ? Convert.ToBase64String(File.ReadAllBytes(path)) : "missing");
             bool ready = Inspect(out string detail); evidence.Append(ready).Append(detail);
-            using (var hash = SHA256.Create()) return BitConverter.ToString(hash.ComputeHash(Encoding.UTF8.GetBytes(evidence.ToString()))).Replace("-", "");
+            return evidence.ToString();
         }
         internal static ForgeAuthoringObjectResult Findings()
         {

@@ -66,13 +66,13 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             finally { if (AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(path)) AssetDatabase.DeleteAsset(path); }
         }
         /// <summary>Verifies the named preparation policy with isolated local resources.</summary>
-        [TestCase("Mono"), TestCase("IL2CPP")] public void PlayerReceiptBindsAppProfileAndCompleteActualInventory(string backend)
+        [TestCase("Mono"), TestCase("IL2CPP")] public void PlayerReceiptChecksAppProfileAndArtifactObservations(string backend)
         {
             string root = Path.Combine(Path.GetTempPath(), "ggf_steam_receipt_" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(root);
             try
             {
                 File.WriteAllBytes(Path.Combine(root, "Player.exe"), new byte[] { 1, 2, 3 }); string inventory = SteamDistribution.Inventory(root);
-                var receipt = new SteamDistribution.Receipt { packageVersion = SteamBrick.PackageVersion, appId = 123456, mode = STEAM_EXECUTION_MODE.CUSTOMER_STEAM_LAUNCH.ToString(), backend = backend, sdkCommit = SteamCompatibility.Commit, inventorySha256 = SteamDistribution.Hash(inventory) };
+                var receipt = new SteamDistribution.Receipt { packageVersion = SteamBrick.PackageVersion, appId = 123456, mode = STEAM_EXECUTION_MODE.CUSTOMER_STEAM_LAUNCH.ToString(), backend = backend, sdkCommit = SteamCompatibility.Commit, inventory = inventory };
                 File.WriteAllText(Path.Combine(root, SteamDistribution.ReceiptName), JsonUtility.ToJson(receipt));
                 Assert.DoesNotThrow(() => SteamDistribution.VerifyCustomerReceipt(root, 123456, inventory));
                 Assert.Throws<IOException>(() => SteamDistribution.VerifyCustomerReceipt(root, 123457, inventory));

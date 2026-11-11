@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.3
+
+- Remove SDK binary checksum, release-evidence digest and SteamPipe inventory-hash gates. Preserve supported package/Git identities, x64 PE/import checks, AppID/build profiles, safe paths and functional/compiler acceptance.
+- Review snapshots use authored settings and file observations; they do not certify byte integrity.
+
 ## [0.4.2] - 2026-11-11
 
 - Ship Unity-generated `AGENTS.md.meta` so installed Git packages import their AI instructions without immutable-folder errors.
