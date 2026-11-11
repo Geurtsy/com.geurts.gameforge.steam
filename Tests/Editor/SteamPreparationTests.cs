@@ -30,7 +30,7 @@ namespace Geurts.GameForge.Steam.Editor.Tests
                     writer.Write((ushort)0x5a4d); stream.Position = 0x3c; writer.Write(64);
                     stream.Position = 64; writer.Write((uint)0x4550); writer.Write(architecture); writer.Write(new byte[37]);
                 }
-                Assert.That(SteamCompatibility.NativeMatches(path), Is.EqualTo(expected));
+                Assert.That(SteamPrerequisiteInspector.NativeMatches(path), Is.EqualTo(expected));
             }
             finally { if (File.Exists(path)) File.Delete(path); }
         }
