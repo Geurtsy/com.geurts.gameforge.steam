@@ -30,7 +30,7 @@ Primary references: [selected wrapper release](https://github.com/rlabrecque/Ste
     "com.unity.inputsystem": "1.20.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   },
-  "packageVersion": "0.4.2"
+  "packageVersion": "0.4.3"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->
