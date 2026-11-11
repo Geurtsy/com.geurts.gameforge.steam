@@ -1,4 +1,4 @@
-Release 0.4.3 supports account-free local preparation and explicit optional services. ForgeCapabilities.json and AIUsabilityValidation.json record exact implemented and unverified scopes.
+Release 0.6.1 supports account-free local preparation and explicit optional services. ForgeCapabilities.json and AIUsabilityValidation.json record exact implemented and unverified scopes.
 
 For create_steam_distribution_draft, pass SteamDistributionReview from SteamDistribution.Review(profile). The same gate serves the window, typed API and automation. Unresolved IDs remain placeholders; save creates preview-only files with UNKNOWN distribution verification. No login, upload, native activation or branch promotion occurs.
 
@@ -31,11 +31,11 @@ Native activation, account tests, overlay acceptance and customer distribution h
 {
   "packageId": "com.geurts.gameforge.steam",
   "dependencies": {
-    "com.geurts.gameforge.god": "0.43.0",
+    "com.geurts.gameforge.god": "0.45.0",
     "com.unity.inputsystem": "1.20.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   },
-  "packageVersion": "0.4.3"
+  "packageVersion": "0.6.1"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->
@@ -48,6 +48,7 @@ After the current Commandments entry and manifest, select the row matching the t
 |---|---|
 | Configure local development | [Read this section](GettingStarted.md) |
 | Review and save configuration | [Read this section](GameIntegration.md) |
+| Integrate complete Save and Load cloud slots | [Account-pinned transfers](OptionalServices.md#account-pinned-slot-integration); slot policy remains Save and Load-owned |
 | Opt into platform services | [Read this section](OptionalServices.md) |
 | Prepare a customer build | [Read this section](Distribution.md) |
 | Validate this owner (maintainers) | [Release gate](../Tools~/Validate-Release.ps1) and [recorded evidence](AIUsabilityValidation.json) |

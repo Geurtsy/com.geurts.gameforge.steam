@@ -1,12 +1,12 @@
 {
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.4.3",
+  "packageVersion": "0.6.1",
   "publicationReady": false,
   "passed": 0,
   "failed": 0,
   "skipped": 0,
   "examplesCompiled": false,
   "remainingGates": [
-    "Current native tests and default-diagnostic compiler qualification. Native Steam remains unverified."
+    "Current native tests and default-diagnostic compiler qualification; native Steam remains unverified."
   ]
 }

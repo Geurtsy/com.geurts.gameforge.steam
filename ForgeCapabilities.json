@@ -1,14 +1,14 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.4.3",
+  "packageVersion": "0.6.1",
   "maturity": "pre_release",
   "prerequisites": [
     {
       "id": "com.geurts.gameforge.god",
       "detail": "Exact minimum declared by package.json.",
       "kind": "package",
-      "minimumVersion": "0.43.0",
+      "minimumVersion": "0.45.0",
       "required": true
     },
     {
@@ -149,6 +149,18 @@
       "validation": [
         "appid_free_managed_lifetime_protocol_and_loopback_tests_passed"
       ]
+    },
+    {
+      "id": "account_pinned_cloud",
+      "description": "Optional IForgeAccountCloudStorage reads and new/replacement writes pinned to the explicitly selected actual Steam account.",
+      "implemented": true,
+      "provider": "runtime",
+      "maturity": "implemented; native acceptance unverified",
+      "operations": [],
+      "validation": [
+        "targeted_compilation",
+        "controlled_provider_account_guard"
+      ]
     }
   ],
   "operations": [
@@ -183,7 +195,7 @@
   ],
   "validation": {
     "unityVersion": "6000.6.3f1",
-    "scope": "AppID-free managed lifecycle/protocol, real loopback sockets and generated bootstrap reload tests. Publication readiness is limited to these source changes; no native Steam, player-build or distribution acceptance. Owning tests passed: 67. Full cohort: {'edit': {'total': 612, 'passed': 612, 'failed': 0, 'skipped': 0}, 'play': {'total': 8, 'passed': 8, 'failed': 0, 'skipped': 0}}",
+    "scope": "Scoped cloud-contract source compilation and focused controlled Steam account guard; historical acceptance retains its original scope. See current evidence.",
     "unverified": [
       "Real game AppID/account entitlement, Steam launch/init/identity/callback/shutdown and rendered overlay input.",
       "Published achievement/stat definitions and actual server acknowledgement.",

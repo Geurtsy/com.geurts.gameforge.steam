@@ -40,7 +40,7 @@ namespace Geurts.GameForge.Steam
                 throw new InvalidOperationException("A platform provider already owns the neutral contracts. Stop the conflicting owner explicitly.");
             _context.Provide<IForgePlatformStatus>(this); _context.Provide<IForgePlatformIdentity>(this);
             _services = new SteamServices(configuration, () => _pumping && !_stopped ? _backend as ISteamServicesBackend : null);
-            _context.Provide<IForgeAchievements>(_services); _context.Provide<IForgeCloudStorage>(_services);
+            _context.Provide<IForgeAchievements>(_services); _context.Provide<IForgeCloudStorage>(_services); _context.Provide<IForgeAccountCloudStorage>(_services);
             string finding = configurationError ?? configuration?.Validate() ?? "Steam configuration is unavailable.";
             if (!string.IsNullOrEmpty(finding)) { State(FORGE_PLATFORM_AVAILABILITY.FAILED, finding); return; }
             if (!runtime || configuration.mode == STEAM_EXECUTION_MODE.LOCAL_DEVELOPMENT)
