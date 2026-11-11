@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.1
+
+- Remove SDK binary checksum, release-evidence digest and SteamPipe inventory-hash gates. Preserve current account-pinned cloud behavior, source identity/version, x64 PE/import validation, AppID/build profiles, safe paths and zero-warning/functional acceptance.
+
+
 ## 0.6.0
 
 - Provide account-pinned cloud reads/new-file/replacement writes for optional Save and Load slot transfer. Reject another actual Steam account before dispatch; preserve existing review, quota, cancellation and unknown-write rules. God minimum 0.45.0. General text binding remains independent of Save and Load.

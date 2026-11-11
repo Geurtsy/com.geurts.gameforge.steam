@@ -99,8 +99,8 @@ namespace Geurts.GameForge.Steam.Editor
             {
                 var configuration = UnityEngine.JsonUtility.FromJson<SteamConfiguration>(_customerConfiguration);
                 if (copies.Length != 1 || !string.Equals(Path.GetFullPath(copies[0]), Path.GetFullPath(Path.Combine(data, "Plugins/x86_64/steam_api64.dll")), StringComparison.OrdinalIgnoreCase)) throw new BuildFailedException("Customer output requires the exact x64 Steam plugin in the tested Unity output location.");
-                string inventory = SteamDistribution.Inventory(root);
-                var receipt = new SteamDistribution.Receipt { packageVersion = SteamBrick.PackageVersion, appId = configuration.customerAppId, mode = configuration.mode.ToString(), backend = _customerBackend, sdkCommit = SteamCompatibility.Commit, inventorySha256 = SteamDistribution.Hash(inventory), nativeAcceptanceVerified = false };
+                SteamDistribution.Inventory(root);
+                var receipt = new SteamDistribution.Receipt { packageVersion = SteamBrick.PackageVersion, appId = configuration.customerAppId, mode = configuration.mode.ToString(), backend = _customerBackend, sdkCommit = SteamCompatibility.Commit, nativeAcceptanceVerified = false };
                 using (var stream = new FileStream(Path.Combine(root, SteamDistribution.ReceiptName), FileMode.CreateNew, FileAccess.Write, FileShare.None))
                 using (var writer = new StreamWriter(stream, new System.Text.UTF8Encoding(false))) writer.Write(UnityEngine.JsonUtility.ToJson(receipt, true));
                 _customerConfiguration = null;

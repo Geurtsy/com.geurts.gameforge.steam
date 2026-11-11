@@ -1,6 +1,6 @@
 # SteamPipe preparation and customer artifact gate
 
-**Version:** 0.6.0
+**Version:** 0.6.1
 
 This release prepares preview-only drafts. It does not log in, run steamcmd, upload content, create Steamworks objects or set a branch live. Real Steam distribution remains unverified until a partner account, game AppID, depot and actual test installation exist.
 
@@ -32,7 +32,7 @@ After onboarding, configure your Windows depot, packages/entitlements, launch op
 ```json
 {
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.6.0",
+  "packageVersion": "0.6.1",
   "dependencies": {
     "com.geurts.gameforge.god": "0.45.0",
     "com.unity.inputsystem": "1.20.0",
@@ -41,3 +41,7 @@ After onboarding, configure your Windows depot, packages/entitlements, launch op
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->
+
+## Hash-free artifact validation (0.6.1)
+
+SteamPipe reviews compare file membership, sizes and modification times. Customer receipts validate AppID, package version and supported build profile without a content-checksum or artifact-inventory gate. Native SDK admission validates selected package/Git identity, x64 PE architecture and plugin settings without a binary digest. Release tooling retains actual tests and zero-warning compiler qualification without source/evidence digest equality. File observations do not certify byte integrity or native Steam acceptance.
