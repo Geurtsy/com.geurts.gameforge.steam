@@ -59,7 +59,7 @@ namespace Geurts.GameForge.Steam.Editor
                     if (!executable.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) || output.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) || root.StartsWith(output + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) throw new IOException("Choose a Windows executable and keep SteamPipe drafts outside the player content directory.");
                     if (!File.Exists(executable) || !Directory.Exists(Path.Combine(root, Path.GetFileNameWithoutExtension(executable) + "_Data"))) throw new IOException("Select an existing standalone player and its matching _Data directory.");
                     content = Inventory(root);
-                    if (!template) VerifyCustomerReceipt(root, profile.appId, content);
+                    if (!template) VerifyCustomerReceipt(root, profile.appId);
                     else if (Directory.GetFiles(root, "steam_appid.txt", SearchOption.AllDirectories).Length > 0) throw new IOException("Development steam_appid.txt is present. Preserve it outside customer content before drafting.");
                 }
                 return new SteamDistributionReview(json, output, json + "\n" + content + "\n" + SteamPreparation.Gate(), "", template);
@@ -86,7 +86,7 @@ namespace Geurts.GameForge.Steam.Editor
                 string appVdf = "\"AppBuild\"\n{\n  \"AppID\" \"" + app + "\"\n  \"Desc\" \"Forge reviewed preview draft\"\n  \"Preview\" \"1\"\n  \"ContentRoot\" \"" + Vdf(content) + "\"\n  \"BuildOutput\" \"../steam_cache/" + profile.draftId + "\"\n  \"Depots\"\n  {\n    \"" + depot + "\" \"depot_build.vdf\"\n  }\n}\n";
                 string depotVdf = "\"DepotBuild\"\n{\n  \"DepotID\" \"" + depot + "\"\n  \"FileMapping\"\n  {\n    \"LocalPath\" \"*\"\n    \"DepotPath\" \".\"\n    \"recursive\" \"1\"\n  }\n  \"FileExclusion\" \"steam_appid.txt\"\n  \"FileExclusion\" \"*.Tests.dll\"\n  \"FileExclusion\" \"nunit.framework.dll\"\n  \"FileExclusion\" \".env\"\n}\n";
                 Create(review.OutputDirectory, "app_build.template.vdf", appVdf, created); Create(review.OutputDirectory, "depot_build.vdf", depotVdf, created);
-                Create(review.OutputDirectory, "REVIEW.txt", "SteamPipe preparation only. Preview=1; no SetLive, credentials or upload runner.\n" + (review.TemplateOnly ? "Unresolved partner IDs/content: replace placeholders after Steamworks onboarding.\n" : "Customer artifact receipt matches this local inventory. Steam launch, overlay, cloud, achievements, depot installation and clean-machine acceptance remain pending.\n") + "Review filters and depot ownership in Steamworks before manually using Valve's uploader.\nArtifact observations: file paths, sizes and modification times; no checksum validation.\n", created);
+                Create(review.OutputDirectory, "REVIEW.txt", "SteamPipe preparation only. Preview=1; no SetLive, credentials or upload runner.\n" + (review.TemplateOnly ? "Unresolved partner IDs/content: replace placeholders after Steamworks onboarding.\n" : "Customer receipt matches this AppID and supported build profile. Steam launch, overlay, cloud, achievements, depot installation and clean-machine acceptance remain pending.\n") + "Review filters and depot ownership in Steamworks before manually using Valve's uploader.\nArtifact observations: file paths, sizes and modification times; no checksum validation.\n", created);
                 if (!string.IsNullOrEmpty(profile.playerExecutable)) Create(review.OutputDirectory, "content_inventory.txt", Inventory(Path.GetDirectoryName(Path.GetFullPath(profile.playerExecutable))), created);
                 return new ForgeOperationResult(SteamBrick.PackageId, "create_steam_distribution_draft", FORGE_OPERATION_STATUS.SUCCEEDED, "Created a reviewed preview-only SteamPipe " + (review.TemplateOnly ? "template with unresolved prerequisites." : "draft. Steam distribution acceptance remains unverified."), created.Select(ForgeTarget.File), FORGE_VERIFICATION.UNKNOWN);
             }
@@ -132,14 +132,14 @@ namespace Geurts.GameForge.Steam.Editor
             }
             entries.Sort(StringComparer.Ordinal); return string.Join("\n", entries);
         }
-        [Serializable] internal sealed class Receipt { public int schemaVersion = 1; public string packageVersion; public uint appId; public string mode; public string backend; public string sdkCommit; public string inventory; public bool nativeAcceptanceVerified; }
-        internal static void VerifyCustomerReceipt(string root, uint appId, string inventory)
+        [Serializable] internal sealed class Receipt { public int schemaVersion = 1; public string packageVersion; public uint appId; public string mode; public string backend; public string sdkCommit; public bool nativeAcceptanceVerified; }
+        internal static void VerifyCustomerReceipt(string root, uint appId)
         {
             string path = Path.Combine(root, ReceiptName); RegularPath(path);
             if (!File.Exists(path)) throw new IOException("A real-ID draft requires a clean customer-mode build receipt from this owner; build explicitly before drafting.");
             if (new FileInfo(path).Length > 8192) throw new IOException("Customer build receipt is oversized.");
             var receipt = JsonUtility.FromJson<Receipt>(File.ReadAllText(path));
-            if (receipt == null || receipt.schemaVersion != 1 || receipt.packageVersion != SteamBrick.PackageVersion || receipt.appId != appId || receipt.appId == 0 || receipt.appId == 480 || receipt.mode != STEAM_EXECUTION_MODE.CUSTOMER_STEAM_LAUNCH.ToString() || !SteamCompatibility.SupportsWindowsBackend(receipt.backend) || receipt.sdkCommit != SteamCompatibility.Commit || receipt.inventory != inventory || receipt.nativeAcceptanceVerified) throw new IOException("Customer receipt does not match this AppID, supported build profile and current artifact observations. Rebuild into a fresh directory.");
+            if (receipt == null || receipt.schemaVersion != 1 || receipt.packageVersion != SteamBrick.PackageVersion || receipt.appId != appId || receipt.appId == 0 || receipt.appId == 480 || receipt.mode != STEAM_EXECUTION_MODE.CUSTOMER_STEAM_LAUNCH.ToString() || !SteamCompatibility.SupportsWindowsBackend(receipt.backend) || receipt.sdkCommit != SteamCompatibility.Commit || receipt.nativeAcceptanceVerified) throw new IOException("Customer receipt does not match this AppID, supported build profile and supported build profile. Rebuild into a fresh directory.");
         }
     }
 }
