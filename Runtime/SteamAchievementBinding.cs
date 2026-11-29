@@ -41,6 +41,7 @@ namespace Geurts.GameForge.Steam
             catch (Exception error) { if (this && isActiveAndEnabled && generation == _generation) result.Invoke("Achievement request failed: " + error.Message); }
             finally { _busy = false; }
         }
+        /// <summary>Invalidates the visible result generation when the achievement binding is disabled.</summary>
         private void OnDisable() { _generation++; }
     }
 }

@@ -62,6 +62,34 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             Assert.That(_service.CommitAsync().Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.BUSY));
             late(new SteamNativeCompletion(true, "late")); Assert.That(commit.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.UNKNOWN));
         }
+        /// <summary>Expires overlapping stats and cloud callbacks only when each operation reaches its own deadline.</summary>
+        /// <returns>The managed callback and timeout checks to run in the isolated test runner.</returns>
+        [UnityTest] public IEnumerator PendingOperationsExpireAtTheirOwnDeadlines()
+        {
+            var stats = _service.CommitAsync();
+            _time = 2;
+            var cloud = _service.WriteAsync("slot", Bytes("one"));
+
+            _time = 4.99;
+            _service.Tick();
+            Assert.That(stats.IsCompleted || cloud.IsCompleted, Is.False);
+            Assert.That(_backend.Disposals, Is.Zero);
+
+            _time = 5;
+            _service.Tick();
+            yield return null;
+            Assert.That(stats.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.UNKNOWN));
+            Assert.That(cloud.IsCompleted, Is.False);
+            Assert.That(_backend.Disposals, Is.EqualTo(1));
+
+            _time = 7;
+            _service.Tick();
+            yield return null;
+            Assert.That(cloud.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.UNKNOWN));
+            Assert.That(stats.Result.MayHaveCommitted && cloud.Result.MayHaveCommitted, Is.True);
+            Assert.That(_backend.Disposals, Is.EqualTo(2));
+        }
+
         /// <summary>Exercises the named managed policy with an isolated adapter; no real Steam access occurs.</summary>
         [UnityTest] public IEnumerator StatsAccountChangeDoesNotAcknowledgeAnotherAccount()
         {
@@ -187,8 +215,28 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             _backend.Write(new SteamNativeCompletion(true, "cache")); yield return null;
             Assert.That(write.Result.Status, Is.EqualTo(FORGE_PLATFORM_OPERATION.LOCAL_CHANGE)); Assert.That(write.Result.Succeeded, Is.False);
         }
+        /// <summary>Encodes a fixture's cloud file contents.</summary>
+        /// <param name="value">The test value to encode.</param>
+        /// <returns>The UTF-8 bytes.</returns>
         private static byte[] Bytes(string value) => Encoding.UTF8.GetBytes(value);
-        private sealed class Token : IDisposable { private Action _dispose; internal Token(Action dispose) { _dispose = dispose; } public void Dispose() { var dispose = _dispose; _dispose = null; dispose?.Invoke(); } }
+        /// <summary>Counts callback registration disposal once per fake subscription.</summary>
+        private sealed class Token : IDisposable
+        {
+            private Action _dispose;
+
+            /// <summary>Creates a registration that records its first disposal.</summary>
+            /// <param name="dispose">The action that records disposal.</param>
+            internal Token(Action dispose) { _dispose = dispose; }
+
+            /// <summary>Invokes the disposal action once.</summary>
+            public void Dispose()
+            {
+                var dispose = _dispose;
+                _dispose = null;
+                dispose?.Invoke();
+            }
+        }
+        /// <summary>Provides deterministic account, stats and cloud behavior without a native client.</summary>
         private sealed class FakeServices : ISteamServicesBackend
         {
             internal string Account = "account"; internal bool Online = true, Enabled = true;
@@ -197,17 +245,60 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             internal Action<SteamNativeCompletion> Store, Read, Write;
             internal string WriteName; internal byte[] WriteBytes;
             public string CurrentUserId => Account; public bool Connected => Online;
+            /// <summary>Reports an existing locked achievement.</summary>
+            /// <param name="name">The requested achievement name.</param>
+            /// <param name="unlocked">The cached unlock state.</param>
+            /// <returns>True for the fake provider.</returns>
             public bool GetAchievement(string name, out bool unlocked) { unlocked = false; return true; }
+            /// <summary>Records a staged unlock.</summary>
+            /// <param name="name">The requested achievement name.</param>
+            /// <returns>True when the fake provider accepts it.</returns>
             public bool Unlock(string name) { Changes++; return true; }
+            /// <summary>Returns the current fake integer stat.</summary>
+            /// <param name="name">The requested stat name.</param>
+            /// <param name="value">The stored integer.</param>
+            /// <returns>True for the fake provider.</returns>
             public bool GetInteger(string name, out int value) { value = Integer; return true; }
+            /// <summary>Returns the current fake numeric stat.</summary>
+            /// <param name="name">The requested stat name.</param>
+            /// <param name="value">The stored number.</param>
+            /// <returns>True for the fake provider.</returns>
             public bool GetNumber(string name, out float value) { value = Number; return true; }
+            /// <summary>Stages a fake integer stat and records the mutation.</summary>
+            /// <param name="name">The requested stat name.</param>
+            /// <param name="value">The value to stage.</param>
+            /// <returns>True when the fake provider accepts it.</returns>
             public bool SetInteger(string name, int value) { Integer = value; Changes++; return true; }
+            /// <summary>Stages a fake numeric stat and records the mutation.</summary>
+            /// <param name="name">The requested stat name.</param>
+            /// <param name="value">The value to stage.</param>
+            /// <returns>True when the fake provider accepts it.</returns>
             public bool SetNumber(string name, float value) { Number = value; Changes++; return true; }
+            /// <summary>Records a pending store callback for the test to drive.</summary>
+            /// <param name="complete">The callback awaiting the test's simulated acknowledgement.</param>
+            /// <returns>The observable registration token.</returns>
             public IDisposable BeginStore(Action<SteamNativeCompletion> complete) { Store = complete; return new Token(() => Disposals++); }
+            /// <summary>Returns the configured fake cloud availability and quota.</summary>
+            /// <param name="availableBytes">The configured quota.</param>
+            /// <returns>Whether fake cloud access is enabled.</returns>
             public bool CloudEnabled(out ulong availableBytes) { availableBytes = Quota; return Enabled; }
+            /// <summary>Reports the size and timestamp of the fake cache file.</summary>
+            /// <param name="name">The requested cache name.</param>
+            /// <returns>The stored metadata, or a missing-file size.</returns>
             public SteamCloudFile InspectFile(string name) => new SteamCloudFile(FileBytes?.Length ?? -1, Timestamp);
+            /// <summary>Records a pending cloud read callback.</summary>
+            /// <param name="name">The requested cache name.</param>
+            /// <param name="length">The expected byte length.</param>
+            /// <param name="complete">The callback the test can invoke.</param>
+            /// <returns>The observable registration token.</returns>
             public IDisposable BeginRead(string name, int length, Action<SteamNativeCompletion> complete) { Read = complete; Reads++; return new Token(() => Disposals++); }
+            /// <summary>Captures the scoped name and bytes for a pending write.</summary>
+            /// <param name="name">The target cache name.</param>
+            /// <param name="bytes">The dispatched data.</param>
+            /// <param name="complete">The callback the test can invoke.</param>
+            /// <returns>The observable registration token.</returns>
             public IDisposable BeginWrite(string name, byte[] bytes, Action<SteamNativeCompletion> complete) { Write = complete; WriteName = name; WriteBytes = bytes; Writes++; return new Token(() => Disposals++); }
+            /// <summary>Delivers a copy of the current fake file to the pending read.</summary>
             internal void CompleteRead() => Read(new SteamNativeCompletion(true, "read", (byte[])FileBytes.Clone()));
         }
     }

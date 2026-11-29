@@ -34,6 +34,9 @@ namespace Geurts.GameForge.Steam
         public int maxCloudBytes = 1048576;
         [ForgeSection("Optional services"), BoxGroup("Optional services/Values", false), Tooltip("Main-thread callback deadline, 5–120 seconds. An uncertain write blocks further writes until a fresh session.")]
         public int operationTimeoutSeconds = 30;
+        /// <summary>Requires a nonzero AppID only for the explicitly selected Steam development-test mode.</summary>
+        /// <param name="value">The authored development AppID.</param>
+        /// <returns>Whether the displayed field is valid in the current mode.</returns>
         private bool ValidAppId(uint value) => mode != STEAM_EXECUTION_MODE.STEAM_DEVELOPMENT_TEST || value != 0;
         /// <summary>Checks the saved schema and local configuration without loading or initializing native Steam.</summary>
         /// <returns>The owner's unsupported configuration reason, or an empty string for supported local values.</returns>

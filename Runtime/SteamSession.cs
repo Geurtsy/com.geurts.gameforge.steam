@@ -26,6 +26,13 @@ namespace Geurts.GameForge.Steam
         private FORGE_PLATFORM_FACT _overlay = FORGE_PLATFORM_FACT.UNKNOWN;
         public ForgePlatformSnapshot Snapshot { get; private set; } = new ForgePlatformSnapshot("steam", FORGE_PLATFORM_AVAILABILITY.UNCONFIGURED, "Native activation is off. Configure explicitly for a development test.");
         internal string CleanupFailure { get; private set; }
+        /// <summary>Creates a session with injectable seams for native activation and lifecycle tests.</summary>
+        /// <param name="context">The owning Forge brick context.</param>
+        /// <param name="createBackend">Optional native backend factory.</param>
+        /// <param name="createHost">Optional runtime callback host factory.</param>
+        /// <param name="acquireGuard">Optional native attempt guard factory.</param>
+        /// <param name="isEditor">Optional Editor environment check.</param>
+        /// <param name="quit">Optional player exit action.</param>
         internal SteamSession(BrickContext context, Func<ISteamBackend> createBackend = null, Func<GameObject> createHost = null, Func<IDisposable> acquireGuard = null, Func<bool> isEditor = null, Action quit = null)
         {
             _context = context; _createBackend = createBackend ?? SteamBackendResolver.Create;
@@ -33,6 +40,10 @@ namespace Geurts.GameForge.Steam
             _acquireGuard = acquireGuard ?? SteamProcessGuard.Acquire;
             _isEditor = isEditor ?? (() => Application.isEditor); _quit = quit ?? (() => Application.Quit());
         }
+        /// <summary>Publishes neutral services and starts native Steam only for an allowed runtime configuration.</summary>
+        /// <param name="configuration">The reviewed Steam settings.</param>
+        /// <param name="runtime">Whether the application is running gameplay.</param>
+        /// <param name="configurationError">An optional issue already found while loading settings.</param>
         internal void Start(SteamConfiguration configuration, bool runtime, string configurationError = null)
         {
             if (_started) throw new InvalidOperationException("The session has already started."); _started = true;
@@ -71,6 +82,7 @@ namespace Geurts.GameForge.Steam
                 if (ForgeLog.CaptureAvailable) ForgeLog.Exception(error, null, "Steam");
             }
         }
+        /// <summary>Pumps the active native session and its deadlines, withdrawing the session on failure.</summary>
         internal void Tick()
         {
             if (!_pumping || _stopped) return;
@@ -83,6 +95,8 @@ namespace Geurts.GameForge.Steam
             if (_stopped || !_acceptObservations) return;
             Cleanup(); State(FORGE_PLATFORM_AVAILABILITY.FAILED, reason + (CleanupFailure == null ? "" : " Cleanup: " + CleanupFailure));
         }
+        /// <summary>Caches a live backend observation and publishes a status change when its facts differ.</summary>
+        /// <param name="value">The native session observation.</param>
         private void Observe(SteamObservation value)
         {
             if (_stopped || !_acceptObservations || value == null) return;
@@ -93,7 +107,12 @@ namespace Geurts.GameForge.Steam
                 Fact(value.Connected), Fact(_identity != null), Fact(value.OverlayAvailable), _overlay);
             if (changed) _context.Publish(new ForgePlatformStatusChanged(Snapshot));
         }
+        /// <summary>Converts a known native boolean to a platform availability fact.</summary>
+        /// <param name="value">The observed native value.</param>
+        /// <returns>Available for true and unavailable for false.</returns>
         private static FORGE_PLATFORM_FACT Fact(bool value) => value ? FORGE_PLATFORM_FACT.AVAILABLE : FORGE_PLATFORM_FACT.UNAVAILABLE;
+        /// <summary>Publishes an overlay transition while the native session owns the callback pump.</summary>
+        /// <param name="active">Whether the overlay is active.</param>
         private void Overlay(bool active)
         {
             if (!_pumping || _stopped || _overlay == Fact(active)) return;
@@ -101,18 +120,23 @@ namespace Geurts.GameForge.Steam
             Snapshot = new ForgePlatformSnapshot("steam", Snapshot.Availability, Snapshot.Reason, Snapshot.NativeSessionReady, Snapshot.ClientConnection, Snapshot.IdentityAvailability, Snapshot.OverlayAvailability, _overlay);
             _context.Publish(new ForgePlatformOverlayChanged("steam", _overlay));
         }
+        /// <summary>Publishes the session availability and clears its cached account identity.</summary>
+        /// <param name="availability">The new session availability.</param>
+        /// <param name="reason">The explanation provided to consumers.</param>
         private void State(FORGE_PLATFORM_AVAILABILITY availability, string reason)
         { _identity = null; Snapshot = new ForgePlatformSnapshot("steam", availability, reason); _context.Publish(new ForgePlatformStatusChanged(Snapshot)); }
         /// <summary>Reads cached identity without calling any native API.</summary>
         /// <param name="identity">Current observation, or null.</param>
         /// <returns>Whether the owning native session currently has an identity.</returns>
         public bool TryGetIdentity(out ForgePlatformIdentity identity) { identity = _identity; return identity != null && Snapshot.NativeSessionReady && !_stopped; }
+        /// <summary>Stops the owned session once and reports any cleanup failures.</summary>
         internal void Stop()
         {
             if (_stopped) return; _stopped = true; Cleanup();
             State(FORGE_PLATFORM_AVAILABILITY.STOPPED, CleanupFailure ?? "Owned Steam session stopped; cached identity cleared.");
             if (CleanupFailure != null) throw new InvalidOperationException(CleanupFailure);
         }
+        /// <summary>Withdraws dependent services before releasing native callbacks, the host and the process guard.</summary>
         private void Cleanup()
         {
             _pumping = false; _acceptObservations = false; _identity = null;
@@ -132,10 +156,15 @@ namespace Geurts.GameForge.Steam
             if (failures.Count > 0) CleanupFailure = "Steam cleanup failed: " + string.Join("; ", failures.Select(error => error.Message));
         }
     }
+    /// <summary>Owns an exclusive native development-attempt marker for a Windows x64 process.</summary>
     internal sealed class SteamProcessGuard : IDisposable
     {
         private FileStream _handle;
+        /// <summary>Takes ownership of a native development-attempt handle.</summary>
+        /// <param name="handle">The newly created process marker stream.</param>
         private SteamProcessGuard(FileStream handle) { _handle = handle; }
+        /// <summary>Creates the current process attempt marker after checking for a conflicting integration.</summary>
+        /// <returns>The guard that owns the marker handle.</returns>
         internal static IDisposable Acquire()
         {
             if (Application.platform != RuntimePlatform.WindowsEditor && Application.platform != RuntimePlatform.WindowsPlayer || IntPtr.Size != 8)

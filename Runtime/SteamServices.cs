@@ -104,12 +104,33 @@ namespace Geurts.GameForge.Steam
         private readonly int _thread = Thread.CurrentThread.ManagedThreadId;
         private readonly List<Pending> _pending = new List<Pending>();
         private bool _disposed, _statsBusy, _cloudBusy, _statsUncertain, _cloudUncertain;
+        /// <summary>Creates services with an owned configuration snapshot.</summary>
+        /// <param name="configuration">The optional startup settings to copy.</param>
+        /// <param name="backend">Resolves the current backend when a service is requested.</param>
+        /// <param name="clock">Optional monotonic clock in seconds.</param>
         internal SteamServices(SteamConfiguration configuration, Func<ISteamServicesBackend> backend, Func<double> clock = null)
         { _configuration = configuration == null ? new SteamConfiguration() : JsonUtility.FromJson<SteamConfiguration>(JsonUtility.ToJson(configuration)); _backend = backend; _clock = clock ?? (() => Time.realtimeSinceStartupAsDouble); }
+        /// <summary>Creates a platform operation outcome.</summary>
+        /// <param name="status">The observed operation status.</param>
+        /// <param name="message">The caller-facing explanation.</param>
+        /// <param name="uncertain">Whether the operation may have committed.</param>
+        /// <returns>The value returned to the caller.</returns>
         private static ForgePlatformResult Result(FORGE_PLATFORM_OPERATION status, string message, bool uncertain = false) => new ForgePlatformResult(status, message, uncertain);
+        /// <summary>Rejects access from outside the owning Unity main thread.</summary>
         private void MainThread() { if (Thread.CurrentThread.ManagedThreadId != _thread) throw new InvalidOperationException("Steam services require their owning Unity main thread."); }
+        /// <summary>Checks whether a name could be a published achievement or stat identifier.</summary>
+        /// <param name="name">The exact API name to check.</param>
+        /// <returns>Whether it has 1 to 128 ASCII letters, digits or underscores.</returns>
         internal static bool ValidApiName(string name) => name != null && Regex.IsMatch(name, "\\A[A-Za-z0-9_]{1,128}\\z");
+        /// <summary>Checks the format of an independently scoped cloud identifier.</summary>
+        /// <param name="name">The namespace or file identifier to check.</param>
+        /// <returns>Whether the value starts with a lowercase letter and uses at most 48 lower snake case characters.</returns>
         internal static bool ValidFileId(string name) => name != null && name.Length <= 48 && Regex.IsMatch(name, "\\A[a-z][a-z0-9]*(?:_[a-z0-9]+)*\\z");
+        /// <summary>Validates service opt-in and resolves a connected backend and observed account.</summary>
+        /// <param name="cloud">Whether this is a cloud request.</param>
+        /// <param name="backend">The available optional services backend.</param>
+        /// <param name="account">The user ID observed before dispatch.</param>
+        /// <returns>An availability issue, or null when the request can proceed.</returns>
         private ForgePlatformResult Ready(bool cloud, out ISteamServicesBackend backend, out string account)
         {
             MainThread(); backend = null; account = null;
@@ -120,8 +141,13 @@ namespace Geurts.GameForge.Steam
                 return Result(FORGE_PLATFORM_OPERATION.UNAVAILABLE, "A connected owned Steam session and observed account are required.");
             return null;
         }
+        /// <summary>Validates the format of an achievement or stat name.</summary>
+        /// <param name="name">The exact API name to check.</param>
+        /// <returns>An invalid-request outcome, or null for a valid name.</returns>
         private ForgePlatformResult Name(string name) => ValidApiName(name) ? null : Result(FORGE_PLATFORM_OPERATION.INVALID_REQUEST, "Use the exact published Steam API name (1–128 letters, digits or underscores).");
-        /// <inheritdoc/>
+        /// <summary>Reads the unlock state from the current account's achievement cache.</summary>
+        /// <param name="apiName">The exact published achievement name.</param>
+        /// <returns>The status and cached unlock state.</returns>
         public ForgePlatformValue<bool> GetAchievement(string apiName)
         {
             var issue = Ready(false, out var backend, out _) ?? Name(apiName);
@@ -129,7 +155,9 @@ namespace Geurts.GameForge.Steam
             bool ok = backend.GetAchievement(apiName, out bool value);
             return new ForgePlatformValue<bool>(Result(ok ? FORGE_PLATFORM_OPERATION.SUCCEEDED : FORGE_PLATFORM_OPERATION.UNAVAILABLE, ok ? "Observed Steam achievement cache." : "Achievement unavailable. Publish the exact API name in Steamworks and check this account's stats."), value);
         }
-        /// <inheritdoc/>
+        /// <summary>Reads an integer stat from the current account's cache.</summary>
+        /// <param name="apiName">The exact published integer stat name.</param>
+        /// <returns>The status and cached integer value.</returns>
         public ForgePlatformValue<int> GetInteger(string apiName)
         {
             var issue = Ready(false, out var backend, out _) ?? Name(apiName);
@@ -137,7 +165,9 @@ namespace Geurts.GameForge.Steam
             bool ok = backend.GetInteger(apiName, out int value);
             return new ForgePlatformValue<int>(Result(ok ? FORGE_PLATFORM_OPERATION.SUCCEEDED : FORGE_PLATFORM_OPERATION.UNAVAILABLE, ok ? "Observed integer stat cache." : "Published integer stat unavailable."), value);
         }
-        /// <inheritdoc/>
+        /// <summary>Reads a finite numeric stat from the current account's cache.</summary>
+        /// <param name="apiName">The exact published numeric stat name.</param>
+        /// <returns>The status and cached numeric value.</returns>
         public ForgePlatformValue<float> GetNumber(string apiName)
         {
             var issue = Ready(false, out var backend, out _) ?? Name(apiName);
@@ -145,16 +175,28 @@ namespace Geurts.GameForge.Steam
             bool ok = backend.GetNumber(apiName, out float value) && !float.IsNaN(value) && !float.IsInfinity(value);
             return new ForgePlatformValue<float>(Result(ok ? FORGE_PLATFORM_OPERATION.SUCCEEDED : FORGE_PLATFORM_OPERATION.UNAVAILABLE, ok ? "Observed numeric stat cache." : "Published finite numeric stat unavailable."), ok ? value : 0);
         }
-        /// <inheritdoc/>
+        /// <summary>Stages an unlock in the current account's achievement cache.</summary>
+        /// <param name="apiName">The exact published achievement name.</param>
+        /// <returns>The staging result. Server acknowledgement requires an explicit commit.</returns>
         public ForgePlatformResult Unlock(string apiName) => Change(apiName, backend => backend.Unlock(apiName));
-        /// <inheritdoc/>
+        /// <summary>Stages an absolute integer value in the current account's stats cache.</summary>
+        /// <param name="apiName">The exact published integer stat name.</param>
+        /// <param name="value">The absolute integer value to stage.</param>
+        /// <returns>The staging result.</returns>
         public ForgePlatformResult SetInteger(string apiName, int value) => Change(apiName, backend => backend.SetInteger(apiName, value));
-        /// <inheritdoc/>
+        /// <summary>Stages an absolute finite numeric value in the current account's stats cache.</summary>
+        /// <param name="apiName">The exact published numeric stat name.</param>
+        /// <param name="value">The absolute value to stage.</param>
+        /// <returns>The staging result, including rejection of non-finite values.</returns>
         public ForgePlatformResult SetNumber(string apiName, float value)
         {
             MainThread();
             return float.IsNaN(value) || float.IsInfinity(value) ? Result(FORGE_PLATFORM_OPERATION.INVALID_REQUEST, "Stat value must be finite.") : Change(apiName, backend => backend.SetNumber(apiName, value));
         }
+        /// <summary>Applies a cache change when the current stats session can accept it.</summary>
+        /// <param name="name">The published name for the change.</param>
+        /// <param name="change">Performs the scoped cache operation on the backend.</param>
+        /// <returns>The cache outcome or a reason the request could not proceed.</returns>
         private ForgePlatformResult Change(string name, Func<ISteamServicesBackend, bool> change)
         {
             var issue = Ready(false, out var backend, out _) ?? Name(name);
@@ -162,7 +204,9 @@ namespace Geurts.GameForge.Steam
             if (_statsBusy || _statsUncertain) return Result(FORGE_PLATFORM_OPERATION.BUSY, "Await the pending stats acknowledgement; uncertain storage requires a fresh Steam session.");
             return change(backend) ? Result(FORGE_PLATFORM_OPERATION.LOCAL_CHANGE, "Steam cache accepted the change. Commit explicitly to await server acknowledgement.") : Result(FORGE_PLATFORM_OPERATION.FAILED, "Steam refused the cache change. Check the published API name, stat type and constraints.");
         }
-        /// <inheritdoc/>
+        /// <summary>Requests server storage of the current stats cache and awaits the owned acknowledgement.</summary>
+        /// <param name="cancellation">Allows cancellation before dispatch.</param>
+        /// <returns>The acknowledgement outcome, including uncertain persistence if the callback is lost.</returns>
         public async Task<ForgePlatformResult> CommitAsync(CancellationToken cancellation = default)
         {
             var issue = Ready(false, out var backend, out string account);
@@ -180,6 +224,13 @@ namespace Geurts.GameForge.Steam
             catch (Exception error) { _statsUncertain = true; return Result(FORGE_PLATFORM_OPERATION.UNKNOWN, "Stats dispatch failed with uncertain effect: " + error.Message, true); }
             finally { _statsBusy = false; }
         }
+        /// <summary>Validates cloud opt-in and resolves the account, scoped name and available quota.</summary>
+        /// <param name="fileId">The logical cloud file identifier.</param>
+        /// <param name="backend">The connected cloud backend.</param>
+        /// <param name="account">The account observed before dispatch.</param>
+        /// <param name="name">The complete provider cache name.</param>
+        /// <param name="quota">The provider's available bytes.</param>
+        /// <returns>A validation issue, or null for an available scoped file.</returns>
         private ForgePlatformResult Cloud(string fileId, out ISteamServicesBackend backend, out string account, out string name, out ulong quota)
         {
             name = null; quota = 0;
@@ -191,7 +242,10 @@ namespace Geurts.GameForge.Steam
             name = _configuration.cloudNamespace + "__" + fileId + ".gfg";
             return null;
         }
-        /// <inheritdoc/>
+        /// <summary>Reads one scoped cloud file for the currently observed account.</summary>
+        /// <param name="fileId">The logical cloud file identifier.</param>
+        /// <param name="cancellation">Allows cancellation before dispatch.</param>
+        /// <returns>The read outcome and any usable bytes and revision.</returns>
         public Task<ForgeCloudRead> ReadAsync(string fileId, CancellationToken cancellation = default) => ReadForAccount(null, fileId, cancellation);
         /// <summary>Reads only the explicitly selected account; absent selection never falls back to another login.</summary>
         public Task<ForgeCloudRead> ReadForAccountAsync(string expectedUserId, string fileId, CancellationToken cancellation = default)
@@ -209,6 +263,11 @@ namespace Geurts.GameForge.Steam
             catch (Exception error) { return new ForgeCloudRead(Result(FORGE_PLATFORM_OPERATION.FAILED, "Cloud read failed: " + error.Message)); }
             finally { _cloudBusy = false; }
         }
+        /// <summary>Reads the named cache file and rechecks account and file metadata before returning bytes.</summary>
+        /// <param name="backend">The connected cloud backend.</param>
+        /// <param name="account">The account observed before the read.</param>
+        /// <param name="name">The complete provider cache name.</param>
+        /// <returns>The result and a revision for a successful read.</returns>
         private async Task<ForgeCloudRead> Read(ISteamServicesBackend backend, string account, string name)
         {
             var before = backend.InspectFile(name);
@@ -223,7 +282,12 @@ namespace Geurts.GameForge.Steam
             return new ForgeCloudRead(Result(FORGE_PLATFORM_OPERATION.SUCCEEDED, "Read the current account's Steam cache. Server sync and gameplay application are separate."), completion.Bytes,
                 new ForgeCloudRevision("steam", account, name, after.Timestamp, after.Length, Hash(completion.Bytes)));
         }
-        /// <inheritdoc/>
+        /// <summary>Writes one scoped file for the currently observed account after checking its reviewed revision.</summary>
+        /// <param name="fileId">The logical cloud file identifier.</param>
+        /// <param name="bytes">The intended file contents.</param>
+        /// <param name="expected">The reviewed revision, or null to require a new file.</param>
+        /// <param name="cancellation">Allows cancellation before dispatch.</param>
+        /// <returns>The outcome, including whether a timed-out write may have committed.</returns>
         public Task<ForgePlatformResult> WriteAsync(string fileId, byte[] bytes, ForgeCloudRevision expected = null, CancellationToken cancellation = default) => WriteForAccount(null, fileId, bytes, expected, cancellation);
         /// <summary>Pins create-only and replacement uploads to the selected account, independent of cached identity observations.</summary>
         public Task<ForgePlatformResult> WriteForAccountAsync(string expectedUserId, string fileId, byte[] bytes, ForgeCloudRevision expected = null, CancellationToken cancellation = default)
@@ -259,8 +323,20 @@ namespace Geurts.GameForge.Steam
             catch (Exception error) { if (dispatched) _cloudUncertain = true; return Result(dispatched ? FORGE_PLATFORM_OPERATION.UNKNOWN : FORGE_PLATFORM_OPERATION.FAILED, error.Message, dispatched); }
             finally { _cloudBusy = false; }
         }
+        /// <summary>Compares the file metadata and gameplay content recorded in two cache revisions.</summary>
+        /// <param name="a">The current cache revision.</param>
+        /// <param name="b">The reviewed revision, which may be absent.</param>
+        /// <returns>Whether the two revisions match for replacement.</returns>
         private static bool Matches(ForgeCloudRevision a, ForgeCloudRevision b) => b != null && a.Timestamp == b.Timestamp && a.Length == b.Length && a.Sha256 == b.Sha256;
+        /// <summary>Computes a content identifier for the gameplay bytes in a cache review.</summary>
+        /// <param name="bytes">The game data returned by Steam Cloud.</param>
+        /// <returns>The lowercase hexadecimal content identifier.</returns>
         private static string Hash(byte[] bytes) { using (var hash = SHA256.Create()) return BitConverter.ToString(hash.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant(); }
+        /// <summary>Registers a native operation with an owned deadline before dispatching it.</summary>
+        /// <param name="begin">Starts the operation and returns its callback registration.</param>
+        /// <param name="write">Whether missing acknowledgement leaves a mutation uncertain.</param>
+        /// <param name="cloud">Whether the operation belongs to cloud storage.</param>
+        /// <returns>The task completed by the callback or withdrawal of the registration.</returns>
         private Task<SteamNativeCompletion> Await(Func<Action<SteamNativeCompletion>, IDisposable> begin, bool write, bool cloud)
         {
             var pending = new Pending { Source = new TaskCompletionSource<SteamNativeCompletion>(), Deadline = _clock() + _configuration.operationTimeoutSeconds, Write = write, Cloud = cloud };
@@ -273,6 +349,9 @@ namespace Geurts.GameForge.Steam
             catch { Finish(pending, null); throw; }
             return pending.Source.Task;
         }
+        /// <summary>Completes a pending operation once and releases its owned callback.</summary>
+        /// <param name="pending">The operation whose deadline or callback fired.</param>
+        /// <param name="completion">The native result, or null if reliable acknowledgement is unavailable.</param>
         private void Finish(Pending pending, SteamNativeCompletion completion)
         {
             if (pending.Done) return; pending.Done = true; _pending.Remove(pending);
@@ -280,7 +359,24 @@ namespace Geurts.GameForge.Steam
             try { pending.Registration?.Dispose(); }
             finally { pending.Source.TrySetResult(completion); }
         }
-        internal void Tick() { MainThread(); foreach (var pending in _pending.ToArray()) if (_clock() >= pending.Deadline) Finish(pending, null); }
+        /// <summary>Expires callbacks at their individual deadlines using one shared frame time.</summary>
+        internal void Tick()
+        {
+            MainThread();
+            if (_pending.Count == 0) return;
+
+            double now = _clock();
+            for (int index = 0; index < _pending.Count; index++)
+            {
+                if (now >= _pending[index].Deadline)
+                {
+                    // Completion can reenter the service. Snapshot only when a deadline is due.
+                    foreach (var pending in _pending.ToArray())
+                        if (now >= pending.Deadline) Finish(pending, null);
+                    return;
+                }
+            }
+        }
         /// <summary>Withdraws owned callbacks and completes pending tasks without claiming native I/O was undone.</summary>
         public void Dispose()
         {
@@ -288,6 +384,7 @@ namespace Geurts.GameForge.Steam
             foreach (var pending in _pending.ToArray()) try { Finish(pending, null); } catch (Exception error) { failures.Add(error); }
             if (failures.Count > 0) throw new AggregateException("Steam service registration cleanup failed.", failures);
         }
+        /// <summary>Tracks an in-flight callback, its deadline and its mutation scope.</summary>
         private sealed class Pending { internal TaskCompletionSource<SteamNativeCompletion> Source; internal IDisposable Registration; internal double Deadline; internal bool Write, Cloud, Done; }
     }
 }
