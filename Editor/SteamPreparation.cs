@@ -19,6 +19,10 @@ namespace Geurts.GameForge.Steam.Editor
         public string Fingerprint { get; }
         public string Finding { get; }
         public bool CanCommit => string.IsNullOrEmpty(Finding);
+        /// <summary>Retains the serialized draft and its current admission evidence for a later explicit save.</summary>
+        /// <param name="json">The serialized profile or configuration draft retained for review.</param>
+        /// <param name="fingerprint">The local prerequisite and artifact state captured during review.</param>
+        /// <param name="finding">The current finding that may block this reviewed operation.</param>
         internal SteamConfigurationReview(string json, string fingerprint, string finding) { Json = json; Fingerprint = fingerprint; Finding = finding; }
     }
     /// <summary>One shared passive inspection/review/save path for the window and supported automation.</summary>
@@ -74,8 +78,15 @@ namespace Geurts.GameForge.Steam.Editor
             }
             catch (Exception error) { return Result(FORGE_OPERATION_STATUS.BLOCKED, error.Message, FORGE_VERIFICATION.UNKNOWN); }
         }
+        /// <summary>Creates a Forge operation result attributed to the Steam configuration owner.</summary>
+        /// <param name="status">The result status provided by the Steam preparation owner.</param>
+        /// <param name="detail">The actionable reason included in the operation result.</param>
+        /// <param name="verification">The verified capability scope for the reported operation.</param>
+        /// <returns>The status, diagnostic details and verification reported to the caller.</returns>
         private static ForgeOperationResult Result(FORGE_OPERATION_STATUS status, string detail, FORGE_VERIFICATION verification) =>
             new ForgeOperationResult(SteamBrick.PackageId, "save_steam_configuration", status, detail, new[] { ForgeTarget.File(SettingsPath) }, verification);
+        /// <summary>Reports current Editor and local prerequisite conditions that block Steam configuration writes.</summary>
+        /// <returns>The blocking explanation or null when the action is available.</returns>
         internal static string Gate()
         {
             string busy = ForgeEditorOperations.UnavailableReason; if (busy != null) return busy;
@@ -83,6 +94,9 @@ namespace Geurts.GameForge.Steam.Editor
             var foundation = CommandmentsIntegration.InspectLocalFoundation();
             return foundation.Ready && Version.TryParse(foundation.Version, out var version) && version >= new Version(0, 51, 0) ? null : "Validated local Commandments 0.51.0 or newer are required before saving. " + foundation.Reason;
         }
+        /// <summary>Captures configuration and local prerequisite inputs so a stale review cannot authorize writing.</summary>
+        /// <param name="draft">The exact serialized draft reviewed by the Steam owner.</param>
+        /// <returns>The comparison value for the current review state.</returns>
         private static string Fingerprint(string draft)
         {
             var evidence = new StringBuilder(draft).Append('\n').Append(Gate());
@@ -91,6 +105,8 @@ namespace Geurts.GameForge.Steam.Editor
             bool ready = Inspect(out string detail); evidence.Append(ready).Append(detail);
             return evidence.ToString();
         }
+        /// <summary>Collects separate local, passive and configuration findings without starting Steam.</summary>
+        /// <returns>The grouped local preparation findings.</returns>
         internal static ForgeAuthoringObjectResult Findings()
         {
             var findings = new List<ForgeAuthoringFinding>();

@@ -11,6 +11,7 @@ using UnityEngine.TestTools;
 
 namespace Geurts.GameForge.Steam.Tests
 {
+    /// <summary>Exercises non-native Steam overlay input and callback host lifetime in Play Mode.</summary>
     internal sealed class SteamLifecycleTests
     {
         /// <summary>Exercises the optional published Diagnostics input binding against the actual opt-in Steam component.</summary>
@@ -118,26 +119,44 @@ namespace Geurts.GameForge.Steam.Tests
                 overlay.Dispose(); Assert.That(gameplay.enabled, Is.False); Assert.That(ui.enabled, Is.True); other.Dispose(); Assert.That(gameplay.enabled, Is.True);
             }
         }
-        private sealed class InputActionAssetScope : IDisposable { internal readonly InputActionAsset Value = ScriptableObject.CreateInstance<InputActionAsset>(); public void Dispose() => UnityEngine.Object.DestroyImmediate(Value); }
+        /// <summary>Owns the temporary Input Action asset used by the Play Mode fixture.</summary>
+        private sealed class InputActionAssetScope : IDisposable { internal readonly InputActionAsset Value = ScriptableObject.CreateInstance<InputActionAsset>();
+        /// <summary>Releases the temporary Input Action asset.</summary>
+        public void Dispose() => UnityEngine.Object.DestroyImmediate(Value); }
+        /// <summary>Provides injected overlay observations through an isolated platform status owner.</summary>
         private sealed class OverlayOwner : IBrick, IForgePlatformStatus
         {
             public string Id => "com.geurts.gameforge.overlaytest"; public string DisplayName => "Test"; public string Version => "0.1.2"; public string[] Dependencies => Array.Empty<string>();
             private BrickContext _context;
             public ForgePlatformSnapshot Snapshot { get; private set; } = new ForgePlatformSnapshot("steam", FORGE_PLATFORM_AVAILABILITY.READY, "Injected test observations");
+            /// <summary>Registers the fixture platform status in the owning context.</summary>
+            /// <param name="context">The shared fixture brick context that owns the session.</param>
             public void Start(BrickContext context) { _context = context; context.Provide<IForgePlatformStatus>(this); }
+            /// <summary>Publishes the requested test overlay state through the registered context.</summary>
+            /// <param name="active">The overlay activity to publish in the fixture.</param>
             public void Active(bool active) { Snapshot = new ForgePlatformSnapshot("steam", FORGE_PLATFORM_AVAILABILITY.READY, "Injected test observations", overlayActive: active ? FORGE_PLATFORM_FACT.AVAILABLE : FORGE_PLATFORM_FACT.UNAVAILABLE); _context.Publish(new ForgePlatformOverlayChanged("steam", Snapshot.OverlayActive)); }
+            /// <summary>Stops the injected owner without calling native platform services.</summary>
             public void Stop() { }
         }
+        /// <summary>Owns the callback host and its injected backend for Play Mode scheduling checks.</summary>
         private sealed class HostOwner : IBrick, ISteamBackend
         {
             public string Id => "com.geurts.gameforge.hosttest"; public string DisplayName => "Test"; public string Version => "0.1.2"; public string[] Dependencies => Array.Empty<string>();
             internal int Pumps; internal GameObject Host; private SteamSession _session;
             public event Action<SteamObservation> ObservationChanged { add { } remove { } }
             public event Action<bool> OverlayChanged { add { } remove { } }
+            /// <summary>Creates the Steam session and its owned host in the retained bootstrap fixture.</summary>
+            /// <param name="context">The shared fixture brick context that owns the session.</param>
             public void Start(BrickContext context) { _session = new SteamSession(context, () => this, () => Host = ForgeBootstrap.CreateRuntimeHost("CTRL_Steam_Test"), () => this); _session.Start(new SteamConfiguration { mode = STEAM_EXECUTION_MODE.STEAM_DEVELOPMENT_TEST, developmentAppId = 480 }, true); }
+            /// <summary>Supplies a simulated disconnected observation for native start.</summary>
+            /// <param name="expectedAppId">The application ID requested by the fixture session.</param>
+            /// <returns>The injected backend state for the callback test.</returns>
             public SteamObservation Start(uint expectedAppId) => new SteamObservation(null, false, false);
+            /// <summary>Records that the owned host pumped its session.</summary>
             public void Pump() => Pumps++;
+            /// <summary>Accepts disposal without releasing any native resources.</summary>
             public void Dispose() { }
+            /// <summary>Stops the owned fixture session and its callback host.</summary>
             public void Stop() => _session?.Stop();
         }
     }

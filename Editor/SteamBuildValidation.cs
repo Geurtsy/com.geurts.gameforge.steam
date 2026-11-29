@@ -42,6 +42,8 @@ namespace Geurts.GameForge.Steam.Editor
             catch (Exception error) { findings.Add("Steam build evidence is unavailable: " + error.Message); }
             return findings;
         }
+        /// <summary>Checks the saved bootstrap scene in a preview and records missing or ambiguous runtime ownership.</summary>
+        /// <param name="findings">Receives the actionable findings from the saved scene check.</param>
         private static void InspectSavedBootstrap(List<string> findings)
         {
             Scene preview = default;
@@ -58,6 +60,9 @@ namespace Geurts.GameForge.Steam.Editor
             catch (Exception error) { findings.Add("Saved bootstrap could not be inspected: " + error.Message); }
             finally { if (preview.IsValid()) EditorSceneManager.ClosePreviewScene(preview); }
         }
+        /// <summary>Maps the current Windows scripting backend to the persisted Steam preparation label.</summary>
+        /// <param name="backend">The actual scripting backend selected for the Windows build.</param>
+        /// <returns>The label used for comparison with the saved build profile.</returns>
         private static string WindowsBackendName(ScriptingImplementation backend) => backend == ScriptingImplementation.Mono2x ? "Mono" : backend.ToString();
         /// <summary>Rejects an unsupported actual build without editing its settings.</summary>
         /// <param name="report">Unity's actual build request.</param>

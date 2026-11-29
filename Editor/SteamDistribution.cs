@@ -11,9 +11,12 @@ using UnityEngine;
 
 namespace Geurts.GameForge.Steam.Editor
 {
+    /// <summary>Shows read-only distribution profile eligibility through the shared themed Inspector.</summary>
     [CustomEditor(typeof(SteamDistributionProfile)), CanEditMultipleObjects]
     internal sealed class SteamDistributionProfileEditor : ForgeThemedEditor
     {
+        /// <summary>Collects an independent profile review for each selected distribution asset.</summary>
+        /// <returns>The profile findings grouped by inspected asset.</returns>
         protected override IEnumerable<ForgeAuthoringObjectResult> EvaluateAuthoring()
         {
             foreach (var targetObject in targets)
@@ -31,12 +34,21 @@ namespace Geurts.GameForge.Steam.Editor
         public string Fingerprint { get; }
         public string Finding { get; }
         public bool TemplateOnly { get; }
+        /// <summary>Retains the reviewed profile, output destination and current artifact evidence for explicit generation.</summary>
+        /// <param name="json">The serialized profile or configuration draft retained for review.</param>
+        /// <param name="output">The reviewed output directory for the distribution files.</param>
+        /// <param name="fingerprint">The local prerequisite and artifact state captured during review.</param>
+        /// <param name="finding">The current finding that may block this reviewed operation.</param>
+        /// <param name="template">Whether the review produces an example instead of launch-ready output.</param>
         internal SteamDistributionReview(string json, string output, string fingerprint, string finding, bool template)
         { ProfileJson = json; OutputDirectory = output; Fingerprint = fingerprint; Finding = finding; TemplateOnly = template; }
     }
     /// <summary>Passive artifact inventory and reviewed SteamPipe drafts. Never authenticates, invokes steamcmd or sets a branch live.</summary>
     public static class SteamDistribution
     {
+        /// <summary>Checks the bounded lower snake case identity used by distribution output.</summary>
+        /// <param name="id">The bounded identity proposed for the profile or output.</param>
+        /// <returns>True when the supplied identity is admissible.</returns>
         internal static bool ValidId(string id) => id != null && id.Length <= 48 && System.Text.RegularExpressions.Regex.IsMatch(id, "\\A[a-z][a-z0-9]*(?:_[a-z0-9]+)*\\z");
         /// <summary>Freezes the authored profile and current file membership, size and modification time without creating any files.</summary>
         /// <param name="profile">An explicit owned distribution asset or transient draft.</param>
@@ -93,7 +105,15 @@ namespace Geurts.GameForge.Steam.Editor
             catch (Exception error) { return new ForgeOperationResult(SteamBrick.PackageId, "create_steam_distribution_draft", FORGE_OPERATION_STATUS.BLOCKED, error.Message + (created.Count > 0 ? " Partial draft files remain for explicit review; nothing was uploaded." : ""), created.Select(ForgeTarget.File), FORGE_VERIFICATION.UNKNOWN); }
             finally { if (profile) UnityEngine.Object.DestroyImmediate(profile); }
         }
+        /// <summary>Rejects quotes and control characters before inserting a value into VDF syntax.</summary>
+        /// <param name="value">The supplied text or configuration value to validate.</param>
+        /// <returns>The checked VDF value.</returns>
         private static string Vdf(string value) { if (value.IndexOfAny(new[] { '"', '\r', '\n', '\0' }) >= 0) throw new IOException("VDF paths cannot contain quotes or control characters."); return value; }
+        /// <summary>Creates one reviewed output file and records it for scoped cleanup on failure.</summary>
+        /// <param name="directory">The reviewed destination for the generated artifact.</param>
+        /// <param name="fileName">The owned artifact filename beneath the reviewed output directory.</param>
+        /// <param name="text">The exact text to write to the generated artifact.</param>
+        /// <param name="created">The paths created this time and eligible for targeted cleanup.</param>
         private static void Create(string directory, string fileName, string text, List<string> created)
         {
             string path = Path.Combine(directory, fileName); RegularPath(path);
@@ -101,6 +121,8 @@ namespace Geurts.GameForge.Steam.Editor
             using (var writer = new StreamWriter(stream, new UTF8Encoding(false))) writer.Write(text.Replace("\r\n", "\n").Replace("\n", "\r\n"));
             created.Add(path);
         }
+        /// <summary>Checks the supplied artifact path and its parents for unsafe filesystem indirection.</summary>
+        /// <param name="path">The local file or directory whose prerequisite evidence is checked.</param>
         internal static void RegularPath(string path)
         {
             string current = Path.GetFullPath(path);
@@ -112,6 +134,9 @@ namespace Geurts.GameForge.Steam.Editor
             }
         }
         internal const string ReceiptName = "forge_steam_build.json";
+        /// <summary>Captures the current artifact inventory used to detect a stale distribution review.</summary>
+        /// <param name="root">The exact local directory owning the reviewed build artifacts.</param>
+        /// <returns>The ordered inventory fingerprint.</returns>
         internal static string Inventory(string root)
         {
             RegularPath(root);
@@ -132,7 +157,11 @@ namespace Geurts.GameForge.Steam.Editor
             }
             entries.Sort(StringComparer.Ordinal); return string.Join("\n", entries);
         }
+        /// <summary>Records the configuration and executable evidence for a reviewed customer launch.</summary>
         [Serializable] internal sealed class Receipt { public int schemaVersion = 1; public string packageVersion; public uint appId; public string mode; public string backend; public string sdkCommit; public bool nativeAcceptanceVerified; }
+        /// <summary>Requires the current customer build receipt to match the requested AppID and reviewed artifacts.</summary>
+        /// <param name="root">The exact local directory owning the reviewed build artifacts.</param>
+        /// <param name="appId">The expected Steam application identity for this check.</param>
         internal static void VerifyCustomerReceipt(string root, uint appId)
         {
             string path = Path.Combine(root, ReceiptName); RegularPath(path);
