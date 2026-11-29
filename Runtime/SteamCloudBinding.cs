@@ -39,12 +39,16 @@ namespace Geurts.GameForge.Steam
         public void UploadNew() => Write(false);
         /// <summary>Replaces only the exact account-qualified cache content from ReviewRemote or Download.</summary>
         public void ReplaceReviewed() => Write(true);
+        /// <summary>Resolves the current owned Steam cloud capability for an explicitly invoked binding action.</summary>
+        /// <returns>The Steam cloud service when the live capability is available.</returns>
         private IForgeCloudStorage Service()
         {
             string issue = ConfigurationIssue(); if (issue != null) { result.Invoke(issue); return null; }
             if (BrickHost.Current?.TryGet<IForgeCloudStorage>(out var service) == true) return service;
             result.Invoke("No cloud provider is available. Local saves remain usable."); return null;
         }
+        /// <summary>Asynchronously reviews or downloads the selected scoped file and checks binding lifetime before updating results.</summary>
+        /// <param name="apply">Whether to publish the decoded text through the download event.</param>
         private async void Read(bool apply)
         {
             if (!isActiveAndEnabled) return;
@@ -61,6 +65,8 @@ namespace Geurts.GameForge.Steam
             catch (Exception error) { if (this && isActiveAndEnabled && generation == _generation) result.Invoke("Cloud text read failed: " + error.Message); }
             finally { _busy = false; }
         }
+        /// <summary>Dispatches a new-file or reviewed-replacement write through the current Steam cloud provider.</summary>
+        /// <param name="replace">Whether the caller is applying a previously reviewed cache revision.</param>
         private async void Write(bool replace)
         {
             if (!isActiveAndEnabled) return;
@@ -77,6 +83,7 @@ namespace Geurts.GameForge.Steam
             catch (Exception error) { if (this && isActiveAndEnabled && generation == _generation) result.Invoke("Cloud text write failed: " + error.Message); }
             finally { _busy = false; }
         }
+        /// <summary>Drops the reviewed file and invalidates pending UI results when the binding disables.</summary>
         private void OnDisable() { _generation++; _review = null; }
     }
 }

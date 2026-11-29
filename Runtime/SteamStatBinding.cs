@@ -19,6 +19,8 @@ namespace Geurts.GameForge.Steam
         /// <summary>Checks this authored API name without calling Steam.</summary>
         /// <returns>An actionable finding, or null.</returns>
         public string ConfigurationIssue() => SteamServices.ValidApiName(apiName) ? null : "Choose a published stat API name (letters, digits or underscores, at most 128).";
+        /// <summary>Resolves the neutral stats provider after checking the authored API name.</summary>
+        /// <returns>The provider if available, otherwise null after reporting the issue.</returns>
         private IForgeAchievements Service()
         {
             string issue = ConfigurationIssue(); if (issue != null) { result.Invoke(issue); return null; }
@@ -38,7 +40,10 @@ namespace Geurts.GameForge.Steam
             try { var outcome = await service.CommitAsync(); if (this && isActiveAndEnabled && generation == _generation) Report(outcome); }
             catch (Exception error) { if (this && isActiveAndEnabled && generation == _generation) result.Invoke("Stats request failed: " + error.Message); }
         }
+        /// <summary>Publishes the operation status and message on the authored result event.</summary>
+        /// <param name="outcome">The stats result to report.</param>
         private void Report(ForgePlatformResult outcome) => result.Invoke(outcome.Status + ": " + outcome.Message);
+        /// <summary>Invalidates outstanding asynchronous results when the binding is disabled.</summary>
         private void OnDisable() { _generation++; }
     }
 }

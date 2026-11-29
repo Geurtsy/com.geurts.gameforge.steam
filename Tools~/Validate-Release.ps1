@@ -4,6 +4,10 @@ Set-StrictMode -Version Latest
 $RepositoryRoot = [IO.Path]::GetFullPath($RepositoryRoot)
 function Read-Json([string]$Relative) { return [IO.File]::ReadAllText((Join-Path $RepositoryRoot $Relative)) | ConvertFrom-Json }
 function Require([bool]$Condition, [string]$Message) { if (-not $Condition) { throw $Message } }
+function Get-StableUnityVersion([string]$Value) {
+    Require ($Value -match '^(?<build>\d+\.\d+\.\d+)f(?<release>\d+)$') "Invalid final Unity Editor version: $Value"
+    return [version]("$($Matches.build).$($Matches.release)")
+}
 function Resolve-Owned([string]$Relative) {
     Require (-not [IO.Path]::IsPathRooted($Relative) -and $Relative -notmatch '(^|[\\/])\.\.([\\/]|$)') "Unsafe release path: $Relative"
     $path = [IO.Path]::GetFullPath((Join-Path $RepositoryRoot $Relative))
@@ -125,23 +129,36 @@ foreach ($recipe in @($documents.integrationRecipes)) {
 # Release evidence uses recorded versions and Git pins, never a content-digest gate.
 if ($RequireUnityEvidence) {
     $evidence = Read-Json 'Documentation~/AIUsabilityValidation.json'
-    Require ($evidence.packageVersion -eq $package.version -and $evidence.unityVersion -eq '6000.6.3f1') 'Unity evidence does not match the current source/version.'
+    $minimumUnity = Get-StableUnityVersion "$($package.unity).$($package.unityRelease)"
+    $testedUnity = Get-StableUnityVersion $evidence.unityVersion
+    Require ($evidence.packageId -ceq $package.name -and $evidence.packageVersion -ceq $package.version -and
+        $capability.validation.unityVersion -ceq $evidence.unityVersion -and $testedUnity -ge $minimumUnity) 'Unity evidence does not match the current release or supported Editor baseline.'
+    $testedCommit = $evidence.testedSourceCommit
+    Require ($testedCommit -cmatch '^[0-9a-f]{40}$') 'Unity evidence must identify an exact Git candidate.'
+    $testedPackage = @($evidence.testedPackageSources | Where-Object { $_.packageId -ceq $package.name })
+    Require ($testedPackage.Count -eq 1 -and $testedPackage[0].source -ceq 'git' -and
+        $testedPackage[0].version -ceq $package.version -and $testedPackage[0].commit -ceq $testedCommit -and
+        $testedPackage[0].gitUrl -ceq "$($package.repository.url)#$testedCommit") 'Unity Package Manager did not resolve the exact release candidate from its owning Git source.'
+    & git -C $RepositoryRoot merge-base --is-ancestor $testedCommit HEAD
+    Require ($LASTEXITCODE -eq 0) 'The tested source commit must be present in the candidate Git history.'
+    & git -C $RepositoryRoot diff --quiet $testedCommit -- package.json Runtime Editor Tests Tools~/Examples Samples~
+    Require ($LASTEXITCODE -eq 0) 'The package source or executable examples differ from the Unity-tested Git candidate.'
+    $compiler = $evidence.compilerQualification
+    Require ($compiler.diagnosticPolicyVersion -ceq 'native-default-diagnostics-v1' -and
+        $compiler.testedSourceCommit -ceq $testedCommit -and $compiler.unityVersion -ceq $evidence.unityVersion -and
+        $compiler.diagnostics -eq 0 -and $compiler.inputsUnchanged -eq $true) 'Default diagnostic-policy compiler proof is missing or does not match source.'
+    $compiled = @($compiler.assemblies)
+    Require (@($compiled | Where-Object { $_.diagnostics -ne 0 -or $_.sourceCount -lt 1 }).Count -eq 0) 'The replayed Editor compiler graph has failures or missing inputs.'
+    foreach ($assembly in @('Geurts.GameForge.Steam', 'Geurts.GameForge.Steam.Backend', 'Geurts.GameForge.Steam.Editor', 'Geurts.GameForge.Steam.Editor.Tests')) {
+        Require (@($compiled | Where-Object { $_.assembly -ceq $assembly }).Count -eq 1) "Missing scoped compiler evidence: $assembly"
+    }
     foreach ($recipe in @($documents.integrationRecipes)) {
         if ($null -eq $recipe) { continue }
         $record = @($evidence.integrationRecipes | Where-Object { $_.source -eq $recipe.source })
         Require ($record.Count -eq 1 -and $record[0].compiled -and $record[0].failed -eq 0 -and $record[0].skipped -eq 0) "Integration recipe was not compiled and exercised successfully: $($recipe.source)"
         foreach ($testName in $recipe.tests) { Require ($testName -in @($record[0].passedTests)) "Integration recipe test was not executed: $testName" }
     }
-    if ($evidence.PSObject.Properties.Name -contains 'visualAcceptance') {
-        $visual = $evidence.visualAcceptance
-        Require ($visual.status -ceq 'user-waived' -and $visual.visualWaived -eq $true -and $visual.passed -eq $false -and
-            $visual.userInstruction -ceq 'Ignore visual checks and push. Continue live queue.' -and $visual.desktopControlStopped -eq $true -and
-            $visual.compilerWaived -eq $false -and $visual.functionalFailuresWaived -eq $false -and
-            $visual.packageVersion -eq $package.version) 'Visual waiver is absent, broader than authorized, or stale.'
-    }
-    Require ($evidence.compilerQualification.diagnosticPolicyVersion -ceq 'native-default-diagnostics-v1' -and
-        $evidence.compilerQualification.diagnostics -eq 0 -and $evidence.compilerQualification.inputsUnchanged -eq $true) 'Default diagnostic-policy compiler proof is missing or does not match source.'
-    Require ($evidence.failed -eq 0 -and $evidence.passed -gt 0 -and $evidence.examplesCompiled) 'Unity validation/examples did not pass.'
+    Require ($evidence.failed -eq 0 -and $evidence.skipped -eq 0 -and $evidence.passed -gt 0 -and $evidence.examplesCompiled) 'Unity validation/examples did not pass.'
     if ($evidence.PSObject.Properties.Name -contains 'publicationReady') { Require ([bool]$evidence.publicationReady) 'Required acceptance is still pending. See the candidate validation record before publishing.' }
 }
 [pscustomobject]@{ Package=$package.name; Version=$package.version; CurrentGuides=$current.Count; Operations=@($capability.operations).Count; UnityEvidenceRequired=[bool]$RequireUnityEvidence } | ConvertTo-Json -Compress

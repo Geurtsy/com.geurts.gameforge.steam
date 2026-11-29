@@ -44,7 +44,7 @@ Use the [reproducible test setup](#reproduce-the-recipe-test) for the exact sour
 
 Complete the [account-free Steamworks.NET prerequisite](https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/main/GeurtsTechniques/GeurtsSteamIntegrationTechnique.md#package-prerequisite-and-installation) as part of fixture project setup; native Steam remains off.
 
-Use a new disposable Unity 6000.6.3f1 project at a short root, for example `Z:/CodexData/Work/gft` on CYBORGCORE. Keep the live game closed to these commands. Install God and this package from their exact current catalogue Git pins, import licensed Odin Inspector and Quantum Console separately, and use Unity Test Framework 1.8.0. Include `com.geurts.gameforge.steam` in the disposable manifest's `testables` array so its `Geurts.GameForge.Steam.Editor.Tests` assembly participates. No optional peer brick is required for this recipe.
+Use a new disposable project on the Unity Editor version listed in the current validation record at a short root, for example `Z:/CodexData/Work/gft` on CYBORGCORE. Keep the live game closed to these commands. Install God and this package from their exact current catalogue Git pins, import licensed Odin Inspector and Quantum Console separately, and use Unity Test Framework 1.8.0. Include `com.geurts.gameforge.steam` in the disposable manifest's `testables` array so its `Geurts.GameForge.Steam.Editor.Tests` assembly participates. No optional peer brick is required for this recipe.
 
 Close that disposable Editor, then run the published import helper from this package's `Tools~/Examples/` directory:
 
@@ -68,7 +68,7 @@ The Steam test changes/restores only its isolated module settings file, includin
 ```json
 {
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.6.1",
+  "packageVersion": "0.6.2",
   "dependencies": {
     "com.geurts.gameforge.god": "0.45.0",
     "com.unity.inputsystem": "1.20.0",

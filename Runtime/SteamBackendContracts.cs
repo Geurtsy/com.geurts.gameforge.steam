@@ -50,10 +50,13 @@ namespace Geurts.GameForge.Steam
         /// <returns>True means Steam requested relaunch and this process must quit without initialization.</returns>
         bool RestartIfNecessary(uint appId);
     }
+    /// <summary>Resolves the conditionally compiled Steamworks.NET adapter while keeping ordinary local mode independent.</summary>
     internal static class SteamBackendResolver
     {
         internal const string FactoryType = "Geurts.GameForge.Steam.Backend.SteamworksBackendFactory, Geurts.GameForge.Steam.Backend";
         internal static bool Available => Type.GetType(FactoryType, false) != null;
+        /// <summary>Creates the current supported native backend factory instance when available.</summary>
+        /// <returns>The selected backend, or null when no supported factory exists.</returns>
         internal static ISteamBackend Create()
         {
             var type = Type.GetType(FactoryType, false);

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.2
+
+- Check Steam service deadlines once per callback frame and allocate a callback snapshot only when an operation expires.
+- Document the runtime contracts and verify the callback path, integration recipe and installed wrapper in Unity 6000.6.10f1 using an exact Git candidate.
+- Bind release validation to the tested Git source, default compiler diagnostics and executable recipe results.
+
 ## 0.6.1
 
 - Remove SDK binary checksum, release-evidence digest and SteamPipe inventory-hash gates. Preserve current account-pinned cloud behavior, source identity/version, x64 PE/import validation, AppID/build profiles, safe paths and zero-warning/functional acceptance.

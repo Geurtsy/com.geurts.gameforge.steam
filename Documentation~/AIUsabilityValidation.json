@@ -1,91 +1,98 @@
 {
-  "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.6.1",
-  "publicationReady": true,
-  "recordedUtc": "2026-11-11T04:55:48.252419+00:00",
-  "documentationAuthorityCommit": "5cebb3dbaee26a717e4fe3bae2630cb26f3a5bea",
-  "unityVersion": "6000.6.3f1",
-  "testedSourceCommit": "aabfaeb3fef8facfa5d07a4f73bf6886e7bd6771",
-  "testedPackageSources": {
-    "com.geurts.gameforge.compatibility": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#c5deef57420c70790261ad61fd3638cbbf623f62",
-    "com.geurts.gameforge.god": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#694ed3c68456f3162113cb0d24af0934d84d7733",
-    "com.geurts.gameforge.multiplayer": "https://github.com/Geurtsy/GeurtsGameForge.git?path=Packages/com.geurts.gameforge.multiplayer#2bce9aa337a964ba3501853378d86c1eb49e9bc7",
-    "com.geurts.gameforge.steam": "https://github.com/Geurtsy/com.geurts.gameforge.steam.git#e3ed838c7e2b01c0049d4b03b89f506bfe626c26",
-    "com.geurts.gameforge.bigbang": "https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#04d5d48eddeca865223bc7dc61e94dd9a7b7e248"
-  },
-  "passed": 66,
+  "packageVersion": "0.6.2",
+  "unityVersion": "6000.6.10f1",
+  "testedSourceCommit": "5b64f0a000711a72a0449bcf4043ad891ab1eee9",
+  "commandmentsVersion": "0.81.18",
+  "commandmentsCommit": "c6a0aec10719fb1d2fef9aed94a09aae29fe8482",
+  "testedPackageSources": [
+    {
+      "packageId": "com.geurts.gameforge.steam",
+      "version": "0.6.2",
+      "source": "git",
+      "commit": "5b64f0a000711a72a0449bcf4043ad891ab1eee9",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.steam.git#5b64f0a000711a72a0449bcf4043ad891ab1eee9"
+    },
+    {
+      "packageId": "com.geurts.gameforge.god",
+      "version": "0.48.2",
+      "source": "git",
+      "commit": "4af362a990f66b431184805f4e3715afa6b32ea6",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#4af362a990f66b431184805f4e3715afa6b32ea6"
+    },
+    {
+      "packageId": "com.geurts.gameforge.compatibility",
+      "version": "0.6.3",
+      "source": "git",
+      "commit": "dae019cbc10071ccc4228791b0c1c754a0190eeb",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#dae019cbc10071ccc4228791b0c1c754a0190eeb"
+    },
+    {
+      "packageId": "com.rlabrecque.steamworks.net",
+      "version": "2025.164.2-geurts.1",
+      "source": "git",
+      "commit": "236dc2e20b1f89fc31f298e4156044f7aae357d4",
+      "sourceLocation": "Locally prepared immutable Git fork of Steamworks.NET for Compatibility's Windows x64 Unity 6.6 profile."
+    }
+  ],
+  "dependencyProfile": [
+    "Windows x64 Editor with a .NET Framework API profile and local native activation off",
+    "Locally licensed Odin Inspector 4.1.0.0 and Quantum Console 2.6.7",
+    "Unity Test Framework 1.8.0 and Input System 1.20.0"
+  ],
+  "passed": 25,
   "failed": 0,
   "skipped": 0,
-  "passedTests": [
-    "Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests.CustomerEditorPlayNeverRestartsOrInitializes",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests.CustomerRestartIsAnExplicitOptIn",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests.RealIdentityIsRequiredAndLegacyDeferredSettingsStayInvalid",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests.RestartFalsePrecedesInitAndUsesTheCustomerIdentity",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests.RestartTrueQuitsWithoutInitializationOrOwnedNativeShutdown",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamDistributionTests.AccountFreeDraftRetainsPlaceholdersPreviewAndNoCredentials",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamDistributionTests.AuthoredProfileRetainsItsScriptAndValuesAfterReimport",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamDistributionTests.CustomerInventoryRejectsDevelopmentAndAccountArtifacts(\"steam_appid.txt\")",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamDistributionTests.CustomerInventoryRejectsDevelopmentAndAccountArtifacts(\"Game.Tests.dll\")",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamDistributionTests.CustomerInventoryRejectsDevelopmentAndAccountArtifacts(\"nunit.framework.dll\")",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamDistributionTests.CustomerInventoryRejectsDevelopmentAndAccountArtifacts(\".env\")",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamDistributionTests.CustomerInventoryRejectsDevelopmentAndAccountArtifacts(\"loginusers.vdf\")",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamDistributionTests.InvalidAndSampleIdentitiesCannotCreateDrafts",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamDistributionTests.PlayerReceiptChecksAppProfileWithoutContentChecksum(\"Mono\")",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamDistributionTests.PlayerReceiptChecksAppProfileWithoutContentChecksum(\"IL2CPP\")",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.BuildPreparationRequiresTheActualBackendToMatchSavedConfiguration(Mono2x,\"Mono\")",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.BuildPreparationRequiresTheActualBackendToMatchSavedConfiguration(IL2CPP,\"IL2CPP\")",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.ChangedSavedStateRejectsStaleReviewWithoutOverwritingNewValues",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.ExplicitLocalReviewAndSavePreservesDefaultNativeOff",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.Il2CppLocalConfigurationUsesTheSharedReviewAndSavePath",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.InactiveConfigurationTabReportsCurrentDraftAndClearsAfterCorrection",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.InstalledWrapperHasCompatibleCurrentPassiveEvidence",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.MalformedSavedSettingsCannotBeOverwrittenByAFreshDraft",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.NativeBinaryUsesArchitectureWithoutChecksum(34404,True)",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.NativeBinaryUsesArchitectureWithoutChecksum(332,False)",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.PassiveWindowPreservesMalformedSavedSettings",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.PassiveWindowProvidesHelpAndConfigurationWithNoSaveSideEffect",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.ReviewFreezesCallerDraftAndRejectsUnsupportedModes",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.SupportedDescriptorsDoNotExecuteProjectWork",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamReloadTests.LocalModeSurvivesBothReloadsDisabled",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamReloadTests.LocalModeSurvivesDisabledDomainReload",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamReloadTests.LocalModeSurvivesDisabledSceneReload",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamReloadTests.LocalModeSurvivesOrdinaryReloads",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.AccountPinnedCreateRequiresSelectedRealAccount",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.BindingValidationAndUtf8InputsArePassive",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.CachedAchievementAndTypedStatsNeedExplicitAcknowledgement",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.CancellationBeforeDispatchAndAfterDispatchHaveDifferentEvidence",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.CloudBusyTimeoutAndLateCallbackDoNotClaimUndoOrSuccess",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.CloudScopeOptInLimitsQuotaAndOfflineStateRefuseDispatch",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.FailedStoreDoesNotCertifyAchievements",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.InvalidApiAndNonfiniteValuesPreserveTheCache",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.LocalModeAndDisabledServicesNeverResolveAnAdapter",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.NativeIoFailureRetainsUncertaintyAndBlocksCloudRetry",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.NewCloudFileIsScopedCopiedAndAcknowledgesOnlyTheCache",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.NewOnlyPreservesExistingDataAndReplacementRequiresContentReview",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.OversizedRemoteFilesArePreservedWithoutReading",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.ReadAccountAndMetadataChangesDiscardReturnedData",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.ReviewedReplacementChecksAccountAndExactFile",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.ShutdownCompletesOwnedReadsAndWritesWithoutNativeUndoClaims",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.StatsAccountChangeDoesNotAcknowledgeAnotherAccount",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.StatsTimeoutBlocksRetryAndIgnoresLateAcknowledgement",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.CleanupFailureIsRetainedWhileOtherOwnedResourcesAreReleased",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.DisconnectAndPersonaChangesRemainSeparateFromInitializedSession",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.DuplicateProviderCannotAcquireAnotherBackendOrReplaceExistingCapabilities",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.EditorAuthoringStaysPassiveEvenWithSavedNativeTestDefaults",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.ExplicitStopDuringPumpKeepsStoppedStatus",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.FailedInitializationDisposesPartialAdapterAndNeverPumps",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.LateCallbacksAfterFailureCannotResurrectCachedReadiness",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.LocalModeNeverCreatesBackendHostOrNativeGuard",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.OverlayNotificationsAreDeduplicatedAndResetOnStop",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.PumpFailureClearsActiveOverlayForInputConsumers",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.PumpFailureStopsAndDisposesOnceAndClearsIdentity",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.RemovingOwnerRemovesNeutralCapabilitiesForOptionalConsumers",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.SharedNativeConsumerPreservesOwnerAndReportsWithdrawal",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.UnsupportedConfigurationFailsWithoutNativeAcquisition",
-    "Geurts.GameForge.Examples.Tests.SteamIntegrationRecipeTests.LocalConfigurationRequiresUnchangedReviewedEvidence"
-  ],
   "examplesCompiled": true,
+  "editMode": {
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0,
+    "passedTests": [
+      "Geurts.GameForge.Examples.Tests.SteamIntegrationRecipeTests.LocalConfigurationRequiresUnchangedReviewedEvidence",
+      "Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests.CustomerEditorPlayNeverRestartsOrInitializes",
+      "Geurts.GameForge.Steam.Editor.Tests.SteamPendingCost.WaitWithoutExpiring(0)",
+      "Geurts.GameForge.Steam.Editor.Tests.SteamPendingCost.WaitWithoutExpiring(1)",
+      "Geurts.GameForge.Steam.Editor.Tests.SteamPendingCost.WaitWithoutExpiring(2)",
+      "Geurts.GameForge.Steam.Editor.Tests.SteamPreparationTests.InstalledWrapperHasCompatibleCurrentPassiveEvidence",
+      "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.AccountPinnedCreateRequiresSelectedRealAccount",
+      "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.BindingValidationAndUtf8InputsArePassive",
+      "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.CachedAchievementAndTypedStatsNeedExplicitAcknowledgement",
+      "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.CancellationBeforeDispatchAndAfterDispatchHaveDifferentEvidence",
+      "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.CloudBusyTimeoutAndLateCallbackDoNotClaimUndoOrSuccess",
+      "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.CloudScopeOptInLimitsQuotaAndOfflineStateRefuseDispatch",
+      "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.FailedStoreDoesNotCertifyAchievements",
+      "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.InvalidApiAndNonfiniteValuesPreserveTheCache",
+      "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.LocalModeAndDisabledServicesNeverResolveAnAdapter",
+      "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.NativeIoFailureRetainsUncertaintyAndBlocksCloudRetry",
+      "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.NewCloudFileIsScopedCopiedAndAcknowledgesOnlyTheCache",
+      "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.NewOnlyPreservesExistingDataAndReplacementRequiresContentReview",
+      "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.OversizedRemoteFilesArePreservedWithoutReading",
+      "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.PendingOperationsExpireAtTheirOwnDeadlines",
+      "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.ReadAccountAndMetadataChangesDiscardReturnedData",
+      "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.ReviewedReplacementChecksAccountAndExactFile",
+      "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.ShutdownCompletesOwnedReadsAndWritesWithoutNativeUndoClaims",
+      "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.StatsAccountChangeDoesNotAcknowledgeAnotherAccount",
+      "Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.StatsTimeoutBlocksRetryAndIgnoresLateAcknowledgement"
+    ],
+    "skippedTests": []
+  },
+  "playMode": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 1,
+    "passedTests": [
+      "Geurts.GameForge.Steam.Tests.SteamLifecycleTests.AuthoredOverlayInputCooperatesWithAnotherOwnerAndProviderRemoval",
+      "Geurts.GameForge.Steam.Tests.SteamLifecycleTests.CallbackHostPumpsDuringSimulationPauseAndStopsAfterDisposal",
+      "Geurts.GameForge.Steam.Tests.SteamLifecycleTests.OverlayAndAnotherOwnerRestoreGameplayOnlyAfterBothLeasesRelease"
+    ],
+    "skippedTests": [
+      {
+        "test": "Geurts.GameForge.Steam.Tests.SteamLifecycleTests.OptionalDiagnosticsConsoleBindingRetainsItsOwnInputLease",
+        "reason": "Optional Diagnostics peer is absent; the ordinary Steam lifecycle remains independent."
+      }
+    ]
+  },
   "integrationRecipes": [
     {
       "source": "Tools~/Examples/GameIntegrationRecipe.cs",
@@ -98,23 +105,378 @@
     }
   ],
   "compilerQualification": {
+    "unityVersion": "6000.6.10f1",
+    "profile": "Windows batch-mode Editor test fixture",
+    "scope": "Complete resolved native Unity Roslyn response closure for the isolated fixture. Replaced response outputs and references with replayed assemblies, retained native flags/analyzers, and treated all compiler warnings as errors with default diagnostics.",
     "diagnosticPolicyVersion": "native-default-diagnostics-v1",
+    "testedSourceCommit": "5b64f0a000711a72a0449bcf4043ad891ab1eee9",
     "diagnostics": 0,
-    "assemblies": 156,
-    "inputs": 5495,
     "inputsUnchanged": true,
-    "diagnosticPolicyCopiesUnchanged": true,
-    "inputObservation": "file-size-and-mtime; no content-hash validation",
-    "scope": "Every discovered source-bearing native Csc response, default compiler/analyzer diagnostic severity restored only in private copies; actual native flags/policy inputs remain unchanged",
-    "privateFullReport": "Task evidence strict-current-minimum/qualification.json; private paths and licensed input inventories are not redistributed."
+    "verifiedInputCount": 1936,
+    "sourceCount": 1556,
+    "assemblies": [
+      {
+        "assembly": "UnityEngine.TestRunner",
+        "sourceCount": 148,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "UnityEngine.UI",
+        "sourceCount": 89,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "UnityEditor.TestRunner",
+        "sourceCount": 247,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "UnityEditor.UI",
+        "sourceCount": 42,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "com.rlabrecque.steamworks.net",
+        "sourceCount": 108,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.Compatibility.Editor",
+        "sourceCount": 7,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "QFSW.QC.Editor.Tools",
+        "sourceCount": 1,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "QFSW.QC.QGUI",
+        "sourceCount": 3,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.InputSystem",
+        "sourceCount": 428,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.InternalAPIEngineBridge.004",
+        "sourceCount": 3,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "com.rlabrecque.steamworks.net.editor",
+        "sourceCount": 5,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.InputSystem.DocCodeSamples",
+        "sourceCount": 3,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.InputSystem.ForUI",
+        "sourceCount": 2,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.InputSystem.TestFramework",
+        "sourceCount": 7,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.TextMeshPro",
+        "sourceCount": 59,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "QFSW.QC",
+        "sourceCount": 114,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.InputSystem.ForUI.Editor",
+        "sourceCount": 2,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.TextMeshPro.Editor",
+        "sourceCount": 55,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "UnityEditor.UI.Analytics",
+        "sourceCount": 3,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.God",
+        "sourceCount": 27,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "QFSW.QC.Demo",
+        "sourceCount": 4,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "QFSW.QC.Editor",
+        "sourceCount": 8,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "QFSW.QC.Extras",
+        "sourceCount": 19,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "QFSW.QC.Grammar",
+        "sourceCount": 15,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "QFSW.QC.Parsers",
+        "sourceCount": 19,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "QFSW.QC.ScanRules",
+        "sourceCount": 2,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "QFSW.QC.Serializers",
+        "sourceCount": 13,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "QFSW.QC.Suggestors",
+        "sourceCount": 11,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "QFSW.QC.UI",
+        "sourceCount": 5,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.God.Editor",
+        "sourceCount": 76,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.Steam",
+        "sourceCount": 11,
+        "ownerSources": [
+          "Runtime/AssemblyInfo.cs",
+          "Runtime/SteamAchievementBinding.cs",
+          "Runtime/SteamBackendContracts.cs",
+          "Runtime/SteamBrick.cs",
+          "Runtime/SteamCallbackHost.cs",
+          "Runtime/SteamCloudBinding.cs",
+          "Runtime/SteamConfiguration.cs",
+          "Runtime/SteamOverlayInput.cs",
+          "Runtime/SteamServices.cs",
+          "Runtime/SteamSession.cs",
+          "Runtime/SteamStatBinding.cs"
+        ],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.Steam.Backend",
+        "sourceCount": 2,
+        "ownerSources": [
+          "Runtime/Backend/SteamNativeSource.cs",
+          "Runtime/Backend/SteamworksBackend.cs"
+        ],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.Steam.Editor",
+        "sourceCount": 8,
+        "ownerSources": [
+          "Editor/AssemblyInfo.cs",
+          "Editor/SteamBuildValidation.cs",
+          "Editor/SteamDistribution.cs",
+          "Editor/SteamDistributionProfile.cs",
+          "Editor/SteamPreparation.cs",
+          "Editor/SteamPrerequisiteInspector.cs",
+          "Editor/SteamSettingsView.cs",
+          "Editor/SteamWindow.cs"
+        ],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.Steam.PlayMode.Tests",
+        "sourceCount": 1,
+        "ownerSources": [
+          "Tests/PlayMode/SteamLifecycleTests.cs"
+        ],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.Steam.Editor.Tests",
+        "sourceCount": 9,
+        "ownerSources": [
+          "Tools~/Examples/AutomationExample.cs",
+          "Tools~/Examples/GameIntegrationRecipe.cs",
+          "Tools~/Examples/GameIntegrationRecipeTests.cs",
+          "Tests/Editor/SteamCustomerLaunchTests.cs",
+          "Tests/Editor/SteamDistributionTests.cs",
+          "Tests/Editor/SteamPreparationTests.cs",
+          "Tests/Editor/SteamServicesTests.cs",
+          "Tests/Editor/SteamSessionTests.cs"
+        ],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      }
+    ]
   },
-  "visualChecks": {
-    "required": false,
-    "performed": false,
-    "policy": "Current Commandments prohibit visual checks; earlier private captures are not current acceptance evidence."
+  "callbackWaitBenchmark": {
+    "scope": "Main-thread GC.Alloc events and fake clock reads for 4096 warmed managed ticks at t=0 with 0, 1 or 2 pending callbacks. Stats commit and cloud write registrations are held open by a fake backend. Repeated timings are fixture microbenchmarks.",
+    "baselineGitCommit": "ae1c6c75e46717f599be10332c324025763ba3d2",
+    "baseline": [
+      {
+        "pending": 0,
+        "allocationEvents": 0,
+        "clockReads": 0,
+        "profiledTicks": 4096,
+        "medianNanosecondsPerTick": 59.094
+      },
+      {
+        "pending": 1,
+        "allocationEvents": 4096,
+        "clockReads": 4096,
+        "profiledTicks": 4096,
+        "medianNanosecondsPerTick": 195.105
+      },
+      {
+        "pending": 2,
+        "allocationEvents": 4096,
+        "clockReads": 8192,
+        "profiledTicks": 4096,
+        "medianNanosecondsPerTick": 264.124
+      }
+    ],
+    "candidate": [
+      {
+        "pending": 0,
+        "allocationEvents": 0,
+        "clockReads": 0,
+        "profiledTicks": 4096,
+        "medianNanosecondsPerTick": 27.881
+      },
+      {
+        "pending": 1,
+        "allocationEvents": 0,
+        "clockReads": 4096,
+        "profiledTicks": 4096,
+        "medianNanosecondsPerTick": 53.918
+      },
+      {
+        "pending": 2,
+        "allocationEvents": 0,
+        "clockReads": 4096,
+        "profiledTicks": 4096,
+        "medianNanosecondsPerTick": 58.557
+      }
+    ]
+  },
+  "summaryAudit": {
+    "scope": "All 13 Runtime C# files and the changed SteamServicesTests.cs.",
+    "files": 14,
+    "missingSummaries": 0,
+    "syntaxErrors": 0
   },
   "unverified": [
-    "Real native Steam/FishySteamworks account/AppID/device acceptance, overlay and customer distribution; local/injected tests do not establish them.",
-    "Other scripting backends, platforms, editors or rendering features beyond the recorded source/native compilation and focused workflows."
-  ]
+    "Optional Diagnostics peer integration was absent from the Play Mode fixture.",
+    "Native Steam login, overlay rendering, hardware, real cloud/achievement server, player and depot acceptance were outside this follow-up.",
+    "Current Editor tests exercise the maintained wrapper. Earlier release records report the other tested profiles."
+  ],
+  "publicationReady": true
 }

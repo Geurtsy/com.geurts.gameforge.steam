@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.6.1",
+  "packageVersion": "0.6.2",
   "maturity": "pre_release",
   "prerequisites": [
     {
@@ -104,7 +104,8 @@
       "provider": "runtime",
       "operations": [],
       "validation": [
-        "See current owning validation record for tested source pins, functional scope and compiler qualification."
+        "See current owning validation record for tested source pins, functional scope and compiler qualification.",
+        "In the fake-backend Editor benchmark, waiting ticks allocated zero managed objects before a callback deadline."
       ]
     },
     {
@@ -115,7 +116,8 @@
       "provider": "runtime",
       "operations": [],
       "validation": [
-        "See current owning validation record for tested source pins, functional scope and compiler qualification."
+        "See current owning validation record for tested source pins, functional scope and compiler qualification.",
+        "In the fake-backend Editor benchmark, waiting ticks allocated zero managed objects before a callback deadline."
       ]
     },
     {
@@ -185,8 +187,8 @@
     }
   ],
   "validation": {
-    "unityVersion": "6000.6.3f1",
-    "scope": "Recorded focused nonvisual native tests and complete default-diagnostic compiler qualification passed; native Steam remains unverified.",
+    "unityVersion": "6000.6.10f1",
+    "scope": "Windows x64 Editor tests resolved from an exact Git candidate, including pending deadlines, current wrapper/backend preparation, the integration recipe and compilation of the Editor dependency graph with default diagnostics.",
     "unverified": [
       "Real native Steam/FishySteamworks account/AppID/device acceptance, overlay and customer distribution; local/injected tests do not establish them.",
       "Other scripting backends, platforms, editors or rendering features beyond the recorded source/native compilation and focused workflows."

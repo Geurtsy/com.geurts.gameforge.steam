@@ -21,8 +21,11 @@ namespace Geurts.GameForge.Steam
         private BrickRegistry _registry;
         private Action _unsubscribe, _capabilityUnsubscribe;
         private ForgeInputSuspensionLease _lease;
+        /// <summary>Connects overlay state to the current God registry when this component is enabled.</summary>
         private void OnEnable() => Connect();
+        /// <summary>Releases and reconnects overlay input ownership only when the active Forge registry changes.</summary>
         private void Update() { if (_registry != BrickHost.Current) { Release(); Disconnect(); Connect(); } }
+        /// <summary>Subscribes to Steam overlay and provider lifetime changes through the current registry.</summary>
         private void Connect()
         {
             _registry = BrickHost.Current; if (_registry == null) return;
@@ -34,6 +37,7 @@ namespace Geurts.GameForge.Steam
             });
             Reconcile();
         }
+        /// <summary>Applies the cached active Steam overlay state when a provider is available.</summary>
         private void Reconcile()
         {
             if (_registry.TryGet<IForgePlatformStatus>(out var status) && status.Snapshot.ProviderId == "steam")
@@ -49,7 +53,11 @@ namespace Geurts.GameForge.Steam
                 if (string.IsNullOrWhiteSpace(name) || actions.FindActionMap(name, false) == null) return "Select existing gameplay map names from the authored Input Action Asset: " + (name ?? "<empty>") + ".";
             return "";
         }
+        /// <summary>Checks that the authored gameplay maps can be resolved before acquiring a suspension lease.</summary>
+        /// <returns>Whether the shared input configuration validator found no issue.</returns>
         private bool HasValidGameplayMaps() => ConfigurationIssue().Length == 0;
+        /// <summary>Acquires or releases this component's input suspension in response to Steam overlay state.</summary>
+        /// <param name="value">The provider and effective overlay state reported through God.</param>
         private void Changed(ForgePlatformOverlayChanged value)
         {
             if (value.ProviderId != "steam") return;
@@ -58,8 +66,11 @@ namespace Geurts.GameForge.Steam
             var maps = gameplayMaps.Select(name => actions.FindActionMap(name, true)).ToArray();
             if (maps.Length > 0) _lease = ForgeInputSuspension.Acquire(maps);
         }
+        /// <summary>Releases only this component's gameplay map suspension lease.</summary>
         private void Release() { var lease = _lease; _lease = null; lease?.Dispose(); }
+        /// <summary>Unsubscribes from the current registry and clears both provider and overlay observers.</summary>
         private void Disconnect() { _unsubscribe?.Invoke(); _unsubscribe = null; _capabilityUnsubscribe?.Invoke(); _capabilityUnsubscribe = null; _registry = null; }
+        /// <summary>Releases input and registry ownership when the overlay component is disabled.</summary>
         private void OnDisable() { try { Release(); } finally { Disconnect(); } }
     }
 }

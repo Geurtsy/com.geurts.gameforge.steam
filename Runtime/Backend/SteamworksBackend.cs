@@ -16,6 +16,7 @@ namespace Geurts.GameForge.Steam.Backend
         /// <returns>The adapter, to be started and disposed by one Forge session.</returns>
         public ISteamBackend Create() => new SteamworksBackend();
     }
+    /// <summary>Owns a reviewed Steamworks.NET session lease and the native callback registrations used by platform services.</summary>
     internal sealed class SteamworksBackend : ISteamBackend, ISteamServicesBackend, ISteamLaunchBackend, ISteamSharedNativeBackend
     {
         private readonly List<IDisposable> _callbacks = new List<IDisposable>();
@@ -60,13 +61,19 @@ namespace Geurts.GameForge.Steam.Backend
             _callbacks.Add(Callback<PersonaStateChange_t>.Create(value => Refresh()));
             return Read();
         }
+        /// <summary>Reads the connected account identity, login state and overlay availability from the owned Steam session.</summary>
+        /// <returns>The observed platform facts for the current session.</returns>
         private SteamObservation Read()
         {
             var id = SteamUser.GetSteamID();
             return new SteamObservation(id.IsValid() ? new ForgePlatformIdentity("steam", id.m_SteamID.ToString(CultureInfo.InvariantCulture), SteamFriends.GetPersonaName()) : null,
                 SteamUser.BLoggedOn(), SteamUtils.IsOverlayEnabled());
         }
+        /// <summary>Publishes newly observed platform facts while this backend owns an active session.</summary>
         private void Refresh() { if (_owned && !_disposed) ObservationChanged?.Invoke(Read()); }
+        /// <summary>Applies the explicitly selected customer restart policy before initialization.</summary>
+        /// <param name="appId">The real game AppID for the inactive Windows customer player.</param>
+        /// <returns>Whether Steam requested that this process exit after relaunch.</returns>
         public bool RestartIfNecessary(uint appId)
         {
             if (_owned || _disposed || _lease != null || UnityEngine.Application.isEditor || appId == 0 || appId == 480) throw new InvalidOperationException("Customer restart requires an inactive standalone adapter and a real game AppID.");
@@ -77,25 +84,58 @@ namespace Geurts.GameForge.Steam.Backend
             _pendingSource.Prepare();
             return SteamAPI.RestartAppIfNecessary(new AppId_t(appId));
         }
+        /// <summary>Rejects native service calls after the active session lease has been withdrawn.</summary>
         private void RequireSession() { if (!_owned || _disposed || _lease?.Available != true) throw new InvalidOperationException(_lease?.Reason ?? "This adapter has no active native lease."); }
         public string CurrentUserId { get { RequireSession(); var id = SteamUser.GetSteamID(); return id.IsValid() ? id.m_SteamID.ToString(CultureInfo.InvariantCulture) : null; } }
         public bool Connected { get { RequireSession(); return SteamUser.BLoggedOn(); } }
+        /// <summary>Reads an achievement's current Steam cache state.</summary>
+        /// <param name="name">The published achievement API name.</param>
+        /// <param name="unlocked">Receives the cached unlocked state.</param>
+        /// <returns>Whether Steam returned an achievement value.</returns>
         public bool GetAchievement(string name, out bool unlocked) { RequireSession(); return SteamUserStats.GetAchievement(name, out unlocked); }
+        /// <summary>Sets an achievement in the current user's local Steam cache.</summary>
+        /// <param name="name">The published achievement API name.</param>
+        /// <returns>Whether the cache accepted the change.</returns>
         public bool Unlock(string name) { RequireSession(); return SteamUserStats.SetAchievement(name); }
+        /// <summary>Reads an integer stat from the current user's Steam cache.</summary>
+        /// <param name="name">The published integer stat name.</param>
+        /// <param name="value">Receives the cached statistic.</param>
+        /// <returns>Whether Steam returned an integer.</returns>
         public bool GetInteger(string name, out int value) { RequireSession(); return SteamUserStats.GetStat(name, out value); }
+        /// <summary>Reads a floating-point stat from the current user's Steam cache.</summary>
+        /// <param name="name">The published floating-point stat name.</param>
+        /// <param name="value">Receives the cached statistic.</param>
+        /// <returns>Whether Steam returned a number.</returns>
         public bool GetNumber(string name, out float value) { RequireSession(); return SteamUserStats.GetStat(name, out value); }
+        /// <summary>Sets an integer stat in the current user's local cache.</summary>
+        /// <param name="name">The published integer stat name.</param>
+        /// <param name="value">The authored integer value to set.</param>
+        /// <returns>Whether Steam accepted the cache change.</returns>
         public bool SetInteger(string name, int value) { RequireSession(); return SteamUserStats.SetStat(name, value); }
+        /// <summary>Sets a floating-point stat in the current user's local cache.</summary>
+        /// <param name="name">The published floating-point stat name.</param>
+        /// <param name="value">The validated number to set.</param>
+        /// <returns>Whether Steam accepted the cache change.</returns>
         public bool SetNumber(string name, float value) { RequireSession(); return SteamUserStats.SetStat(name, value); }
+        /// <summary>Checks both cloud opt-ins and reads the currently available Remote Storage quota.</summary>
+        /// <param name="availableBytes">Receives quota available for this account and app.</param>
+        /// <returns>Whether both opt-ins and quota evidence are available.</returns>
         public bool CloudEnabled(out ulong availableBytes)
         {
             RequireSession(); availableBytes = 0;
             return SteamRemoteStorage.IsCloudEnabledForAccount() && SteamRemoteStorage.IsCloudEnabledForApp() && SteamRemoteStorage.GetQuota(out _, out availableBytes);
         }
+        /// <summary>Reads local file existence, byte length and timestamp without starting a transfer.</summary>
+        /// <param name="name">The service-scoped native Remote Storage file name.</param>
+        /// <returns>The cached file facts, with a negative length for a missing file.</returns>
         public SteamCloudFile InspectFile(string name)
         {
             RequireSession();
             return SteamRemoteStorage.FileExists(name) ? new SteamCloudFile(SteamRemoteStorage.GetFileSize(name), SteamRemoteStorage.GetFileTimestamp(name)) : new SteamCloudFile(-1, 0);
         }
+        /// <summary>Registers the current AppID's store result and dispatches the explicit stats commit.</summary>
+        /// <param name="complete">The service callback observing the native store result.</param>
+        /// <returns>The owned registration that can be withdrawn on timeout or shutdown.</returns>
         public IDisposable BeginStore(Action<SteamNativeCompletion> complete)
         {
             RequireSession();
@@ -104,6 +144,11 @@ namespace Geurts.GameForge.Steam.Backend
             catch { callback.Dispose(); throw; }
             return callback;
         }
+        /// <summary>Dispatches a bounded cache read and verifies the returned offset, length and payload status.</summary>
+        /// <param name="name">The scoped native Remote Storage file name.</param>
+        /// <param name="length">The expected read length in bytes.</param>
+        /// <param name="complete">The service callback receiving the recorded outcome.</param>
+        /// <returns>The owned native call-result registration.</returns>
         public IDisposable BeginRead(string name, int length, Action<SteamNativeCompletion> complete)
         {
             RequireSession();
@@ -123,6 +168,11 @@ namespace Geurts.GameForge.Steam.Backend
             catch { owned.Dispose(); throw; }
             return owned;
         }
+        /// <summary>Dispatches a complete cache write and reports availability of a reliable native result.</summary>
+        /// <param name="name">The scoped native Remote Storage file name.</param>
+        /// <param name="bytes">The retained payload for the write.</param>
+        /// <param name="complete">The service callback receiving the recorded outcome.</param>
+        /// <returns>The owned native call-result registration.</returns>
         public IDisposable BeginWrite(string name, byte[] bytes, Action<SteamNativeCompletion> complete)
         {
             RequireSession();
@@ -136,15 +186,23 @@ namespace Geurts.GameForge.Steam.Backend
             catch { owned.Dispose(); throw; }
             return owned;
         }
+        /// <summary>Adds a disposable native callback to this backend's cleanup inventory.</summary>
+        /// <param name="callback">The callback registration to own.</param>
+        /// <returns>A disposable registration that removes itself on release.</returns>
         private IDisposable Own(IDisposable callback)
         {
             var owned = new Registration(this, callback); _callbacks.Add(owned); return owned;
         }
+        /// <summary>Tracks one native callback and withdraws it from the owning backend on disposal.</summary>
         private sealed class Registration : IDisposable
         {
             private readonly SteamworksBackend _owner;
             private IDisposable _callback;
+            /// <summary>Records the backend and the exact callback this token owns.</summary>
+            /// <param name="owner">The backend that tracks the registration.</param>
+            /// <param name="callback">The native registration released by this token.</param>
             internal Registration(SteamworksBackend owner, IDisposable callback) { _owner = owner; _callback = callback; }
+            /// <summary>Releases this owned callback once and removes its tracking entry before disposing it.</summary>
             public void Dispose() { var callback = _callback; if (callback == null) return; _callback = null; _owner._callbacks.Remove(this); callback.Dispose(); }
         }
         /// <summary>Pumps owned callbacks every eligible frame and refreshes connectivity at bounded intervals.</summary>
