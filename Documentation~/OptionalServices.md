@@ -1,6 +1,6 @@
 # Explicit achievements, stats and cloud data
 
-**Version:** 0.6.1
+**Version:** 0.6.2
 
 These optional services are implemented behind the pinned Steamworks.NET adapter. Both switches are off by default. Managed tests and local builds do not establish real-account, achievement-server or cloud synchronization acceptance.
 
@@ -20,7 +20,7 @@ Borrow `IForgeAchievements` or `IForgeCloudStorage` from God using `BrickContext
 
 The SDK 1.64 profile synchronizes stats before process launch; it no longer exposes RequestCurrentStats. Exact achievement/stat accessors can still fail when dashboard configuration is missing, unpublished or mismatched. Unlock and stat setters report LOCAL_CHANGE. Commit awaits an owned, AppID-filtered UserStatsStored callback; only its successful result means server acknowledgement. After timeout, dispatch exception or account uncertainty, further stats writes require a fresh session so a late uncorrelated callback cannot acknowledge another commit. No automatic retries or resets occur.
 
-Remote Storage names combine the configured lower_snake_case namespace and file ID as `<namespace>__<file_id>.gfg`. The double-underscore delimiter cannot occur inside valid IDs, so different namespace/file combinations cannot alias. Each ID is limited to 48 characters; filesystem paths and traversal are rejected. Payloads are bounded by the configured limit (default 1 MiB, maximum 16 MiB), account/app cloud opt-in and actual reported quota. Input bytes and successful read bytes are copied. One cloud operation is active at a time. Async call results are owned and disposed on completion, timeout, failure or stop.
+Remote Storage names combine the configured lower_snake_case namespace and file ID as `<namespace>__<file_id>.gfg`. The double-underscore delimiter cannot occur inside valid IDs, so different namespace/file combinations cannot alias. Each ID is limited to 48 characters; filesystem paths and traversal are rejected. Payloads are bounded by the configured limit (default 1 MiB, maximum 16 MiB), account/app cloud opt-in and actual reported quota. Input bytes and successful read bytes are copied. One cloud operation is active at a time. Async call results are owned and disposed on completion, timeout, failure or stop. While callbacks are pending, the owner checks their individual deadlines against one frame time. A timed-out mutation may have committed. Review the current session state before retrying.
 
 Cancellation is honoured before dispatch, including after a replacement review read. A dispatched operation is awaited; unregistering a callback cannot undo Steam I/O. A missing write result is UNKNOWN with MayHaveCommitted and blocks further cloud writes until a fresh session. Account changes discard read data or retain write uncertainty. Local saves stay intact in every cloud outcome.
 
@@ -42,7 +42,7 @@ Preserve local/remote copies on conflict. Re-read before deliberate replacement.
 ```json
 {
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.6.1",
+  "packageVersion": "0.6.2",
   "dependencies": {
     "com.geurts.gameforge.god": "0.45.0",
     "com.unity.inputsystem": "1.20.0",
