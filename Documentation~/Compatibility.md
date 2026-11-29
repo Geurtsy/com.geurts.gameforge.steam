@@ -21,6 +21,8 @@ The preparation release must record actual EditMode, PlayMode, standalone local 
 
 Primary references: [selected wrapper release](https://github.com/rlabrecque/Steamworks.NET/releases/tag/2025.164.1), [wrapper installation](https://steamworks.github.io/installation/), [Valve API lifecycle](https://partner.steamgames.com/doc/sdk/api), and [Valve overlay requirements](https://partner.steamgames.com/doc/features/overlay). Wrapper code is MIT licensed in its source repository; Valve SDK/native redistribution has its own terms. No vendor SDK or binary is redistributed by this Forge package.
 
+Local Steam preparation selects unique managed assemblies from a current observation and checks compiler sources against a single normalized package root. This check stays passive, and the independent Compatibility owner still admits maintained wrapper sources.
+
 <!-- GEURTS-RELEASE-CONTEXT:BEGIN -->
 ```json
 {
@@ -30,7 +32,7 @@ Primary references: [selected wrapper release](https://github.com/rlabrecque/Ste
     "com.unity.inputsystem": "1.20.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   },
-  "packageVersion": "0.6.2"
+  "packageVersion": "0.6.3"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

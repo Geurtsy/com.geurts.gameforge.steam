@@ -8,6 +8,7 @@ using UnityEngine;
 
 namespace Geurts.GameForge.Steam.Editor.Tests
 {
+    /// <summary>Exercises Steam runtime lifetime, callback ownership and managed failure recovery using isolated ports.</summary>
     internal sealed class SteamSessionTests
     {
         private BrickRegistry _registry;
@@ -112,6 +113,8 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             Assert.Throws<InvalidOperationException>(() => second.Session.Start(Native(), true)); Assert.That(_factories, Is.Zero);
             Assert.That(_registry.TryGet<IForgePlatformStatus>(out var status), Is.True); Assert.That(status, Is.SameAs(_owner.Session));
         }
+        /// <summary>Creates the opt-in development test configuration used by the injected backend.</summary>
+        /// <returns>The fixture configuration for a controlled Steam session.</returns>
         private static SteamConfiguration Native() => new SteamConfiguration { mode = STEAM_EXECUTION_MODE.STEAM_DEVELOPMENT_TEST, developmentAppId = 480 };
         /// <summary>Checks shared backends skip a second guard and clear platform identity after owner withdrawal.</summary>
         [Test]
@@ -165,17 +168,31 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             /// <summary>Releases only the consumer lease.</summary>
             public void Dispose() { _lease.Invalidated -= Withdrawn; _lease.Dispose(); }
         }
-        private sealed class Token : IDisposable { private readonly Action _dispose; internal Token(Action dispose) { _dispose = dispose; } public void Dispose() => _dispose(); }
+        /// <summary>Owns one cleanup callback for an injected session resource.</summary>
+        private sealed class Token : IDisposable { private readonly Action _dispose;
+        /// <summary>Retains the cleanup callback released by the fixture.</summary>
+        /// <param name="dispose">The callback releasing the owned fixture resource.</param>
+        internal Token(Action dispose) { _dispose = dispose; }
+        /// <summary>Disposes the injected resource using its owning callback.</summary>
+        public void Dispose() => _dispose(); }
+        /// <summary>Supplies the isolated brick context for the session under test.</summary>
         private sealed class Harness : IBrick
         {
             private readonly Func<BrickContext, SteamSession> _create;
             public string Id { get; }
             public string DisplayName => "Test owner"; public string Version => "0.1.2"; public string[] Dependencies => Array.Empty<string>();
             internal SteamSession Session;
+            /// <summary>Retains the session factory and the fixture service identity.</summary>
+            /// <param name="create">The fixture callback creating the injected session.</param>
+            /// <param name="id">The bounded identity proposed for the profile or output.</param>
             internal Harness(Func<BrickContext, SteamSession> create, string id = "com.geurts.gameforge.teststeam") { _create = create; Id = id; }
+            /// <summary>Creates the injected session and registers it with the isolated context.</summary>
+            /// <param name="context">The shared fixture brick context that owns the session.</param>
             public void Start(BrickContext context) => Session = _create(context);
+            /// <summary>Stops any session still retained by the fixture.</summary>
             public void Stop() => Session?.Stop();
         }
+        /// <summary>Simulates a Steam backend observation and controlled native failures without opening Steam.</summary>
         private sealed class FakeBackend : ISteamBackend
         {
             internal static SteamObservation Initial => new SteamObservation(new ForgePlatformIdentity("steam", "18446744073709551615", "Initial"), true, true);
@@ -185,10 +202,19 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             internal Exception StartFailure, PumpFailure, DisposeFailure;
             internal Action DuringPump;
             internal int Pumps, Disposes;
+            /// <summary>Returns the initial simulated observation or surfaces the injected startup failure.</summary>
+            /// <param name="expectedAppId">The application ID requested by the fixture session.</param>
+            /// <returns>The fixture backend observation.</returns>
             public SteamObservation Start(uint expectedAppId) { if (StartFailure != null) throw StartFailure; return Initial; }
+            /// <summary>Records the pump and invokes any configured callback or failure.</summary>
             public void Pump() { Pumps++; DuringPump?.Invoke(); if (PumpFailure != null) throw PumpFailure; }
+            /// <summary>Records disposal and raises any configured cleanup failure.</summary>
             public void Dispose() { Disposes++; if (DisposeFailure != null) throw DisposeFailure; }
+            /// <summary>Sends an injected connection or identity observation to the session.</summary>
+            /// <param name="observation">The controlled Steam state observation raised by the fixture.</param>
             internal void Observe(SteamObservation observation) => ObservationChanged?.Invoke(observation);
+            /// <summary>Sends an injected overlay activity observation to the session.</summary>
+            /// <param name="active">The overlay activity to publish in the fixture.</param>
             internal void Overlay(bool active) => OverlayChanged?.Invoke(active);
         }
     }

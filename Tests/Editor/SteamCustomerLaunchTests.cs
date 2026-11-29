@@ -54,23 +54,46 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             _harness.Session.Start(Configuration(false), true); Assert.That(_backend.Restarts, Is.Zero); Assert.That(_backend.Starts, Is.EqualTo(1));
             Assert.That(new SteamConfiguration { restartViaSteam = true }.Validate(), Does.Contain("customer player"));
         }
+        /// <summary>Creates a fixture customer launch configuration with the requested relaunch policy.</summary>
+        /// <param name="restart">Whether the fixture requests launch through the Steam client.</param>
+        /// <returns>The controlled customer configuration.</returns>
         private static SteamConfiguration Configuration(bool restart) => new SteamConfiguration { mode = STEAM_EXECUTION_MODE.CUSTOMER_STEAM_LAUNCH, customerAppId = 123456, restartViaSteam = restart };
-        private sealed class Token : IDisposable { public void Dispose() { } }
+        /// <summary>Supplies an inert subscription token for the customer launch fixture.</summary>
+        private sealed class Token : IDisposable {
+        /// <summary>Releases the inert test token.</summary>
+        public void Dispose() { } }
+        /// <summary>Owns the injected Steam session for customer launch policy tests.</summary>
         private sealed class Harness : IBrick
         {
             private readonly Func<BrickContext, SteamSession> _create; internal SteamSession Session;
+            /// <summary>Retains the callback creating the test-owned session.</summary>
+            /// <param name="create">The fixture callback creating the injected session.</param>
             internal Harness(Func<BrickContext, SteamSession> create) { _create = create; }
             public string Id => "com.geurts.gameforge.customertest"; public string DisplayName => "Customer policy test"; public string Version => "0.2.0"; public string[] Dependencies => Array.Empty<string>();
-            public void Start(BrickContext context) => Session = _create(context); public void Stop() => Session.Stop();
+            /// <summary>Creates the owned Steam session in the shared fixture context.</summary>
+            /// <param name="context">The shared fixture brick context that owns the session.</param>
+            public void Start(BrickContext context) => Session = _create(context);
+            /// <summary>Stops the owned test session at fixture teardown.</summary>
+            public void Stop() => Session.Stop();
         }
+        /// <summary>Records the order of relaunch, initialization and disposal for customer launch decisions.</summary>
         private sealed class Backend : ISteamBackend, ISteamLaunchBackend
         {
             internal bool Relauch; internal int Starts, Restarts, Disposes; internal uint AppId; internal string Order;
             public event Action<SteamObservation> ObservationChanged { add { } remove { } }
             public event Action<bool> OverlayChanged { add { } remove { } }
+            /// <summary>Records the relaunch request and returns the fixture policy result.</summary>
+            /// <param name="appId">The expected Steam application identity for this check.</param>
+            /// <returns>Whether the injected backend asks the executable to exit for relaunch.</returns>
             public bool RestartIfNecessary(uint appId) { Restarts++; Order = "restart"; return Relauch; }
+            /// <summary>Records initialization and offers a simulated signed-in product identity.</summary>
+            /// <param name="expectedAppId">The application ID requested by the fixture session.</param>
+            /// <returns>The injected backend observation.</returns>
             public SteamObservation Start(uint expectedAppId) { Starts++; AppId = expectedAppId; Order = Order == null ? "start" : Order + ",start"; return new SteamObservation(new ForgePlatformIdentity("steam", "test"), true, true); }
-            public void Pump() { } public void Dispose() { Disposes++; }
+            /// <summary>Accepts a pump without dispatching native Steam callbacks.</summary>
+            public void Pump() { }
+            /// <summary>Records disposal of the injected backend.</summary>
+            public void Dispose() { Disposes++; }
         }
     }
 }

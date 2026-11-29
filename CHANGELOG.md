@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.3
+
+- Reuse one loaded assembly observation for maintained prerequisite checks and normalize the compiler source root once.
+- Preserve exact source admission, managed API checks and duplicate refusal. Complete first-party C# documentation summaries.
+
 ## 0.6.2
 
 - Check Steam service deadlines once per callback frame and allocate a callback snapshot only when an operation expires.

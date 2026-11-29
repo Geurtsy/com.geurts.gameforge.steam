@@ -14,6 +14,7 @@ using UnityEngine.TestTools;
 
 namespace Geurts.GameForge.Steam.Editor.Tests
 {
+    /// <summary>Exercises local Steam preparation and managed wrapper evidence in an isolated Editor fixture.</summary>
     internal sealed class SteamPreparationTests
     {
         private byte[] _saved;
@@ -169,6 +170,7 @@ namespace Geurts.GameForge.Steam.Editor.Tests
             Assert.That(UnityEngine.Object.FindObjectsByType<SteamCallbackHost>(), Is.Empty);
         }
     }
+    /// <summary>Exercises repeated local Steam startup across native Unity reload settings.</summary>
     internal sealed class SteamReloadTests
     {
         private static string ReloadKey => "Geurts.Steam.ReloadValidation." + TestContext.CurrentContext.Test.Name + ".";
@@ -180,6 +182,9 @@ namespace Geurts.GameForge.Steam.Editor.Tests
         [UnityTest] public IEnumerator LocalModeSurvivesDisabledSceneReload() => VerifyLocal(EnterPlayModeOptions.DisableSceneReload);
         /// <summary>Verifies repeated local startup when both Unity reloads are disabled.</summary>
         [UnityTest] public IEnumerator LocalModeSurvivesBothReloadsDisabled() => VerifyLocal(EnterPlayModeOptions.DisableDomainReload | EnterPlayModeOptions.DisableSceneReload);
+        /// <summary>Runs local-only startup under the selected reload options and restores the fixture afterward.</summary>
+        /// <param name="options">The Unity reload options tested by the local startup fixture.</param>
+        /// <returns>The coroutine coordinating Editor and Play Mode transitions.</returns>
         private IEnumerator VerifyLocal(EnterPlayModeOptions options)
         {
             if (!File.Exists(Path.Combine(SteamPreparation.ProjectRoot, "stage2_fixture.txt")) || !File.Exists(BuildForgeSetup.BootScenePath))
