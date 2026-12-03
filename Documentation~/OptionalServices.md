@@ -1,6 +1,6 @@
 # Explicit achievements, stats and cloud data
 
-**Version:** 0.6.3
+**Version:** 0.6.4
 
 These optional services are implemented behind the pinned Steamworks.NET adapter. Both switches are off by default. Managed tests and local builds do not establish real-account, achievement-server or cloud synchronization acceptance.
 
@@ -42,9 +42,9 @@ Preserve local/remote copies on conflict. Re-read before deliberate replacement.
 ```json
 {
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.6.3",
+  "packageVersion": "0.6.4",
   "dependencies": {
-    "com.geurts.gameforge.god": "0.45.0",
+    "com.geurts.gameforge.god": "0.49.0",
     "com.unity.inputsystem": "1.20.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   }

@@ -8,7 +8,7 @@ Both modules pump through the same lease with Time.frameCount; God dispatches th
 
 An attempt marker in the OS temporary directory survives managed reload so an unproven same-process native retry is refused. Scene/domain reload combinations never authorize automatic reacquisition. Start a fresh Editor/player process before another deliberate native test. Existing SteamManager or conflicting imports must be reconciled manually; Forge never shuts down foreign integrations. Do not delete an active process marker to force retry.
 
-Optional input cooperation requires adding SteamOverlayInput and assigning an Input Action Asset plus exact gameplay map names. It consumes neutral overlay events and acquires God's shared suspension lease. Overlapping console, loading or other leases keep gameplay suspended until the last owner releases; originally disabled maps remain disabled. UI maps are untouched unless deliberately selected. Missing/removed provider, inactive/unknown overlay and component disable release this component's lease. No automatic simulation pause, mute or settings UI is imposed.
+Optional input cooperation requires adding SteamOverlayInput and assigning an Input Action Asset plus exact gameplay map names. It consumes neutral overlay events and acquires God's shared suspension lease. Overlapping console, loading or other leases keep gameplay suspended until the last owner releases; originally disabled maps remain disabled. UI maps are untouched unless deliberately selected. God 0.49.0 registry events reconnect enabled overlay input components after registry startup or replacement. Registry shutdown, provider removal, inactive or unknown overlay state, and component disable release this component's lease. The native callback pump retains its frame cadence. No automatic simulation pause, mute or settings UI is imposed.
 
 If configuration cannot load, preserve the file and correct it explicitly. If the wrapper differs, restore the tested source through project Package Manager and compile. Missing DLL/invalid architecture/init errors retain actual details without inventing an account cause. Check the configured App ID, launch context, Windows user and entitlement only in a permitted native test. Disable native mode and start a fresh process for ordinary local development.
 
@@ -17,11 +17,11 @@ If configuration cannot load, preserve the file and correct it explicitly. If th
 {
   "packageId": "com.geurts.gameforge.steam",
   "dependencies": {
-    "com.geurts.gameforge.god": "0.45.0",
+    "com.geurts.gameforge.god": "0.49.0",
     "com.unity.inputsystem": "1.20.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   },
-  "packageVersion": "0.6.3"
+  "packageVersion": "0.6.4"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

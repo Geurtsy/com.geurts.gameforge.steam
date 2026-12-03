@@ -1,6 +1,6 @@
 # Adding your Steamworks app later
 
-**Version:** 0.6.3
+**Version:** 0.6.4
 
 No Steamworks partner account or game AppID is required to author local gameplay, prepare optional bindings or create unresolved distribution drafts. Keep Steam in Local development with both optional services off until you deliberately configure the real app. The package never substitutes sample 480 as your product.
 
@@ -16,9 +16,9 @@ The remaining external acceptance includes actual Steam-launched initialization 
 ```json
 {
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.6.3",
+  "packageVersion": "0.6.4",
   "dependencies": {
-    "com.geurts.gameforge.god": "0.45.0",
+    "com.geurts.gameforge.god": "0.49.0",
     "com.unity.inputsystem": "1.20.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   }

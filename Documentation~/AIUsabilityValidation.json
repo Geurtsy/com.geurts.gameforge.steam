@@ -1,24 +1,24 @@
 {
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.6.3",
+  "packageVersion": "0.6.4",
   "unityVersion": "6000.6.10f1",
-  "testedSourceCommit": "c2130fd8491ec894c135cf4224dd77c381c7c621",
-  "commandmentsVersion": "0.81.44",
-  "commandmentsCommit": "61f2779e0bcdc98939f16da42e1118bba041c8f0",
+  "testedSourceCommit": "41f13be20936f41b980a7002cc8de4c172b0cd35",
+  "commandmentsVersion": "0.81.83",
+  "commandmentsCommit": "b2ccfcf3f78e795be73823f0d890e6964abb0c64",
   "testedPackageSources": [
     {
       "packageId": "com.geurts.gameforge.steam",
       "source": "git",
-      "commit": "c2130fd8491ec894c135cf4224dd77c381c7c621",
-      "version": "0.6.3",
-      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.steam.git#c2130fd8491ec894c135cf4224dd77c381c7c621"
+      "commit": "41f13be20936f41b980a7002cc8de4c172b0cd35",
+      "version": "0.6.4",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.steam.git#41f13be20936f41b980a7002cc8de4c172b0cd35"
     },
     {
       "packageId": "com.geurts.gameforge.god",
       "source": "git",
-      "commit": "b0511f09c7a174bd1ab3344a95ece52ab4df9047",
-      "version": "0.48.6",
-      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#b0511f09c7a174bd1ab3344a95ece52ab4df9047"
+      "commit": "93f20e354820331be2a2670d1f32f17609ece239",
+      "version": "0.49.0",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#93f20e354820331be2a2670d1f32f17609ece239"
     },
     {
       "packageId": "com.geurts.gameforge.compatibility",
@@ -95,13 +95,14 @@
   ],
   "examplesCompiled": true,
   "playMode": {
-    "passed": 3,
+    "passed": 4,
     "failed": 0,
     "skipped": 0,
     "passedTests": [
       "Geurts.GameForge.Steam.Tests.SteamLifecycleTests.AuthoredOverlayInputCooperatesWithAnotherOwnerAndProviderRemoval",
       "Geurts.GameForge.Steam.Tests.SteamLifecycleTests.CallbackHostPumpsDuringSimulationPauseAndStopsAfterDisposal",
-      "Geurts.GameForge.Steam.Tests.SteamLifecycleTests.OverlayAndAnotherOwnerRestoreGameplayOnlyAfterBothLeasesRelease"
+      "Geurts.GameForge.Steam.Tests.SteamLifecycleTests.OverlayAndAnotherOwnerRestoreGameplayOnlyAfterBothLeasesRelease",
+      "Geurts.GameForge.Steam.Tests.SteamLifecycleTests.OverlayInputFollowsRegistryReplacementWithoutPolling"
     ]
   },
   "integrationRecipes": [
@@ -120,11 +121,11 @@
     "profile": "Windows batch-mode Editor test fixture",
     "scope": "Complete resolved native Unity Roslyn response closure for the isolated fixture. Replaced response outputs and references with replayed assemblies, retained native flags/analyzers, and treated all compiler warnings as errors with default diagnostics.",
     "diagnosticPolicyVersion": "native-default-diagnostics-v1",
-    "testedSourceCommit": "c2130fd8491ec894c135cf4224dd77c381c7c621",
+    "testedSourceCommit": "41f13be20936f41b980a7002cc8de4c172b0cd35",
     "diagnostics": 0,
     "inputsUnchanged": true,
     "verifiedInputCount": 1939,
-    "sourceCount": 1557,
+    "sourceCount": 1559,
     "assemblies": [
       {
         "assembly": "UnityEngine.TestRunner",
@@ -339,7 +340,7 @@
       },
       {
         "assembly": "Geurts.GameForge.God.Editor",
-        "sourceCount": 76,
+        "sourceCount": 79,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [
           "-warn:0"
@@ -409,13 +410,6 @@
         "diagnostics": 0
       },
       {
-        "assembly": "Assembly-CSharp-Editor",
-        "sourceCount": 1,
-        "ownerSources": [],
-        "nativeWarningOverridesOmitted": [],
-        "diagnostics": 0
-      },
-      {
         "assembly": "Geurts.GameForge.Steam.Editor.Tests",
         "sourceCount": 9,
         "ownerSources": [
@@ -436,42 +430,18 @@
     ]
   },
   "publicationReady": true,
-  "managedPrerequisiteObservation": {
-    "loadedAssemblies": 230,
-    "compilerSources": 108,
-    "passesPerSample": 16,
-    "positiveControlEvents": 1,
-    "verifiedCases": 7,
-    "releasedAllocationEvents": [
-      96576,
-      96576
-    ],
-    "candidateAllocationEvents": [
-      51488,
-      51488
-    ],
-    "releasedSourceCommit": "fd8edf27843afa6b7daa0c4c6828072b9fd7b840",
-    "candidateSourceCommit": "c2130fd8491ec894c135cf4224dd77c381c7c621",
-    "scope": "Two warmed samples of 16 managed prerequisite checks on the same actual Editor assembly inventory and native compiler wrapper source paths. The released LINQ name filters and per-source root comparison were replayed beside the candidate selectors. The recorder counts current-thread allocation events for these managed checks.",
-    "verifiedManagedCases": [
-      "unique maintained participants",
-      "official wrapper selection",
-      "duplicate refusal",
-      "missing refusal",
-      "real managed sources",
-      "similar prefix refusal",
-      "normalized parent refusal"
-    ]
-  },
   "summaryAudit": {
     "sourceFiles": 30,
-    "catalogueSummaryGapsClosed": 93,
     "missingSummaries": 0,
     "syntaxErrors": 0
   },
-  "previousValidation": "Documentation~/History/AIUsabilityValidation-0.6.2.json",
-  "scope": "Exact Git-resolved Windows Unity Editor fixture, passive Steam preparation with the locally admitted maintained wrapper, explicit configuration review, simulated callback ownership, and local Play Mode behavior.",
+  "previousValidation": "Documentation~/History/AIUsabilityValidation-0.6.3.json",
+  "registryLifecycle": {
+    "baselineCommit": "50f07efefb752003c25395c2fc7ce6d3361ebc26",
+    "removedFrameCallbacks": 1,
+    "scope": "An isolated Play Mode test switches a real God registry and uses injected overlay observations. It verifies immediate rebinding, provider withdrawal and reappearance, disable cleanup, preservation of an overlapping lease, untouched UI maps and initially disabled gameplay maps. The callback host test verifies the existing pump and its owned disposal."
+  },
   "unverified": [
-    "Native Steam login, client overlay, real cloud and achievements, hardware, player and depot acceptance are outside this scope. The optional Diagnostics peer was absent."
+    "A new standalone player build, actual Steam overlay, real Steam account, native services and distribution remain outside this fixture. Diagnostics was absent."
   ]
 }
