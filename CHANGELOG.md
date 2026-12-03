@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.5
+
+- Use one passive wrapper observation for both native configuration admission and review evidence. Explicit save still rechecks exact local evidence before writing.
+
 ## 0.6.4
 
 - Rebind opt-in Steam overlay input on God registry events. The minimum God release is 0.49.0.

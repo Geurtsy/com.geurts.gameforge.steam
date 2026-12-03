@@ -17,7 +17,8 @@
     "Documentation~/History/AIUsabilityValidation-0.6.0.json",
     "Documentation~/History/AIUsabilityValidation-0.6.1.json",
     "Documentation~/History/AIUsabilityValidation-0.6.2.json",
-    "Documentation~/History/AIUsabilityValidation-0.6.3.json"
+    "Documentation~/History/AIUsabilityValidation-0.6.3.json",
+    "Documentation~/History/AIUsabilityValidation-0.6.4.json"
   ],
   "currentDocuments": [
     "README.md",
@@ -31,9 +32,9 @@
     "Documentation~/SteamworksOnboarding.md",
     "Documentation~/SteamReadiness.md"
   ],
-  "packageVersion": "0.6.4",
+  "packageVersion": "0.6.5",
   "schemaVersion": "1.0.0",
-  "previousVersion": "0.6.3",
+  "previousVersion": "0.6.4",
   "packageId": "com.geurts.gameforge.steam",
   "integrationRecipes": [
     {

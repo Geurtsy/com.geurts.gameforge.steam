@@ -53,9 +53,10 @@ namespace Geurts.GameForge.Steam.Editor
             {
                 string finding = Gate() ?? draft?.Validate() ?? "Configuration is missing.";
                 Load(); // Malformed existing data must never be replaced by a default draft.
-                if (finding.Length == 0 && draft.mode != STEAM_EXECUTION_MODE.LOCAL_DEVELOPMENT)
-                    finding = Inspect(out string detail) ? "" : detail;
-                return new SteamConfigurationReview(json, Fingerprint(json), finding);
+                string fingerprint = Fingerprint(json, out bool ready, out string detail);
+                if (finding.Length == 0 && draft.mode != STEAM_EXECUTION_MODE.LOCAL_DEVELOPMENT && !ready)
+                    finding = detail;
+                return new SteamConfigurationReview(json, fingerprint, finding);
             }
             catch (Exception error) { return new SteamConfigurationReview(json, "", error.Message); }
         }
@@ -69,7 +70,7 @@ namespace Geurts.GameForge.Steam.Editor
             {
                 if (review == null || !review.CanCommit) throw new InvalidOperationException(review?.Finding ?? "Review configuration before saving.");
                 finding = Gate(); if (finding != null) throw new InvalidOperationException(finding);
-                if (review.Fingerprint != Fingerprint(review.Json)) throw new InvalidOperationException("Local settings or preparation evidence changed. Review the current draft again before saving.");
+                if (review.Fingerprint != Fingerprint(review.Json, out _, out _)) throw new InvalidOperationException("Local settings or preparation evidence changed. Review the current draft again before saving.");
                 var current = Review(JsonUtility.FromJson<SteamConfiguration>(review.Json));
                 if (!current.CanCommit || current.Fingerprint != review.Fingerprint) throw new InvalidOperationException(current.Finding.Length == 0 ? "Review is stale." : current.Finding);
                 Store.SaveJson(SteamBrick.PackageId, review.Json);
@@ -96,13 +97,15 @@ namespace Geurts.GameForge.Steam.Editor
         }
         /// <summary>Captures configuration and local prerequisite inputs so a stale review cannot authorize writing.</summary>
         /// <param name="draft">The exact serialized draft reviewed by the Steam owner.</param>
+        /// <param name="ready">Whether this same inspection found the active wrapper ready.</param>
+        /// <param name="detail">The actionable prerequisite observation captured in the evidence.</param>
         /// <returns>The comparison value for the current review state.</returns>
-        private static string Fingerprint(string draft)
+        private static string Fingerprint(string draft, out bool ready, out string detail)
         {
             var evidence = new StringBuilder(draft).Append('\n').Append(Gate());
             foreach (string path in new[] { SettingsPath, Path.Combine(ProjectRoot, "Packages/manifest.json"), Path.Combine(ProjectRoot, "Packages/packages-lock.json"), Path.Combine(ProjectRoot, "ProjectSettings/ProjectSettings.asset") })
                 evidence.Append('\n').Append(path).Append(':').Append(File.Exists(path) ? Convert.ToBase64String(File.ReadAllBytes(path)) : "missing");
-            bool ready = Inspect(out string detail); evidence.Append(ready).Append(detail);
+            ready = Inspect(out detail); evidence.Append(ready).Append(detail);
             return evidence.ToString();
         }
         /// <summary>Collects separate local, passive and configuration findings without starting Steam.</summary>

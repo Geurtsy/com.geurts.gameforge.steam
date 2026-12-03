@@ -21,7 +21,7 @@ If configuration cannot load, preserve the file and correct it explicitly. If th
     "com.unity.inputsystem": "1.20.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   },
-  "packageVersion": "0.6.4"
+  "packageVersion": "0.6.5"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->
