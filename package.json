@@ -1,12 +1,12 @@
 {
   "name": "com.geurts.gameforge.steam",
-  "version": "0.6.3",
+  "version": "0.6.4",
   "displayName": "Geurts Game Forge Steam",
   "description": "Optional Windows x64 Steam preparation, guarded customer launch, explicit achievements/stats and bounded Remote Storage, plus reviewed preview-only SteamPipe drafts. Native services are off by default; real-account and distribution acceptance remain unverified.",
   "unity": "6000.6",
   "unityRelease": "3f1",
   "dependencies": {
-    "com.geurts.gameforge.god": "0.45.0",
+    "com.geurts.gameforge.god": "0.49.0",
     "com.unity.inputsystem": "1.20.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   },

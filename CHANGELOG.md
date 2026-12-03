@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.4
+
+- Rebind opt-in Steam overlay input on God registry events. The minimum God release is 0.49.0.
+
 ## 0.6.3
 
 - Reuse one loaded assembly observation for maintained prerequisite checks and normalize the compiler source root once.

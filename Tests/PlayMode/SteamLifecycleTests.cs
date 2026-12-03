@@ -81,6 +81,75 @@ namespace Geurts.GameForge.Steam.Tests
                 }
             }
         }
+        /// <summary>Verifies immediate overlay rebinding across God registry replacement without a native session or frame tick.</summary>
+        [Test]
+        public void OverlayInputFollowsRegistryReplacementWithoutPolling()
+        {
+            string directory = Path.GetDirectoryName(Application.dataPath);
+            if (!File.Exists(Path.Combine(directory, "stage2_fixture.txt"))) Assert.Ignore("Requires the explicit disposable fixture.");
+            BrickHost.Shutdown();
+            using var asset = new InputActionAssetScope();
+            var gameplay = new InputActionMap("Gameplay");
+            gameplay.AddAction("Move", binding: "<Keyboard>/w");
+            var dormant = new InputActionMap("Dormant");
+            dormant.AddAction("Jump", binding: "<Keyboard>/space");
+            var ui = new InputActionMap("UI");
+            ui.AddAction("Confirm", binding: "<Keyboard>/enter");
+            foreach (var map in new[] { gameplay, dormant, ui }) asset.Value.AddActionMap(map);
+            gameplay.Enable();
+            ui.Enable();
+
+            var root = new GameObject("CTRL_OverlayRegistryFixture");
+            root.SetActive(false);
+            try
+            {
+                var policy = root.AddComponent<SteamOverlayInput>();
+                policy.actions = asset.Value;
+                policy.gameplayMaps = new[] { gameplay.name, dormant.name };
+                root.SetActive(true);
+                Assert.That(gameplay.enabled, Is.True);
+
+                BrickHost.Initialize();
+                var original = BrickHost.Current;
+                original.Unregister(SteamBrick.PackageId);
+                var provider = new OverlayOwner();
+                original.Register(provider);
+                provider.Active(true);
+                Assert.That(gameplay.enabled, Is.False);
+                Assert.That(ui.enabled, Is.True);
+
+                using (ForgeInputSuspension.Acquire(new[] { gameplay }))
+                {
+                    BrickHost.Initialize();
+                    Assert.That(BrickHost.Current, Is.Not.SameAs(original));
+                    Assert.That(gameplay.enabled, Is.False, "Registry replacement must preserve a different owner's lease.");
+                }
+                Assert.That(gameplay.enabled, Is.True);
+                Assert.That(dormant.enabled, Is.False);
+
+                var replacement = BrickHost.Current;
+                replacement.Unregister(SteamBrick.PackageId);
+                replacement.Register(provider);
+                Assert.That(gameplay.enabled, Is.False, "The replacement provider's cached overlay state applies immediately.");
+                replacement.Unregister(provider.Id);
+                Assert.That(gameplay.enabled, Is.True);
+                Assert.That(dormant.enabled, Is.False);
+
+                replacement.Register(provider);
+                Assert.That(gameplay.enabled, Is.False);
+                policy.enabled = false;
+                Assert.That(gameplay.enabled, Is.True);
+                provider.Active(true);
+                Assert.That(gameplay.enabled, Is.True);
+                Assert.That(ui.enabled, Is.True);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+                BrickHost.Initialize();
+            }
+        }
+
         /// <summary>Verifies the named lifecycle contract using isolated owned resources.</summary>
         [UnityTest] public IEnumerator CallbackHostPumpsDuringSimulationPauseAndStopsAfterDisposal()
         {

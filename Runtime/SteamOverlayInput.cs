@@ -21,14 +21,28 @@ namespace Geurts.GameForge.Steam
         private BrickRegistry _registry;
         private Action _unsubscribe, _capabilityUnsubscribe;
         private ForgeInputSuspensionLease _lease;
-        /// <summary>Connects overlay state to the current God registry when this component is enabled.</summary>
-        private void OnEnable() => Connect();
-        /// <summary>Releases and reconnects overlay input ownership only when the active Forge registry changes.</summary>
-        private void Update() { if (_registry != BrickHost.Current) { Release(); Disconnect(); Connect(); } }
+        /// <summary>Observes registry lifecycle changes and connects an already-running provider.</summary>
+        private void OnEnable()
+        {
+            BrickHost.CurrentChanged += Rebind;
+            Rebind();
+        }
+
+        /// <summary>Releases stale registry and input ownership before connecting to the current registry.</summary>
+        private void Rebind()
+        {
+            if (!isActiveAndEnabled || _registry == BrickHost.Current) return;
+
+            Disconnect();
+            try { Release(); }
+            finally { Connect(); }
+        }
         /// <summary>Subscribes to Steam overlay and provider lifetime changes through the current registry.</summary>
         private void Connect()
         {
-            _registry = BrickHost.Current; if (_registry == null) return;
+            if (!isActiveAndEnabled || _registry != null) return;
+            _registry = BrickHost.Current;
+            if (_registry == null) return;
             _unsubscribe = _registry.Subscribe<ForgePlatformOverlayChanged>(Changed);
             _capabilityUnsubscribe = _registry.Subscribe<CapabilityChanged>(change =>
             {
@@ -40,8 +54,9 @@ namespace Geurts.GameForge.Steam
         /// <summary>Applies the cached active Steam overlay state when a provider is available.</summary>
         private void Reconcile()
         {
-            if (_registry.TryGet<IForgePlatformStatus>(out var status) && status.Snapshot.ProviderId == "steam")
-                Changed(new ForgePlatformOverlayChanged("steam", status.Snapshot.OverlayActive));
+            if (_registry == null || !_registry.TryGet<IForgePlatformStatus>(out var status)) return;
+            var snapshot = status.Snapshot;
+            Changed(new ForgePlatformOverlayChanged(snapshot.ProviderId, snapshot.OverlayActive));
         }
         /// <summary>Returns the same passive authoring issue used by runtime admission and the Inspector.</summary>
         /// <returns>The string result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
@@ -60,7 +75,7 @@ namespace Geurts.GameForge.Steam
         /// <param name="value">The provider and effective overlay state reported through God.</param>
         private void Changed(ForgePlatformOverlayChanged value)
         {
-            if (value.ProviderId != "steam") return;
+            if (!isActiveAndEnabled || value.ProviderId != "steam") return;
             if (value.Active != FORGE_PLATFORM_FACT.AVAILABLE) { Release(); return; }
             if (_lease != null || !HasValidGameplayMaps()) return;
             var maps = gameplayMaps.Select(name => actions.FindActionMap(name, true)).ToArray();
@@ -71,6 +86,11 @@ namespace Geurts.GameForge.Steam
         /// <summary>Unsubscribes from the current registry and clears both provider and overlay observers.</summary>
         private void Disconnect() { _unsubscribe?.Invoke(); _unsubscribe = null; _capabilityUnsubscribe?.Invoke(); _capabilityUnsubscribe = null; _registry = null; }
         /// <summary>Releases input and registry ownership when the overlay component is disabled.</summary>
-        private void OnDisable() { try { Release(); } finally { Disconnect(); } }
+        private void OnDisable()
+        {
+            BrickHost.CurrentChanged -= Rebind;
+            try { Release(); }
+            finally { Disconnect(); }
+        }
     }
 }
