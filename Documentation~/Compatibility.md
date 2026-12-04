@@ -32,7 +32,7 @@ Local Steam preparation selects unique managed assemblies from a current observa
     "com.unity.inputsystem": "1.20.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   },
-  "packageVersion": "0.6.5"
+  "packageVersion": "0.6.6"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

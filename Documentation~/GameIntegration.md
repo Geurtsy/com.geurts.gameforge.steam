@@ -68,7 +68,7 @@ The Steam test changes/restores only its isolated module settings file, includin
 ```json
 {
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.6.5",
+  "packageVersion": "0.6.6",
   "dependencies": {
     "com.geurts.gameforge.god": "0.49.0",
     "com.unity.inputsystem": "1.20.0",
