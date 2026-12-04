@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.6.5",
+  "packageVersion": "0.6.6",
   "maturity": "pre_release",
   "prerequisites": [
     {
@@ -188,7 +188,7 @@
   ],
   "validation": {
     "unityVersion": "6000.6.10f1",
-    "scope": "Unity 6000.6.10f1 exact Git Editor and Play Mode qualification for passive Windows wrapper admission, matching passive review output, stale save refusal, overlay input lifecycle, managed callback ownership and default compiler diagnostics.",
+    "scope": "Unity 6000.6.10f1 exact Git Editor and Play Mode qualification for passive Windows wrapper admission, stale save refusal, overlay input lifecycle, managed callback ownership and default compiler diagnostics.",
     "unverified": [
       "Real native Steam/FishySteamworks account/AppID/device acceptance, overlay and customer distribution; local/injected tests do not establish them.",
       "Other scripting backends, platforms, editors or rendering features beyond the recorded source/native compilation and focused workflows."

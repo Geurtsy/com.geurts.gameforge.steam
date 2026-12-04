@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.6
+
+- Run the shared committed Unity metadata check in the Windows release workflow.
+
 ## 0.6.5
 
 - Use one passive wrapper observation for both native configuration admission and review evidence. Explicit save still rechecks exact local evidence before writing.
