@@ -1,17 +1,17 @@
 {
   "packageId": "com.geurts.gameforge.steam",
-  "packageVersion": "0.6.5",
+  "packageVersion": "0.6.6",
   "unityVersion": "6000.6.10f1",
-  "testedSourceCommit": "76776d7a15c3b10822337c643979d21ca88d0d85",
-  "commandmentsVersion": "0.81.110",
-  "commandmentsCommit": "9dd0e518bba96c100b96837df4467f3c11b307f4",
+  "testedSourceCommit": "1e9b3fe58a2611391d397a84824aaa3583efa38d",
+  "commandmentsVersion": "0.81.166",
+  "commandmentsCommit": "6fbd606d8a8898ad102d22dd53aa660b8c220994",
   "testedPackageSources": [
     {
       "packageId": "com.geurts.gameforge.steam",
       "source": "git",
-      "commit": "76776d7a15c3b10822337c643979d21ca88d0d85",
-      "version": "0.6.5",
-      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.steam.git#76776d7a15c3b10822337c643979d21ca88d0d85"
+      "commit": "1e9b3fe58a2611391d397a84824aaa3583efa38d",
+      "version": "0.6.6",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.steam.git#1e9b3fe58a2611391d397a84824aaa3583efa38d"
     },
     {
       "packageId": "com.geurts.gameforge.god",
@@ -35,7 +35,7 @@
       "sourceLocation": "Locally prepared immutable Git fork for the Compatibility Windows x64 Unity 6.6 profile."
     }
   ],
-  "passed": 54,
+  "passed": 53,
   "failed": 0,
   "skipped": 0,
   "passedTests": [
@@ -91,8 +91,7 @@
     "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.PumpFailureStopsAndDisposesOnceAndClearsIdentity",
     "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.RemovingOwnerRemovesNeutralCapabilitiesForOptionalConsumers",
     "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.SharedNativeConsumerPreservesOwnerAndReportsWithdrawal",
-    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.UnsupportedConfigurationFailsWithoutNativeAcquisition",
-    "Geurts.GameForge.Validation.SteamReviewProbe.NativeReviewReusesPassiveObservation"
+    "Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.UnsupportedConfigurationFailsWithoutNativeAcquisition"
   ],
   "examplesCompiled": true,
   "playMode": {
@@ -122,11 +121,11 @@
     "profile": "Windows batch-mode Editor test fixture",
     "scope": "Complete resolved native Unity Roslyn response closure for the isolated fixture. Replaced response outputs and references with replayed assemblies, retained native flags/analyzers, and treated all compiler warnings as errors with default diagnostics.",
     "diagnosticPolicyVersion": "native-default-diagnostics-v1",
-    "testedSourceCommit": "76776d7a15c3b10822337c643979d21ca88d0d85",
+    "testedSourceCommit": "1e9b3fe58a2611391d397a84824aaa3583efa38d",
     "diagnostics": 0,
     "inputsUnchanged": true,
-    "verifiedInputCount": 1940,
-    "sourceCount": 1560,
+    "verifiedInputCount": 1939,
+    "sourceCount": 1559,
     "assemblies": [
       {
         "assembly": "UnityEngine.TestRunner",
@@ -412,7 +411,7 @@
       },
       {
         "assembly": "Geurts.GameForge.Steam.Editor.Tests",
-        "sourceCount": 10,
+        "sourceCount": 9,
         "ownerSources": [
           "Tools~/Examples/AutomationExample.cs",
           "Tools~/Examples/GameIntegrationRecipe.cs",
@@ -431,74 +430,7 @@
     ]
   },
   "publicationReady": true,
-  "summaryAudit": {
-    "sourceFiles": 30,
-    "missingSummaries": 0,
-    "syntaxErrors": 0
-  },
-  "previousValidation": "Documentation~/History/AIUsabilityValidation-0.6.4.json",
-  "passiveConfigurationReview": {
-    "baselineCommit": "5c704c6c166c08d3bacab47c2177457ba040e9e2",
-    "candidateCommit": "76776d7a15c3b10822337c643979d21ca88d0d85",
-    "baselineMedianMilliseconds": 589.604775,
-    "candidateMedianMilliseconds": 336.919225,
-    "baselineMedianAllocationEvents": 303095,
-    "candidateMedianAllocationEvents": 175586,
-    "identicalDraftFindingAndFingerprint": true,
-    "savedSettingsPreserved": true,
-    "samples": [
-      {
-        "reviewsPerTimingSample": 4,
-        "baselineMilliseconds": 631.626525,
-        "candidateMilliseconds": 341.393675,
-        "baselineAllocationEvents": 303095,
-        "candidateAllocationEvents": 175587
-      },
-      {
-        "reviewsPerTimingSample": 4,
-        "baselineMilliseconds": 623.4555,
-        "candidateMilliseconds": 332.356475,
-        "baselineAllocationEvents": 303095,
-        "candidateAllocationEvents": 175587
-      },
-      {
-        "reviewsPerTimingSample": 4,
-        "baselineMilliseconds": 578.0234,
-        "candidateMilliseconds": 354.790125,
-        "baselineAllocationEvents": 303095,
-        "candidateAllocationEvents": 175586
-      },
-      {
-        "reviewsPerTimingSample": 4,
-        "baselineMilliseconds": 598.047225,
-        "candidateMilliseconds": 357.61075,
-        "baselineAllocationEvents": 303095,
-        "candidateAllocationEvents": 175586
-      },
-      {
-        "reviewsPerTimingSample": 4,
-        "baselineMilliseconds": 552.977125,
-        "candidateMilliseconds": 313.05555,
-        "baselineAllocationEvents": 303095,
-        "candidateAllocationEvents": 175587
-      },
-      {
-        "reviewsPerTimingSample": 4,
-        "baselineMilliseconds": 540.91195,
-        "candidateMilliseconds": 320.328875,
-        "baselineAllocationEvents": 303095,
-        "candidateAllocationEvents": 175586
-      },
-      {
-        "reviewsPerTimingSample": 4,
-        "baselineMilliseconds": 589.604775,
-        "candidateMilliseconds": 336.919225,
-        "baselineAllocationEvents": 303095,
-        "candidateAllocationEvents": 175586
-      }
-    ],
-    "scope": "Alternating released and current native-mode draft reviews against the same admitted Unity 6000.6.10f1 fixture. Four reviews per timing sample and one separately profiled review per allocation sample. Local-mode review fingerprint is a control."
-  },
+  "previousValidation": "Documentation~/History/AIUsabilityValidation-0.6.5.json",
   "unverified": [
     "A new standalone player build, actual Steam overlay, real Steam account, native services and distribution remain outside this fixture. Diagnostics was absent."
   ]
